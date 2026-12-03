@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data+AI 全球日报 | 2026-12-02</title>
+<title>Data+AI 全球日报 | 2026-12-03</title>
 <style>
   :root {
     --primary: #1a73e8;
@@ -162,7 +162,7 @@
 
   <div class="header">
     <h1>📊 Data+AI 全球日报</h1>
-    <div class="date">2026-12-02 · 严格只包含过去24小时信息</div>
+    <div class="date">2026-12-03 · 严格只包含过去24小时信息</div>
   </div>
 
   <!-- 根据实际日报内容填充以下模板 -->
@@ -170,12 +170,12 @@
   <div class="summary-box">
     <h2>🔥 今日最重要的3个变化</h2>
     <ol>
-      <li>分析引擎从分布式优先转向单机优先</li>
-      <li>业务语义正被收拢为平台托管的独立一层</li>
-      <li>数据运维的常驻智能体开始承接闭环执行</li>
+      <li>数据库开始按智能体的试错节奏重构</li>
+      <li>上下文层从单厂服务走向跨厂互联的接口</li>
+      <li>资本正在重新给数据平台这一层定价</li>
     </ol>
     <div class="verdict">
-      <strong>总判断：</strong>智能体成为数据的主力消费者后，平台竞争从算力与存储继续下移：查询的单位经济性，以及业务语义由谁托管。把上下文与查询成本做成默认能力的一方，将握住下一轮选型入口；跨厂商互通与独立性能验证，仍是这轮叙事尚未兑现的部分。
+      <strong>总判断：</strong>智能体把数据库变成被反复改写的地方，隔离、分支与运营数据直入湖仓成了底座新要求。上下文层被不同厂商同时收拢并试探互通，采购该问的不是有没有语义层，而是能否跨云导出、按什么计费。财报与资本承诺只给重构标价，兑现仍看正式可用范围。
     </div>
   </div>
 
@@ -186,14 +186,19 @@
       <h2>Top Signals</h2>
     </div>
     <div class="item">
-    <h3>AWS 把 DuckDB 立为分析引擎底座，Athena 成为首个换芯的分析服务</h3>
+    <h3>AWS 把 Aurora 改造成智能体就绪数据库，四项预览能力同日发布</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://aboutamazon.com/news/aws/amazon-athena-duckdb-faster-analytics-queries">亚马逊官方新闻室</a><br><b>摘要：</b> AWS 12 月 1 日在 re:Invent 宣布 Amazon Athena 由 DuckDB 驱动（预览），成为首个换用该引擎的 AWS 分析服务：相较 Athena engine v3 查询最高快 2 倍，100GB 以上查询成本最高降 50%，数据仍留在 S3、无需预置基础设施。同步推出 DuckDB Scales 插件，把单条查询自动摊到多台服务器并在秒级处理数十 TB，小负载仍走单机、无需改写 SQL，该插件随 2027 年 Athena GA 一并开源。DuckDB SQL 被定为 AWS 分析的通用方言，2027 年进入 EMR 与 Redshift；同期 AWS Glue 改跑 Graviton（性能最高提升 30%、成本最高降低 34%），Redshift Serverless 实现秒级资源预置。<br><b>为什么对数据平台重要：</b> 分析引擎的设计假设被改写：过去为容纳大数据量默认把每条查询拆到多机，如今单台服务器算力足以承接多数负载，分布式只在超大作业时才启用。智能体高频、小批量、突发的查询模式把单次延迟与单次成本放大成架构约束，统一 SQL 方言则把跨服务语法差异从智能体出错来源中移除。选型评估需新增每查询成本与突发并发一项，并重新核对既有引擎的定价口径。</div>
+    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/">AWS 官方博客</a><br><b>摘要：</b> AWS 12 月 2 日在 re:Invent 发布四项 Aurora 预览能力：PostgreSQL 数据库分支用写时复制在约一分钟内生成隔离的生产库副本，分支继承父集群的安全设置、访问控制与动态脱敏策略；数据组让单个集群容纳上千个数据组，每组有独立加密密钥、可单独备份恢复与迁移；数据库集群组把跨集群的表迁移与统一备份恢复做成一组运维（Aurora MySQL 先预览、PostgreSQL 随后）；Aurora PostgreSQL 与 S3 Tables 集成在数分钟内把运营数据持续复制为 Apache Iceberg 表，自动处理 schema 变更并在 Glue Data Catalog 注册。AWS 把要承接的两类需求称为构建类智能体与运行类智能体：前者以机器速度建库改表，后者要同时读实时事务与历史数据。<br><b>为什么对数据平台重要：</b> 数据库的设计假设第一次从「人按周期提交变更」转向「智能体高频并行试错」：分支与数据组把测试环境的创建成本压进平台，运营数据直入湖仓则把 ETL 从智能体读历史数据的路径上移除。四项均为预览且版本与区域限制不一（数据组需 PostgreSQL 19 beta、仅在俄亥俄预览环境可用），选型时应把正式可用范围、分支计费与 Iceberg 表维护责任列为核对项，而不是按发布会清单规划迁移。</div>
 </div>
 <div class="item">
-    <h3>AWS Context 正式可用，业务上下文图谱免费创建</h3>
+    <h3>阿里云发布上下文数据湖 Context Lake，业务上下文成为独立数据层</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS What's New</a><br><b>摘要：</b> AWS 12 月 1 日宣布 AWS Context 正式可用：连接 Glue Data Catalog、S3、Redshift、Aurora、RDS、DynamoDB 以及 SharePoint、Google Drive、Confluence、Salesforce，把业务术语、指标算法与适用规则编成 context graph，任意 MCP 智能体（Bedrock AgentCore、AWS Quick、Strands、Claude Code、Kiro 等）可检索、跨源取数并直接查数据。团队以数据字典、查询示例与检索指令补充图谱，人工审核的 curation 策略决定哪些修订可被智能体使用，评估测试校验质量；智能体继承 IAM 权限，每个答案标明来源数据以支撑审计。GA 覆盖美东、美西与爱尔兰三个区域，一方 AWS 数据与分析服务的图谱创建与存储免费；本体、从智能体反馈学习、SageMaker AI 与流服务、Databricks 与 Snowflake 目录连接仍在预览。<br><b>为什么对数据平台重要：</b> 业务语义从各团队手写提示词、自建检索管道，变成云厂商托管、可审计、可复用的独立服务层，免费创建把试用门槛压到最低。权限继承与答案溯源把智能体答案可信落成可验证机制，语义层的控制权也随之向平台集中；跨厂商目录互通仍停在预览，采购时应把上下文层能否导出、能否跨云沿用列为锁定边界的核对项。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.cnr.cn/tech/techgd/20261202/t20261202_527890129.shtml">央广网大会实录</a><br><b>摘要：</b> 阿里云 12 月 2 日在上海「码上2027」大会升级企业级 Agent 平台 AgentCore，并发布上下文数据湖 Context Lake：把企业知识库、业务系统数据、多模态数据资产、对话记录与 Agent 执行反馈组织成可调用、可持续更新的上下文，经 Skill、MCP、API 提供给 Qoder、千问办公与企业自建 Agent，在权限控制下让不同智能体复用同一套业务知识。同期推出智能研发平台 AutoWonder 开源版与 Agentic SDLC Platform 商业版，阿里云称实测每单交付耗时降低约 75%。据大会披露，孩子王已用其支撑 300 多个业务 Agent、覆盖 400 多个场景，客均 GMV 提升近 6.6%；小红书重复问题处理耗时降低 30%。这些数字均为厂商客户案例口径，未见第三方复现。<br><b>为什么对数据平台重要：</b> 上下文从提示词与自建检索管道，变成有独立产品形态、可被多个智能体共享的数据层，并以权限控制作为复用边界；这与把语义层托管为平台服务的路线正面相遇，差别在于它把多模态资产与执行反馈一并纳入。对采购方而言，新的核对项是上下文能否跨厂商导出、按什么粒度计费，以及客户案例的口径能否在自有负载复现。</div>
+</div>
+<div class="item">
+    <h3>Snowflake 扩大与微软合作，承诺约五年向 Azure 投入数十亿美元</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.snowflake.com/en/news/press-releases/snowflake-expands-microsoft-collaboration/">Snowflake 官方新闻稿</a><br><b>摘要：</b> Snowflake 12 月 2 日宣布扩大与微软的多年合作，承诺未来约五年向 Azure 投入数十亿美元基础设施支出，高于此前 10 亿美元的五年承诺。双方将深化 Cortex AI 与 Microsoft Foundry、Copilot 的集成，并在 OneLake 与 Snowflake 之间推进开放数据互通：扩展原生 Apache Iceberg 支持，实现双向读写、元数据联邦与统一治理，让客户不搬动或复制数据即可跨两个平台工作；同时就 Iceberg、Polaris、Open Data Sharing 与孵化中的 Apache Ossie 等开放标准协作。Snowflake 称其已在 20 个 Azure 区域运营。<br><b>为什么对数据平台重要：</b> 一家独立数据平台把数十亿美元的云支出写进多年承诺，采购逻辑里「选平台」与「选云」的耦合又被收紧一层；而 Iceberg 双向读写与元数据联邦，把跨厂商互通从只读联邦推进到可写与共治。这类互通目前仍属协议与路线图层面的承诺，落地范围、正式可用时间与治理责任归属需在合同里逐项确认。</div>
 </div>
   </div>
 
@@ -204,14 +209,9 @@
       <h2>Product & Tech</h2>
     </div>
     <div class="item">
-    <h3>ClickHouse 26.11 发布，默认 JOIN 优化器与湖仓格式读取一并调整</h3>
+    <h3></h3>
     
-    <div class="body"><b>来源：</b> <a href="https://clickhouse.com/blog/clickhouse-release-26-11">ClickHouse 官方博客</a><br><b>摘要：</b> ClickHouse 12 月 1 日发布 26.11 版本，含 95 项新特性、364 项性能优化与 932 个 bug 修复：默认启用新的 JOIN 优化器、改进自适应聚合器加速 GROUP BY，提供全静态二进制与 Vortex 文件读写；实验性列缓存扩展到 Parquet，削减读取 Iceberg 表时的多余请求，新增 INSERT ... RETURNING 与基于 profile events 的查询配额。<br><b>对数据平台的影响：</b> 默认 JOIN 优化器与聚合器改动直接落到查询计划层，现有负载不改 SQL 也可能改变执行路径，升级前需要计划回归；Iceberg 读取请求削减与 Parquet 列缓存延续湖仓格式一等公民的路线；按 profile events 设配额把资源治理下沉到单查询维度，对多智能体并发场景更实用。</div>
-</div>
-<div class="item">
-    <h3>Snowflake CoCo Bots 进入私测，常驻智能体接管数据运维闭环</h3>
-    
-    <div class="body"><b>来源：</b> <a href="https://www.snowflake.com/en/blog/introducing-snowflake-coco-bots/">Snowflake 官方博客</a><br><b>摘要：</b> Snowflake 12 月 1 日宣布 CoCo Bots 进入私测：面向数据团队的常驻自治智能体，后台监视动态表与 dbt 项目的刷新失败、陈旧数据与 schema 漂移，经血缘定位受影响的下游仪表盘与责任人，在隔离环境验证 dbt 或 SQL 修复并开出 PR，经人工审批后才进入生产；也可用血缘与语义视图解释指标波动，并经 MCP 连接企业系统。Bot 以 Snowflake 既有身份与角色运行，掩码与行访问策略对其每条查询生效，管理员经 Cortex AI Gateway 管控可用工具与连接器。<br><b>对数据平台的影响：</b> 智能体在数据运维里从辅助问答推进到闭环执行，且以平台既有治理模型作为执行边界，审批点明确落在 PR 与生产变更。与把上下文做成托管服务的路线相对，另一条路径是把执行本身做成平台内常驻智能体；私测阶段的 SLA、误操作责任与审计归属仍是采购前要问清的部分。</div>
+    <div class="body">今日无合格信息。</div>
 </div>
   </div>
 
@@ -222,9 +222,9 @@
       <h2>Views & Research</h2>
     </div>
     <div class="item">
-    <h3></h3>
+    <h3>Constellation Research 与 McKnight：Aurora 补齐了运维短板，但没有拉开差距</h3>
     
-    <div class="body">今日无合格信息。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.techtarget.com/news/aws-intros-aurora-database-features-to-boost-ai-development/876100/">TechTarget 采访实录</a><br><b>核心观点：</b> Constellation Research 分析师 Michael Ni 认为，这批能力把开发与数据库团队原本自建的测试环境、扩库与管道工作收进平台，「AWS 并没有开辟全新的能力空间」，Databricks Lakebase、PlanetScale 等已提供可比能力，数据与分析厂商正争抢同一批应用负载。McKnight Consulting 总裁 William McKnight 同样认为四项能力只补齐运维短板、拉平竞争而不构成差异化；他点名 Aurora 仍需解决向量索引在千万级以上的时延陡增，以及并发智能体写入下的磁盘 I/O 与锁竞争。上述判断出自媒体采访引语，未见机构正式报告全文。<br><b>映射到数据平台的判断：</b> 把「智能体就绪」当作选型标签并不可靠：分支、高密度租户与零 ETL 正在变成数据库的通用底座能力，真正的差异会移到智能体并发写入下的稳定性、向量检索的长尾时延与单次查询成本。评估应对着自有负载做验证，而不是比对功能清单；厂商给出的性能数字同样需要第三方复现。</div>
 </div>
   </div>
 
@@ -240,14 +240,9 @@
     <!-- <span class="funding-tag tag-ipo">IPO</span> -->
     <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
     <div class="item">
-    <h3>【财报发布】MongoDB FY2027 Q3 营收同比增 24%，上调全年指引</h3>
+    <h3>【财报发布】Snowflake FY2027 Q3 营收增 43%，AI 负载压低毛利率</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.sec.gov/Archives/edgar/data/1441816/000162828026076462/mdb-103126xex991xrelease.htm">MongoDB 8-K 附件（SEC EDGAR）</a><br><b>核心数据：</b> FY2027 Q3 总营收 7.817 亿美元、同比增 24%；Atlas 营收增 29%；订阅营收 7.577 亿美元增 24%；GAAP 营业利润 3410 万美元（上年同期亏损 1840 万美元）；Non-GAAP 营业利润 1.61 亿美元；自由现金流 1.69 亿美元；上调 FY2027 全年指引。<br><b>摘要：</b> MongoDB 12 月 1 日发布截至 10 月 31 日的 FY2027 第三季度财报，因 Atlas 与 Enterprise Advanced 表现强势上调全年指引，连续第四个季度实现 GAAP 每股收益盈利。财报同时回顾近期动作：MongoDB 9.0 正式可用、Atlas Infinite 进入公测（存算分离、按实际消费计费），以及 11 月完成 Firebolt 收购（净现金对价约 1.64 亿美元），计划明年初让实时分析直接运行在运营数据之上；这些属于财报回顾的既有动作，并非当日新发布。<br><b>对数据平台的影响：</b> Atlas 增速高于整体营收，托管文档数据库仍是最强增长引擎。Firebolt 对价与运营数据旁跑实时分析的整合方向，把实时分析从外置管道收进数据库内部；若明年初如期落地，选型时是否还需单独建设分析链路将被重新计算。</div>
-</div>
-<div class="item">
-    <h3>【投融资】OceanBase 首轮融资有望超 40 亿元，恒生电子出资约 3 亿元</h3>
-    
-    <div class="body"><b>来源：</b> <a href="https://static.cninfo.com.cn/finalpage/2026-12-02/1225700252.PDF">恒生电子关于与关联人共同投资暨关联交易的公告（巨潮资讯网）</a><br><b>核心数据：</b> 恒生电子现金出资约 3 亿元（29999.9995 万元）认购新增注册资本 370.5886 万元，预计持股 1.57%；首轮 A1 与 A2 融资总额有望超 40 亿元，全部完成后投后估值有望超 240 亿元。<br><b>摘要：</b> 12 月 1 日恒生电子公告参与蚂蚁集团旗下 OceanBase（奥星贝斯）A1 轮融资，首轮融资接近尾声、认购超额。本轮由君联资本、鼎晖投资、深创投领投，逾 20 家机构参与，蚂蚁集团继续参投。公司近期发布湖库一体 AI 数据平台 OceanLake 并开源核心引擎，CEO 杨冰在内部信把定位改写为全球化的 AI Data Infra 公司。<br><b>对数据平台的影响：</b> 数据层继模型与算力之后成为资本新落点，国内数据库厂商以湖库一体与 Agent 友好重述产品边界。融资将主要投向 AI 数据平台与全球化，选型时需把产品叙事与已交付、可计费的能力分开核对。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm">Snowflake 8-K 附件（SEC EDGAR）</a><br><b>核心数据：</b> FY2027 Q3 总营收 17.4 亿美元、同比增 43%；产品收入 16.82 亿美元、增 45%（连续第四个季度加速）；净收入留存率 129%；过去 12 个月产品收入超 100 万美元的客户 906 家、增 32%；剩余履约义务 95.7 亿美元、增 21%；Q4 产品收入指引 17.19 亿至 17.24 亿美元。Non-GAAP 营业利润 2.882 亿美元、利润率 16.6%，GAAP 营业亏损 2.245 亿美元；Non-GAAP 产品毛利率 72.6%，低于上年同期的 76%。<br><b>摘要：</b> Snowflake 12 月 2 日发布截至 10 月 31 日的 FY2027 第三季度财报，产品收入增速较上年同期的 29% 明显抬升，并上调全年产品收入指引至 62.32 亿美元。管理层把增长归因于 AI 产品采用扩大；财报口径同时显示 AI 工作负载拖累毛利：Non-GAAP 产品毛利率由 76% 降至 72.6%，调整后每股收益 0.57 美元低于市场预期的 0.60 美元。<br><b>对数据平台的影响：</b> 产品收入加速与百万美元级客户数增长，说明企业把智能体与 AI 工作负载放到数据平台上的支出仍在扩张；但毛利率下行提示这轮用量的成本结构尚未稳定，消费型计费下 AI 负载是否稀释单位利润，会成为后续财报的核心观察项。采购方应把「能力可用」与「长期单位成本」分开核算。</div>
 </div>
   </div>
 
@@ -258,20 +253,25 @@
       <h2>Watchlist</h2>
     </div>
     <div class="item">
-    <h3>【跟踪】DuckDB 统一方言与 Athena GA 的 2027 时间表待验证</h3>
+    <h3>【跟踪】Databricks 融资洽谈估值升至约 2320 亿美元，TPG 拟领投</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://siliconangle.com/2026/12/01/aws-doubles-down-on-duckdb-for-data-analytics/">SiliconANGLE</a><br><b>为什么值得继续看：</b> Athena 换芯目前仅为预览，官方给出的 2 倍速度与 50% 降本来自厂商口径、尚未经独立验证；DuckDB Scales 承诺 2027 年随 Athena GA 开源，统一 SQL 方言同年进入 EMR 与 Redshift。这轮单机优先加按需分布式的架构叙事能否成立，取决于 GA 与开源是否如期兑现，而非发布会上的性能数字。<br><b>需要等待什么信号确认：</b> Athena DuckDB 引擎的 GA 时间与计费页（预览口径按 DPU 小时计价是否延续）、第三方 TPC-DS 复现、DuckDB Scales 开源仓库上线，以及 EMR 与 Redshift 接入后的 SQL 兼容边界。</div>
+    <div class="body"><b>来源：</b> <a href="https://news.qq.com/rain/a/20261203A05QN100">腾讯新闻转述《华尔街日报》</a><br><b>为什么值得继续看：</b> 12 月 2 日多家媒体报道 Databricks 正洽谈新一轮融资，估值约 2320 亿美元（不含本轮筹资），TPG 拟领投，计划募集 20 亿至 30 亿美元；较 8 月上一轮 1900 亿美元估值高逾 20%，报道并称公司年化营收已超 70 亿美元。同类消息在 11 月下旬曾以约 2250 亿美元估值流传，本次新增的是领投方、筹资区间与估值口径上修；公司与 TPG 均未置评，谈判仍可能变化。<br><b>需要等待什么信号确认：</b> 公司或 SEC 文件的正式确认、最终估值与条款、资金用途是否指向 Lakebase 与 AI 数据平台，以及是否推进 IPO；在此之前不作为已确认事实进入资本板块。</div>
 </div>
 <div class="item">
-    <h3>【跟踪】AWS Context 免费图谱的边界：自我改进与跨厂商目录仍在预览</h3>
+    <h3>【跟踪】MongoDB 电话会：Atlas 增速停在 29%，Firebolt 整合要等 2028 财年</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation">亚马逊官方新闻室</a><br><b>为什么值得继续看：</b> 免费图谱把上下文层做成平台默认能力，官方披露内部图谱已超 900 万节点、覆盖逾百万仪表盘与数据集，BBVA 早期测试把智能体答案准确率从 54% 提到 89%（纠错后 97%），3M 高频问题准确率翻倍；这些数字均来自厂商早期测试。更关键的是从智能体反馈学习、本体与跨 Snowflake 和 Databricks 目录连接仍处预览，代码仓库上下文要到明年初，免费范围也只覆盖一方 AWS 数据服务。<br><b>需要等待什么信号确认：</b> 跨厂商目录连接与本体转正式可用、免费范围是否扩展到第三方数据源、完整定价模型，以及客户侧可复现的准确率与答案溯源审计证据。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.zhitongcaijing.com/content/detail/1532060.html">智通财经财报电话会实录</a><br><b>为什么值得继续看：</b> 12 月 2 日的财报电话会把 12 月 1 日财报里的两个隐忧讲明：Atlas 营收增速连续第六个季度停在 29%，管理层指引第四季度约 26%、全年约 28%；11 月以约 1.64 亿美元净现金完成的 Firebolt 收购，年收入仅数百万美元，整合能力预计 2028 财年初才向 Atlas 与 Enterprise Advanced 客户推出。CFO 称 Atlas 本季高于指引 270 个基点、过去四季大致高出 200 至 300 个基点，业务随规模扩大更可预测。<br><b>需要等待什么信号确认：</b> Atlas 增速是否如指引回落、Firebolt 整合后「实时分析跑在运营数据上」的正式可用时间与定价，以及这笔收购对毛利率与自由现金流的实际影响。</div>
+</div>
+<div class="item">
+    <h3>【降级】信通院发布《数据智能体研究报告（2026）》，官方全文与日期未见</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://stock.10jqka.com.cn/20261202/c682451177.shtml">同花顺大会报道</a><br><b>为什么值得继续看：</b> 12 月 1 至 3 日「人工智能+」产业生态大会期间，中国信通院工业互联网与物联网研究所与中国互联网协会人工智能工作委员会联合发布《数据智能体研究报告（2026）》，首次界定数据智能体的内涵与六项能力特征，提出供给、流通、应用、安全治理四类智能体与数据安全智能体能力成熟度模型，并点名模型幻觉、行为越权、权责模糊三大落地挑战。该分类若成为行业共识，会直接影响数据平台在治理与审计上的产品边界。<br><b>需要等待什么信号确认：</b> 信通院官方报告全文与确切发布日期（现有报道只给大会区间）、四类智能体的能力清单是否落到可核验的接口或标准，以及是否有厂商按此模型调整产品口径。目前仅见参编单位转述。</div>
 </div>
   </div>
 
   <div class="footer">
     <p>Powered by Data+AI Daily Brief</p>
-    <p>信息截至北京时间 2026-12-02 08:00</p>
+    <p>信息截至北京时间 2026-12-03 08:00</p>
   </div>
 
 </div>
