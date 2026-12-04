@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data+AI 全球日报 | 2026-12-03</title>
+<title>Data+AI 全球日报 | 2026-12-04</title>
 <style>
   :root {
     --primary: #1a73e8;
@@ -162,7 +162,7 @@
 
   <div class="header">
     <h1>📊 Data+AI 全球日报</h1>
-    <div class="date">2026-12-03 · 严格只包含过去24小时信息</div>
+    <div class="date">2026-12-04 · 严格只包含过去24小时信息</div>
   </div>
 
   <!-- 根据实际日报内容填充以下模板 -->
@@ -170,12 +170,12 @@
   <div class="summary-box">
     <h2>🔥 今日最重要的3个变化</h2>
     <ol>
-      <li>数据库开始按智能体的试错节奏重构</li>
-      <li>上下文层从单厂服务走向跨厂互联的接口</li>
-      <li>资本正在重新给数据平台这一层定价</li>
+      <li>语义层开始按查询时组合而非预先建模型</li>
+      <li>数据库把运维经验固化成可回滚的平台能力</li>
+      <li>数据治理的边界正从产品能力变成制度约束</li>
     </ol>
     <div class="verdict">
-      <strong>总判断：</strong>智能体把数据库变成被反复改写的地方，隔离、分支与运营数据直入湖仓成了底座新要求。上下文层被不同厂商同时收拢并试探互通，采购该问的不是有没有语义层，而是能否跨云导出、按什么计费。财报与资本承诺只给重构标价，兑现仍看正式可用范围。
+      <strong>总判断：</strong>智能体把改表、改语义、改计划都变成高频动作，平台因此把治理收进内核：指标在查询时组合，执行计划可回滚，元数据和指标定义由目录统一托管。该核对的不是功能清单，而是预览与正式可用的范围、跨引擎导出的能力，以及厂商自测数字能否在自有负载复现。
     </div>
   </div>
 
@@ -186,19 +186,14 @@
       <h2>Top Signals</h2>
     </div>
     <div class="item">
-    <h3>AWS 把 Aurora 改造成智能体就绪数据库，四项预览能力同日发布</h3>
+    <h3>Databricks 把指标定义改成查询时可组合，语义层不再预先建大模型</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/">AWS 官方博客</a><br><b>摘要：</b> AWS 12 月 2 日在 re:Invent 发布四项 Aurora 预览能力：PostgreSQL 数据库分支用写时复制在约一分钟内生成隔离的生产库副本，分支继承父集群的安全设置、访问控制与动态脱敏策略；数据组让单个集群容纳上千个数据组，每组有独立加密密钥、可单独备份恢复与迁移；数据库集群组把跨集群的表迁移与统一备份恢复做成一组运维（Aurora MySQL 先预览、PostgreSQL 随后）；Aurora PostgreSQL 与 S3 Tables 集成在数分钟内把运营数据持续复制为 Apache Iceberg 表，自动处理 schema 变更并在 Glue Data Catalog 注册。AWS 把要承接的两类需求称为构建类智能体与运行类智能体：前者以机器速度建库改表，后者要同时读实时事务与历史数据。<br><b>为什么对数据平台重要：</b> 数据库的设计假设第一次从「人按周期提交变更」转向「智能体高频并行试错」：分支与数据组把测试环境的创建成本压进平台，运营数据直入湖仓则把 ETL 从智能体读历史数据的路径上移除。四项均为预览且版本与区域限制不一（数据组需 PostgreSQL 19 beta、仅在俄亥俄预览环境可用），选型时应把正式可用范围、分支计费与 Iceberg 表维护责任列为核对项，而不是按发布会清单规划迁移。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents">Databricks 官方博客</a><br><b>摘要：</b> Databricks 12 月 3 日在 Unity Catalog Semantics 发布两项 Beta 能力：query-time joins 允许 metric view 在普通 SQL 中与其他指标视图、表和视图连接，由 SQL 引擎在 MEASURE() 求值时防止连接造成的度量重复，多对多连接同样适用；relationship constraints 允许用 SQL 信息约束在 Unity Catalog 中声明指标视图之间的关系，供智能体与 BI 工具发现并据此生成连接。两项能力在 Databricks Runtime 19 及以上与 SQL warehouses 可用，官方称 Genie 等智能体可直接在查询时组合受治理的指标。<br><b>为什么对数据平台重要：</b> 传统语义模型要在建模时穷举指标、维度与过滤的组合，智能体的分析范围却在提问时才确定；把防重复聚合放进 SQL 引擎、把关系声明交给目录，等于把指标治理与分析范围解耦，语义层从一次性大模型变成可组合的定义集。对选型而言，新的核对项是跨团队指标能否在同一目录被独立治理后再组合、Beta 阶段的查询代价与权限边界，以及现有 BI 工具是否需要改造才能发现这些关系。</div>
 </div>
 <div class="item">
-    <h3>阿里云发布上下文数据湖 Context Lake，业务上下文成为独立数据层</h3>
+    <h3>腾讯云把执行计划基线做进 PostgreSQL 内核，计划漂移可一键回滚</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.cnr.cn/tech/techgd/20261202/t20261202_527890129.shtml">央广网大会实录</a><br><b>摘要：</b> 阿里云 12 月 2 日在上海「码上2027」大会升级企业级 Agent 平台 AgentCore，并发布上下文数据湖 Context Lake：把企业知识库、业务系统数据、多模态数据资产、对话记录与 Agent 执行反馈组织成可调用、可持续更新的上下文，经 Skill、MCP、API 提供给 Qoder、千问办公与企业自建 Agent，在权限控制下让不同智能体复用同一套业务知识。同期推出智能研发平台 AutoWonder 开源版与 Agentic SDLC Platform 商业版，阿里云称实测每单交付耗时降低约 75%。据大会披露，孩子王已用其支撑 300 多个业务 Agent、覆盖 400 多个场景，客均 GMV 提升近 6.6%；小红书重复问题处理耗时降低 30%。这些数字均为厂商客户案例口径，未见第三方复现。<br><b>为什么对数据平台重要：</b> 上下文从提示词与自建检索管道，变成有独立产品形态、可被多个智能体共享的数据层，并以权限控制作为复用边界；这与把语义层托管为平台服务的路线正面相遇，差别在于它把多模态资产与执行反馈一并纳入。对采购方而言，新的核对项是上下文能否跨厂商导出、按什么粒度计费，以及客户案例的口径能否在自有负载复现。</div>
-</div>
-<div class="item">
-    <h3>Snowflake 扩大与微软合作，承诺约五年向 Azure 投入数十亿美元</h3>
-    
-    <div class="body"><b>来源：</b> <a href="https://www.snowflake.com/en/news/press-releases/snowflake-expands-microsoft-collaboration/">Snowflake 官方新闻稿</a><br><b>摘要：</b> Snowflake 12 月 2 日宣布扩大与微软的多年合作，承诺未来约五年向 Azure 投入数十亿美元基础设施支出，高于此前 10 亿美元的五年承诺。双方将深化 Cortex AI 与 Microsoft Foundry、Copilot 的集成，并在 OneLake 与 Snowflake 之间推进开放数据互通：扩展原生 Apache Iceberg 支持，实现双向读写、元数据联邦与统一治理，让客户不搬动或复制数据即可跨两个平台工作；同时就 Iceberg、Polaris、Open Data Sharing 与孵化中的 Apache Ossie 等开放标准协作。Snowflake 称其已在 20 个 Azure 区域运营。<br><b>为什么对数据平台重要：</b> 一家独立数据平台把数十亿美元的云支出写进多年承诺，采购逻辑里「选平台」与「选云」的耦合又被收紧一层；而 Iceberg 双向读写与元数据联邦，把跨厂商互通从只读联邦推进到可写与共治。这类互通目前仍属协议与路线图层面的承诺，落地范围、正式可用时间与治理责任归属需在合同里逐项确认。</div>
+    <div class="body"><b>来源：</b> <a href="https://news.qq.com/rain/a/20261203A0BF9200">腾讯云数据库官方公众号</a><br><b>摘要：</b> 腾讯云 12 月 3 日发布云数据库 PostgreSQL 的内核级 SQL 计划管理插件 tencentdb_spm：按执行次数阈值自动把已验证计划捕获为基线，命中基线的 SQL 依据结构化计划大纲转成的 hint 执行，并在生成后二次校验 plan_id，不一致就回退标准优化器；候选计划不自动生效，replay_compare 用捕获时的参数快照做多轮真实回放对比，evolve_plan_baselines 只输出转正建议。另有 rollback_plan、activate_plan、SQL Patch、diagnose_param_sensitivity 与 plan_evolve_log 全链路审计，官方称整体 TPS 开销控制在 3% 以内。该数字为厂商自测口径，未见第三方复现。<br><b>为什么对数据平台重要：</b> 执行计划漂移长期靠 DBA 人工定位、改写 SQL 或加 hint 处理；把捕获、固定、演进对比与回滚收进内核，等于把这类稳定性治理从个人经验变成可审计的平台能力，并以「最坏回到原始计划」为兜底。对采购方的意义在于评估托管数据库时，可以把计划可回滚性列为运维项；但 3% 开销、参数敏感度诊断的三档结论都还需要在自有负载上复现，且插件需预加载、对版本与实例范围有限制。</div>
 </div>
   </div>
 
@@ -209,9 +204,19 @@
       <h2>Product & Tech</h2>
     </div>
     <div class="item">
-    <h3></h3>
+    <h3>Snowflake 把 AI 函数纳入声明式管理，CREATE OR ALTER 与 DCM 定义同时 GA</h3>
     
-    <div class="body">今日无合格信息。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga">Snowflake 官方发布说明</a><br><b>摘要：</b> Snowflake 12 月 3 日的发布说明宣布两项能力正式可用：CREATE OR ALTER AI FUNCTION 在 AI 函数不存在时创建、已存在时按语句定义改写；DCM Projects 定义文件支持 DEFINE AI FUNCTION，可声明式管理用户自定义 AI 函数，并由 DCM 管理其整个部署生命周期。<br><b>对数据平台的影响：</b> AI 函数此前更像散落在仓库里的临时对象，声明式管理把它纳入与表、视图同类的可版本化、可重复部署资产，团队能把函数签名与模型相关定义的变更走同一条发布流水线。这是工程效率层面的补齐而非能力扩张，实际收益取决于 DCM Projects 在现有发布流程中的覆盖率，以及跨环境迁移时函数依赖的治理责任如何划分。</div>
+</div>
+<div class="item">
+    <h3>Rocket Software 与 HPE 把 Vertica 湖仓和全闪存对象存储组成本地部署方案</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.globenewswire.com/news-release/2026/12/03/3414807/0/en/rocket-software-advances-enterprise-analytics-and-ai-with-hpe.html">GlobeNewswire 官方新闻稿</a><br><b>摘要：</b> Rocket Software 12 月 3 日宣布扩大与 HPE 的合作：Vertica Eon Mode 的存算分离架构搭配 HPE Alletra Storage MP X10000 全闪存、S3 兼容共享存储，并在 HPE Morpheus HVM 虚拟化层完成验证；Vertica 侧支持 Apache Iceberg 开放表格式、库内机器学习与向量检索，HPE 侧从文档、图像、日志中抽取元数据与业务上下文并以开放格式供分析使用。官方稿称基准测试中该组合相较某公有云平台最高快 8.3 倍，未给出对手名称、测试配置、价格与正式可用时间。<br><b>对数据平台的影响：</b> 把湖仓能力放到客户自持的存算分离硬件上，回应的是数据主权与混合部署的采购诉求：分析与 AI 负载的落点可以按成本、治理与控制要求选择，而不再默认绑定公有云。但这是方案级组合与厂商自测基准，缺少可复现的测试细节与定价，选型时应把它当作一条待验证的部署路径，而不是性能结论。</div>
+</div>
+<div class="item">
+    <h3>Databricks 外部知识源转 GA，本体与血缘改为按连接单独开关</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december">Databricks 官方 12 月发布说明</a><br><b>摘要：</b> Databricks 12 月 3 日的官方发布说明列出三项同日变化：External knowledge sources 转为正式可用，Power BI 连接支持血缘，且本体与血缘改为按每个连接单独开关，不再从 Previews 页统一控制；Unity Gateway 支持自带 GitHub Copilot 订阅，把 Copilot 应用接到受治理的模型、MCP 工具与技能；工作区管理员可通过托管编码智能体配置发布 Claude Code 与 Codex 的原生设置（Beta）。该页其余条目日期为 12 月 2 日及更早，不在本期窗口。<br><b>对数据平台的影响：</b> 外部知识源从预览转正式可用、并按连接粒度开关本体与血缘，说明语义层的治理边界正从「整个工作区开或关」细化到单个数据源连接；把外部编码智能体接入统一网关，则把治理对象从数据资产扩到访问数据的工具链。对平台方而言，需要同步核对的是连接级开关带来的血缘断点，以及外部订阅接入后的权限与审计口径。</div>
 </div>
   </div>
 
@@ -222,9 +227,9 @@
       <h2>Views & Research</h2>
     </div>
     <div class="item">
-    <h3>Constellation Research 与 McKnight：Aurora 补齐了运维短板，但没有拉开差距</h3>
+    <h3>深圳市公布公共数据开放管理办法，全量编目与可信数据空间写成法定流程</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.techtarget.com/news/aws-intros-aurora-database-features-to-boost-ai-development/876100/">TechTarget 采访实录</a><br><b>核心观点：</b> Constellation Research 分析师 Michael Ni 认为，这批能力把开发与数据库团队原本自建的测试环境、扩库与管道工作收进平台，「AWS 并没有开辟全新的能力空间」，Databricks Lakebase、PlanetScale 等已提供可比能力，数据与分析厂商正争抢同一批应用负载。McKnight Consulting 总裁 William McKnight 同样认为四项能力只补齐运维短板、拉平竞争而不构成差异化；他点名 Aurora 仍需解决向量索引在千万级以上的时延陡增，以及并发智能体写入下的磁盘 I/O 与锁竞争。上述判断出自媒体采访引语，未见机构正式报告全文。<br><b>映射到数据平台的判断：</b> 把「智能体就绪」当作选型标签并不可靠：分支、高密度租户与零 ETL 正在变成数据库的通用底座能力，真正的差异会移到智能体并发写入下的稳定性、向量检索的长尾时延与单次查询成本。评估应对着自有负载做验证，而不是比对功能清单；厂商给出的性能数字同样需要第三方复现。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.sz.gov.cn/zfgb/2026/gb1431/content/post_13092999.html">深圳市人民政府公报</a><br><b>核心观点：</b> 深圳市人民政府 12 月 3 日在政府公报公布市政府令第 372 号《深圳市公共数据开放管理办法》，共八章七十五条，自 2027 年 7 月 1 日起施行。办法把公共数据分为无条件开放、有条件开放、不予开放三类，要求对全市公共数据全量编目并编制统一开放目录，对汇聚后的开放目录做安全合规技术审查；有条件开放须在指定的可信数据空间内按原始数据不出域、可用不可见原则使用，配套统一的数据脱敏中心与脱敏规范；并明确鼓励人工智能企业利用公共数据开展大模型开发、训练和应用。办法同时写入容错条款：依规开放且尽到合理注意义务、因难以预见因素造成损失的，依法不作负面评价、免予承担责任。<br><b>映射到数据平台的判断：</b> 这份规章把目录、分类分级、脱敏、可信数据空间与全过程审计从平台的可选能力变成供给方的法定义务，数据平台在这类项目里的交付边界会随之从「提供一个门户」扩到可核验、可追溯、可审计的治理链路。对厂商而言，产品要对照的是分级与开放类型的对应关系、有条件开放的申请与方案审核流程，以及脱敏失效、超范围使用的监测预警；对采购方而言，2027 年 7 月施行前的配套标准与实施方案仍是最大变量。</div>
 </div>
   </div>
 
@@ -240,9 +245,9 @@
     <!-- <span class="funding-tag tag-ipo">IPO</span> -->
     <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
     <div class="item">
-    <h3>【财报发布】Snowflake FY2027 Q3 营收增 43%，AI 负载压低毛利率</h3>
+    <h3></h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm">Snowflake 8-K 附件（SEC EDGAR）</a><br><b>核心数据：</b> FY2027 Q3 总营收 17.4 亿美元、同比增 43%；产品收入 16.82 亿美元、增 45%（连续第四个季度加速）；净收入留存率 129%；过去 12 个月产品收入超 100 万美元的客户 906 家、增 32%；剩余履约义务 95.7 亿美元、增 21%；Q4 产品收入指引 17.19 亿至 17.24 亿美元。Non-GAAP 营业利润 2.882 亿美元、利润率 16.6%，GAAP 营业亏损 2.245 亿美元；Non-GAAP 产品毛利率 72.6%，低于上年同期的 76%。<br><b>摘要：</b> Snowflake 12 月 2 日发布截至 10 月 31 日的 FY2027 第三季度财报，产品收入增速较上年同期的 29% 明显抬升，并上调全年产品收入指引至 62.32 亿美元。管理层把增长归因于 AI 产品采用扩大；财报口径同时显示 AI 工作负载拖累毛利：Non-GAAP 产品毛利率由 76% 降至 72.6%，调整后每股收益 0.57 美元低于市场预期的 0.60 美元。<br><b>对数据平台的影响：</b> 产品收入加速与百万美元级客户数增长，说明企业把智能体与 AI 工作负载放到数据平台上的支出仍在扩张；但毛利率下行提示这轮用量的成本结构尚未稳定，消费型计费下 AI 负载是否稀释单位利润，会成为后续财报的核心观察项。采购方应把「能力可用」与「长期单位成本」分开核算。</div>
+    <div class="body">今日无合格信息。</div>
 </div>
   </div>
 
@@ -253,25 +258,20 @@
       <h2>Watchlist</h2>
     </div>
     <div class="item">
-    <h3>【跟踪】Databricks 融资洽谈估值升至约 2320 亿美元，TPG 拟领投</h3>
+    <h3>【降级】Zeta Global 拟以最高 7.25 亿美元收购 Tealium，把同意与身份治理并入智能体数据层</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://news.qq.com/rain/a/20261203A05QN100">腾讯新闻转述《华尔街日报》</a><br><b>为什么值得继续看：</b> 12 月 2 日多家媒体报道 Databricks 正洽谈新一轮融资，估值约 2320 亿美元（不含本轮筹资），TPG 拟领投，计划募集 20 亿至 30 亿美元；较 8 月上一轮 1900 亿美元估值高逾 20%，报道并称公司年化营收已超 70 亿美元。同类消息在 11 月下旬曾以约 2250 亿美元估值流传，本次新增的是领投方、筹资区间与估值口径上修；公司与 TPG 均未置评，谈判仍可能变化。<br><b>需要等待什么信号确认：</b> 公司或 SEC 文件的正式确认、最终估值与条款、资金用途是否指向 Lakebase 与 AI 数据平台，以及是否推进 IPO；在此之前不作为已确认事实进入资本板块。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.sec.gov/Archives/edgar/data/1851003/000119312526485185/zeta-ex99_1.htm">Zeta Global 8-K 附件（SEC EDGAR）</a><br><b>为什么值得继续看：</b> Zeta 12 月 2 日签署最终并购协议并同步提交 8-K：前期对价 5.25 亿美元，其中 1.75 亿美元现金、3.5 亿美元 Zeta A 类股，另有最高 2 亿美元与 2027 至 2029 财年营收及调整后 EBITDA 挂钩的股票对赌，总对价上限 7.25 亿美元；Tealium 2025 年约 1.7 亿美元营收以经常性收入为主，营收成本率低于 30%，客户含全球前二十大银行中的八家。交易预计 2026 年第四季度完成，尚未交割。Tealium 做的是实时数据采集、身份与同意治理，Zeta 计划将其并入 AthenaOS 并组建新业务单元。原始公告日期为 12 月 2 日，早于本期窗口起点，按时效规则不进入资本板块。<br><b>需要等待什么信号确认：</b> 交割完成公告与最终对价、对赌条件是否触发；Tealium 的同意与身份治理能力并入后是否仍保持跨厂商中立，以及其接口与既有客户合同、数据驻留安排如何延续。这些都决定它是否会改变企业数据治理层的采购选项。</div>
 </div>
 <div class="item">
-    <h3>【跟踪】MongoDB 电话会：Atlas 增速停在 29%，Firebolt 整合要等 2028 财年</h3>
+    <h3>【降级】Databricks 列级更新进入 Beta，加列不再整表重写但发布日期不可证</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.zhitongcaijing.com/content/detail/1532060.html">智通财经财报电话会实录</a><br><b>为什么值得继续看：</b> 12 月 2 日的财报电话会把 12 月 1 日财报里的两个隐忧讲明：Atlas 营收增速连续第六个季度停在 29%，管理层指引第四季度约 26%、全年约 28%；11 月以约 1.64 亿美元净现金完成的 Firebolt 收购，年收入仅数百万美元，整合能力预计 2028 财年初才向 Atlas 与 Enterprise Advanced 客户推出。CFO 称 Atlas 本季高于指引 270 个基点、过去四季大致高出 200 至 300 个基点，业务随规模扩大更可预测。<br><b>需要等待什么信号确认：</b> Atlas 增速是否如指引回落、Firebolt 整合后「实时分析跑在运营数据上」的正式可用时间与定价，以及这笔收购对毛利率与自由现金流的实际影响。</div>
-</div>
-<div class="item">
-    <h3>【降级】信通院发布《数据智能体研究报告（2026）》，官方全文与日期未见</h3>
-    
-    <div class="body"><b>来源：</b> <a href="https://stock.10jqka.com.cn/20261202/c682451177.shtml">同花顺大会报道</a><br><b>为什么值得继续看：</b> 12 月 1 至 3 日「人工智能+」产业生态大会期间，中国信通院工业互联网与物联网研究所与中国互联网协会人工智能工作委员会联合发布《数据智能体研究报告（2026）》，首次界定数据智能体的内涵与六项能力特征，提出供给、流通、应用、安全治理四类智能体与数据安全智能体能力成熟度模型，并点名模型幻觉、行为越权、权责模糊三大落地挑战。该分类若成为行业共识，会直接影响数据平台在治理与审计上的产品边界。<br><b>需要等待什么信号确认：</b> 信通院官方报告全文与确切发布日期（现有报道只给大会区间）、四类智能体的能力清单是否落到可核验的接口或标准，以及是否有厂商按此模型调整产品口径。目前仅见参编单位转述。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/efficient-column-updates-add-and-update-columns-10x-faster">Databricks 官方博客</a><br><b>为什么值得继续看：</b> Databricks 公布 Efficient Column Updates（Beta）：填充新列时只把新值写入与数据文件并列的 sidecar 文件，读取时由引擎拼合，避开开放表格式 copy-on-write 导致的整表重写；沿用 ALTER TABLE 与 UPDATE，走不了快路径时退回标准更新。官方测试为 50 GB、600 万行、1000 列的表，加列并填充从 15 分钟降到 88 秒，约 10 倍；仅支持 Unity Catalog 托管 Delta 表、Databricks Runtime 19 及以上，并要求建表时开启 catalog commits、行追踪、删除向量与 id 模式列映射，Iceberg 支持仍在推进。该博客页面未标注发布日期，第三方聚合时间戳指向 12 月 3 日，窗口归属无法从一手页确认，故降级收录。<br><b>需要等待什么信号确认：</b> 官方博客或发布说明补上可核验的发布日期；Runtime 19 与表属性前置条件在现有湖仓上的改造范围；sidecar 文件对读取放大、Compaction 与跨引擎兼容的实际影响；以及该能力进入 Apache Iceberg 规范的提案与落地时间。</div>
 </div>
   </div>
 
   <div class="footer">
     <p>Powered by Data+AI Daily Brief</p>
-    <p>信息截至北京时间 2026-12-03 08:00</p>
+    <p>信息截至北京时间 2026-12-04 08:00</p>
   </div>
 
 </div>
