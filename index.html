@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data+AI 全球日报 | 2026-12-04</title>
+<title>Data+AI 全球日报 | 2026-12-07</title>
 <style>
   :root {
     --primary: #1a73e8;
@@ -162,7 +162,7 @@
 
   <div class="header">
     <h1>📊 Data+AI 全球日报</h1>
-    <div class="date">2026-12-04 · 严格只包含过去24小时信息</div>
+    <div class="date">2026-12-07 · 严格只包含过去24小时信息</div>
   </div>
 
   <!-- 根据实际日报内容填充以下模板 -->
@@ -170,12 +170,12 @@
   <div class="summary-box">
     <h2>🔥 今日最重要的3个变化</h2>
     <ol>
-      <li>语义层开始按查询时组合而非预先建模型</li>
-      <li>数据库把运维经验固化成可回滚的平台能力</li>
-      <li>数据治理的边界正从产品能力变成制度约束</li>
+      <li>平台把选键、刷新与鉴权这些工程判断收进默认行为</li>
+      <li>目录与权限的边界正从表延伸到文件与多云部署</li>
+      <li>制度开始把数据流通与出境写成可执行的判定流程</li>
     </ol>
     <div class="verdict">
-      <strong>总判断：</strong>智能体把改表、改语义、改计划都变成高频动作，平台因此把治理收进内核：指标在查询时组合，执行计划可回滚，元数据和指标定义由目录统一托管。该核对的不是功能清单，而是预览与正式可用的范围、跨引擎导出的能力，以及厂商自测数字能否在自有负载复现。
+      <strong>总判断：</strong>自动化越往底层走，验收口径越要跟着变：平台替团队决定聚簇键、刷新范围和鉴权默认值后，要核对的不是功能清单，而是何时生效、按什么计费、异常能否回退，以及跨云后治理责任由谁承担。国内制度同步把流通与出境写成流程，选型会更早落在合规与可迁移性上。
     </div>
   </div>
 
@@ -186,14 +186,19 @@
       <h2>Top Signals</h2>
     </div>
     <div class="item">
-    <h3>Databricks 把指标定义改成查询时可组合，语义层不再预先建大模型</h3>
+    <h3>Databricks 把卷内文件分析转正，目录治理扩展到非结构化文件</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents">Databricks 官方博客</a><br><b>摘要：</b> Databricks 12 月 3 日在 Unity Catalog Semantics 发布两项 Beta 能力：query-time joins 允许 metric view 在普通 SQL 中与其他指标视图、表和视图连接，由 SQL 引擎在 MEASURE() 求值时防止连接造成的度量重复，多对多连接同样适用；relationship constraints 允许用 SQL 信息约束在 Unity Catalog 中声明指标视图之间的关系，供智能体与 BI 工具发现并据此生成连接。两项能力在 Databricks Runtime 19 及以上与 SQL warehouses 可用，官方称 Genie 等智能体可直接在查询时组合受治理的指标。<br><b>为什么对数据平台重要：</b> 传统语义模型要在建模时穷举指标、维度与过滤的组合，智能体的分析范围却在提问时才确定；把防重复聚合放进 SQL 引擎、把关系声明交给目录，等于把指标治理与分析范围解耦，语义层从一次性大模型变成可组合的定义集。对选型而言，新的核对项是跨团队指标能否在同一目录被独立治理后再组合、Beta 阶段的查询代价与权限边界，以及现有 BI 工具是否需要改造才能发现这些关系。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/ai-bi/release-notes/2026#analyze-files-in-volumes-with-genie-agents-is-generally-available">Databricks 官方 12 月发布说明</a><br><b>摘要：</b> Databricks 12 月 4 日宣布 Genie Agent 分析 Unity Catalog 卷内文件正式可用：作者可挂载含 PDF、Word 文档、演示稿和图片的卷，业务用户在 Agent mode 下跨这些文件与智能体的结构化数据提问，平台自动解析建索引并随文件变化保持同步。官方限制包括须用 Agent mode、单个智能体最多挂 10 个卷、仅支持 Unity Catalog 托管卷、每工作区挂到智能体的卷最多 250 个、每卷最多 1 万份文件，超过 100 MB 或 500 页的文件跳过。<br><b>为什么对数据平台重要：</b> 此前目录治理的对象是表、指标与权限，文档要靠单独的知识库或检索管道接入；把文件索引放进受治理的卷并自动同步，等于把非结构化资料纳入同一套权限与生命周期。工程上少了自建解析与同步链路，但新增的核对项是索引成本、卷与文件的配额边界，以及大文件被跳过带来的答案覆盖缺口。</div>
 </div>
 <div class="item">
-    <h3>腾讯云把执行计划基线做进 PostgreSQL 内核，计划漂移可一键回滚</h3>
+    <h3>Snowflake 把聚簇键选择交给平台，自动选键验证后才计费</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://news.qq.com/rain/a/20261203A0BF9200">腾讯云数据库官方公众号</a><br><b>摘要：</b> 腾讯云 12 月 3 日发布云数据库 PostgreSQL 的内核级 SQL 计划管理插件 tencentdb_spm：按执行次数阈值自动把已验证计划捕获为基线，命中基线的 SQL 依据结构化计划大纲转成的 hint 执行，并在生成后二次校验 plan_id，不一致就回退标准优化器；候选计划不自动生效，replay_compare 用捕获时的参数快照做多轮真实回放对比，evolve_plan_baselines 只输出转正建议。另有 rollback_plan、activate_plan、SQL Patch、diagnose_param_sensitivity 与 plan_evolve_log 全链路审计，官方称整体 TPS 开销控制在 3% 以内。该数字为厂商自测口径，未见第三方复现。<br><b>为什么对数据平台重要：</b> 执行计划漂移长期靠 DBA 人工定位、改写 SQL 或加 hint 处理；把捕获、固定、演进对比与回滚收进内核，等于把这类稳定性治理从个人经验变成可审计的平台能力，并以「最坏回到原始计划」为兜底。对采购方的意义在于评估托管数据库时，可以把计划可回滚性列为运维项；但 3% 开销、参数敏感度诊断的三档结论都还需要在自有负载上复现，且插件需预加载、对版本与实例范围有限制。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-04-optima-clustering-key-selection-ga">Snowflake 官方发布说明</a><br><b>摘要：</b> Snowflake 12 月 4 日宣布 Optima Clustering 的自动聚簇键选择正式可用：建表或改表时用 CLUSTER BY AUTO 启用，已有显式键须先删除；官方称仅在预期查询收益值得成本时才应用键，应用后持续观察表现并在性能回退时调整，用户可随时换回显式键或删键。IS_CLUSTER_BY_AUTO 字段可区分键由谁选定，出现在 SYSTEM$CLUSTERING_INFORMATION、SHOW TABLES 与 ACCOUNT_USAGE 等视图中。计费与手工选键有三处不同：重叠系数恒为 1、开始按自动键聚簇不收一次性费用、不为试验计费，只在选定并验证键之后对后续摄入计费。<br><b>为什么对数据平台重要：</b> 聚簇键长期由 DBA 依据查询模式手工指定，试错要承担一次性重聚簇成本；平台接管后，物理设计变成可观察、可撤回的服务，且把费用后移到验证之后。对成本管理的意义是把哪张表值得聚簇从经验判断变成低门槛试点，但重叠系数固定为 1、手工键可在 0 到 1 之间浮动，长期写入密集的表未必更便宜，需用同一结算周期核对仓库、聚簇与存储三项账。</div>
+</div>
+<div class="item">
+    <h3>Snowflake 混合表覆盖三大云商用区域，部署选择扩到 Google Cloud</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-04-hybrid-tables-gcp-ga">Snowflake 官方发布说明</a><br><b>摘要：</b> Snowflake 12 月 4 日的发布说明宣布 hybrid tables 在 Google Cloud 全部商用区域正式可用，此前已在 AWS 与 Microsoft Azure 商用区域正式可用。该说明未附性能数字、定价与额外区域限制，具体云与区域清单指向官方支持矩阵。<br><b>为什么对数据平台重要：</b> 混合表把事务与分析能力放在同一产品里，可用范围从两家云扩到三家，多云选型时不再因该能力被锁定在单一云。对采购方而言，值得核对的是同一份表在跨云灾备、跨区域复制与现有权限模型下的行为，以及三云覆盖是否同时带来对等的性能与计费口径；官方发布说明本身没有给出这些可比数据。</div>
 </div>
   </div>
 
@@ -204,19 +209,24 @@
       <h2>Product & Tech</h2>
     </div>
     <div class="item">
-    <h3>Snowflake 把 AI 函数纳入声明式管理，CREATE OR ALTER 与 DCM 定义同时 GA</h3>
+    <h3>Ray 默认开启令牌鉴权，Ray Data 加入实验性血缘重建</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga">Snowflake 官方发布说明</a><br><b>摘要：</b> Snowflake 12 月 3 日的发布说明宣布两项能力正式可用：CREATE OR ALTER AI FUNCTION 在 AI 函数不存在时创建、已存在时按语句定义改写；DCM Projects 定义文件支持 DEFINE AI FUNCTION，可声明式管理用户自定义 AI 函数，并由 DCM 管理其整个部署生命周期。<br><b>对数据平台的影响：</b> AI 函数此前更像散落在仓库里的临时对象，声明式管理把它纳入与表、视图同类的可版本化、可重复部署资产，团队能把函数签名与模型相关定义的变更走同一条发布流水线。这是工程效率层面的补齐而非能力扩张，实际收益取决于 DCM Projects 在现有发布流程中的覆盖率，以及跨环境迁移时函数依赖的治理责任如何划分。</div>
+    <div class="body"><b>来源：</b> <a href="https://github.com/ray-project/ray/releases/tag/ray-2.61.0">Ray 官方 GitHub 发布页</a><br><b>摘要：</b> Ray 12 月 5 日发布 2.61.0：所有集群默认启用令牌鉴权，ray.init() 为本地新集群生成令牌，ray start --head 不再在无令牌时启动，ray up 与自动扩缩负责分发，Prometheus 指标端点也要求令牌；这是破坏性变更，2.60 及更早的节点与客户端需补令牌或显式设 RAY_AUTH_MODE=disabled。Ray Data 新增实验性血缘重建，默认关闭，开启后跟踪执行中数据块血缘、按资源与背压自动重建丢失块，不再依赖 Ray Core 重建；DataSource V2 增加 ORC、text、MCAP 读取器和 Gravitino Iceberg REST 目录提供者。<br><b>对数据平台的影响：</b> 把鉴权默认值从可选项改成全链路要求，影响的是生产集群的升级路径：仪表盘、命令行、指标抓取与 KubeRay、Spark 集成都要同步分发凭据，否则升级即中断。血缘重建则把长时数据管道的容错责任下沉到 Ray Data，减少集群超额订阅；但默认关闭且仍属实验特性，现有流水线升级时应先按破坏性变更清单改配置，再单独评估该特性的收益。</div>
 </div>
 <div class="item">
-    <h3>Rocket Software 与 HPE 把 Vertica 湖仓和全闪存对象存储组成本地部署方案</h3>
+    <h3>Snowflake 动态表让顶层窗口函数复用已存值，维表历史化管线刷新更省</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.globenewswire.com/news-release/2026/12/03/3414807/0/en/rocket-software-advances-enterprise-analytics-and-ai-with-hpe.html">GlobeNewswire 官方新闻稿</a><br><b>摘要：</b> Rocket Software 12 月 3 日宣布扩大与 HPE 的合作：Vertica Eon Mode 的存算分离架构搭配 HPE Alletra Storage MP X10000 全闪存、S3 兼容共享存储，并在 HPE Morpheus HVM 虚拟化层完成验证；Vertica 侧支持 Apache Iceberg 开放表格式、库内机器学习与向量检索，HPE 侧从文档、图像、日志中抽取元数据与业务上下文并以开放格式供分析使用。官方稿称基准测试中该组合相较某公有云平台最高快 8.3 倍，未给出对手名称、测试配置、价格与正式可用时间。<br><b>对数据平台的影响：</b> 把湖仓能力放到客户自持的存算分离硬件上，回应的是数据主权与混合部署的采购诉求：分析与 AI 负载的落点可以按成本、治理与控制要求选择，而不再默认绑定公有云。但这是方案级组合与厂商自测基准，缺少可复现的测试细节与定价，选型时应把它当作一条待验证的部署路径，而不是性能结论。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-04-dynamic-tables-scd-type-2-lead-lag">Snowflake 官方发布说明</a><br><b>摘要：</b> Snowflake 12 月 4 日宣布：对使用顶层 LEAD 或 LAG 窗口函数的受支持定义，Dynamic Tables 增量刷新现在复用已存值以减少刷新工作，可加速保留客户、产品等记录历史变化的 SCD Type 2 管线。发布说明未给出性能倍数、支持定义的具体边界或额外计费口径，细节指向刷新优化文档。<br><b>对数据平台的影响：</b> 维表历史化是数仓里最常见、也最容易被重复计算的一类管线；把窗口函数的增量优化做进刷新引擎，减少的是每天照常发生的重算量，属于工程效率与成本层面的改进而非新能力。实际收益取决于现有定义是否落在顶层窗口函数这一支持范围内，应先在自有管线上对照刷新耗时与计算用量，而不是直接套用场景名称。</div>
 </div>
 <div class="item">
-    <h3>Databricks 外部知识源转 GA，本体与血缘改为按连接单独开关</h3>
+    <h3>中国电信把星海大数据产品体系拆成标品、组件与底座三层</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december">Databricks 官方 12 月发布说明</a><br><b>摘要：</b> Databricks 12 月 3 日的官方发布说明列出三项同日变化：External knowledge sources 转为正式可用，Power BI 连接支持血缘，且本体与血缘改为按每个连接单独开关，不再从 Previews 页统一控制；Unity Gateway 支持自带 GitHub Copilot 订阅，把 Copilot 应用接到受治理的模型、MCP 工具与技能；工作区管理员可通过托管编码智能体配置发布 Claude Code 与 Codex 的原生设置（Beta）。该页其余条目日期为 12 月 2 日及更早，不在本期窗口。<br><b>对数据平台的影响：</b> 外部知识源从预览转正式可用、并按连接粒度开关本体与血缘，说明语义层的治理边界正从「整个工作区开或关」细化到单个数据源连接；把外部编码智能体接入统一网关，则把治理对象从数据资产扩到访问数据的工具链。对平台方而言，需要同步核对的是连接级开关带来的血缘断点，以及外部订阅接入后的权限与审计口径。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.cnii.com.cn/rmydb/202612/t20261206_772993.html">人民邮电报·中国工信新闻网</a><br><b>摘要：</b> 12 月 4 日至 6 日广州数智科技生态大会期间，中国电信数据发展中心发布星海大数据产品体系与星海御风 2.0：产品体系分标品、组件、底座三层，底座层含星海可信数据空间、星海本体智能平台与锐鉴 AI 代码安全审计，组件层以具身智能跨境平台覆盖出境合规、可信连接与存证审计，标品层把企业征信与联盟共享风险数据封装成风控产品。官方称已汇聚超 1000 个高质量数据集和 20 万亿条 Token 通信行业数据；星海御风 2.0 提供私有化标准版与一体机两种交付，覆盖十大重点领域、百余个风险场景，风险模型精确率超 80%、线索研判效率提升 50% 以上，均为厂商口径。<br><b>对数据平台的影响：</b> 把语义建模、可信流通与场景产品分成可复用组件和标准化标品，是国内运营商把数据要素能力做成产品体系的落地方式；对采购方更有参考价值的是交付形态与治理边界——本体智能平台负责多源异构数据的语义组织，可信数据空间用隐私计算与数据沙箱处理流通，私有化与一体机则回应数据不出域的要求。精确率与效率数字均来自厂商自述，未见第三方复现或测试配置。</div>
+</div>
+<div class="item">
+    <h3>Databricks 开放模型与推理档位选择，并预告免费额度计费变化</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december#choose-models-and-reasoning-effort-across-genie">Databricks 官方平台发布说明</a><br><b>摘要：</b> Databricks 12 月 4 日宣布，Genie Code、Genie One 与 Genie Agents 现在可指定具体模型和推理投入档位，Auto 仍是官方推荐的质量与性价比设置。同步预告一项变更：使用指定模型的请求计入 Genie 每月免费额度的方式将调整，具体口径放在 What's coming 页面，发布说明未给出生效日期与新额度数值。<br><b>对数据平台的影响：</b> 把模型与推理档位暴露给使用者，等于把智能体分析的成本与质量权衡从平台默认值交回团队，适合按任务难度分档预算。但计费规则同时要变，采购与成本归集需要跟着改：固定模型请求的免费额度口径、生效时间与超额计价都还没定，现阶段不宜据此重做预算模型，应先核对后续公告。</div>
 </div>
   </div>
 
@@ -227,9 +237,14 @@
       <h2>Views & Research</h2>
     </div>
     <div class="item">
-    <h3>深圳市公布公共数据开放管理办法，全量编目与可信数据空间写成法定流程</h3>
+    <h3>信通院徐志发：数据从可用资源转向可定价资本</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.sz.gov.cn/zfgb/2026/gb1431/content/post_13092999.html">深圳市人民政府公报</a><br><b>核心观点：</b> 深圳市人民政府 12 月 3 日在政府公报公布市政府令第 372 号《深圳市公共数据开放管理办法》，共八章七十五条，自 2027 年 7 月 1 日起施行。办法把公共数据分为无条件开放、有条件开放、不予开放三类，要求对全市公共数据全量编目并编制统一开放目录，对汇聚后的开放目录做安全合规技术审查；有条件开放须在指定的可信数据空间内按原始数据不出域、可用不可见原则使用，配套统一的数据脱敏中心与脱敏规范；并明确鼓励人工智能企业利用公共数据开展大模型开发、训练和应用。办法同时写入容错条款：依规开放且尽到合理注意义务、因难以预见因素造成损失的，依法不作负面评价、免予承担责任。<br><b>映射到数据平台的判断：</b> 这份规章把目录、分类分级、脱敏、可信数据空间与全过程审计从平台的可选能力变成供给方的法定义务，数据平台在这类项目里的交付边界会随之从「提供一个门户」扩到可核验、可追溯、可审计的治理链路。对厂商而言，产品要对照的是分级与开放类型的对应关系、有条件开放的申请与方案审核流程，以及脱敏失效、超范围使用的监测预警；对采购方而言，2027 年 7 月施行前的配套标准与实施方案仍是最大变量。</div>
+    <div class="body"><b>来源：</b> <a href="https://news.qq.com/rain/a/20261205A0B8E400">中国信通院 CAICT 转载</a><br><b>核心观点：</b> 中国信息通信研究院产业与规划研究所所长徐志发 12 月 5 日撰文解读《数字广东建设「十五五」规划》：数字化阶段重心在汇聚与共享，数智化阶段关注数据能否被模型调用、能否在流通中释放价值并作为生产要素定价配置，数据从可用的资源成为可定价的资本；规划提出到 2030 年升级为数智广东，全面优化治数、供数、用数环节，推进高质量数据集建设、产权登记与公共数据授权运营，并建设广东词元交易和服务中心、组建省数据集团、建立全省数据资源一本账。<br><b>映射到数据平台的判断：</b> 这一判断把数据平台的工作重心从打通与汇聚推向被调用、可计量、可定价：高质量数据集、产权登记与授权运营会要求平台保留来源、口径和调用记录，词元交易与服务中心则意味着按调用计量可能成为结算依据。对平台方的实际影响是元数据、权限与用量归集要更早进入架构；不过这些是规划部署与机构解读，尚缺具体技术标准、计价口径和落地时间表。</div>
+</div>
+<div class="item">
+    <h3>天津实施全国首个数据出境安全合规地方标准，三条路径写进流程</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://tj.people.com.cn/n2/2026/1207/c375366-41771640.html">人民网天津频道</a><br><b>核心观点：</b> 天津市地方标准《企业数据出境安全合规管理指南》12 月 5 日正式实施，由天津市互联网信息办公室组织制定，中国电子技术标准化研究院等参与起草，是全国首个针对数据出境安全合规的地方标准。标准把安全评估、标准合同、认证三条路径与负面清单制度融合，明确适用主体与出境行为判定，规范基本情况分析、豁免情形分析与路径判定流程，细化申报、备案、认证与负面清单使用备案程序，并给出合规管理要点、数据分类分级参考与个人信息示例，形成全链条闭环。<br><b>映射到数据平台的判断：</b> 此前出境合规多按个案判断，标准把它拆成可执行的判定流程，数据平台的分类分级、授权与处理记录、审计留痕就成了可核验的输入。对跨区域部署与跨境分析的影响集中在架构侧：哪些字段可出、走哪条路径、留存什么证据需要写进数据管道与权限模型。适用范围限于天津市企业，后续要看宣贯与配套细则，以及是否形成可复制到其他地区的实施口径。</div>
 </div>
   </div>
 
@@ -245,9 +260,9 @@
     <!-- <span class="funding-tag tag-ipo">IPO</span> -->
     <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
     <div class="item">
-    <h3></h3>
+    <h3>【收购兼并】Token Terminal 接手 Artemis 加密数据业务，客户与供应商关系同时重组</h3>
     
-    <div class="body">今日无合格信息。</div>
+    <div class="body"><b>来源：</b> <a href="https://tokenterminal.com/resources/newsletter/token-terminal-acquires-artemis-s-crypto-data-business">Token Terminal 官方公告</a><br><b>核心数据：</b> Token Terminal 12 月 4 日宣布同意收购 Artemis 的加密数据业务；双方将共同把 Artemis 的加密数据客户迁移到 Token Terminal，未来数周逐一直接联系客户说明过渡安排，现有 Token Terminal 客户不变。Artemis 保持独立，转向跨资产类别的投资智能体平台，并由 Token Terminal 作为其主要链上数据供应商。公告未披露交易金额与结构。<br><b>摘要：</b> 收购方定位是面向银行、资产管理机构、对冲基金与研究者的链上数据平台，提供标准化财务与运营指标以便横向比较区块链、去中心化应用与代币化资产；官方表述称，把更多投资者与研究者聚到同一套指标上，是其成为机构链上数据标准来源的一步。<br><b>对数据平台的影响：</b> 这是数据供应侧的整合：客户迁移、口径统一与供应商关系被同时重排，原来建在 Artemis 数据上的看板、接口与内部模型要面对一次实际的数据源切换。对企业数据采购的启示更通用——把业务指标建立在外部数据供应商的口径上时，迁移成本与口径连续性应写进合同条款；公告未给出金额、迁移时限与服务水平承诺，这两项才是判断整合效果的关键。</div>
 </div>
   </div>
 
@@ -258,20 +273,20 @@
       <h2>Watchlist</h2>
     </div>
     <div class="item">
-    <h3>【降级】Zeta Global 拟以最高 7.25 亿美元收购 Tealium，把同意与身份治理并入智能体数据层</h3>
+    <h3>【跟踪】自动聚簇键能否在自有负载上省回维护费</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.sec.gov/Archives/edgar/data/1851003/000119312526485185/zeta-ex99_1.htm">Zeta Global 8-K 附件（SEC EDGAR）</a><br><b>为什么值得继续看：</b> Zeta 12 月 2 日签署最终并购协议并同步提交 8-K：前期对价 5.25 亿美元，其中 1.75 亿美元现金、3.5 亿美元 Zeta A 类股，另有最高 2 亿美元与 2027 至 2029 财年营收及调整后 EBITDA 挂钩的股票对赌，总对价上限 7.25 亿美元；Tealium 2025 年约 1.7 亿美元营收以经常性收入为主，营收成本率低于 30%，客户含全球前二十大银行中的八家。交易预计 2026 年第四季度完成，尚未交割。Tealium 做的是实时数据采集、身份与同意治理，Zeta 计划将其并入 AthenaOS 并组建新业务单元。原始公告日期为 12 月 2 日，早于本期窗口起点，按时效规则不进入资本板块。<br><b>需要等待什么信号确认：</b> 交割完成公告与最终对价、对赌条件是否触发；Tealium 的同意与身份治理能力并入后是否仍保持跨厂商中立，以及其接口与既有客户合同、数据驻留安排如何延续。这些都决定它是否会改变企业数据治理层的采购选项。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.a5idc.com/article/30155.html">A5 数据行业分析</a><br><b>为什么值得继续看：</b> 12 月 5 日的第三方分析把自动选键的收益拆成三个条件：高频查询反复读取较小范围、现有布局迫使多扫微分区、减少扫描确实降低仓库用量，缺一不可；并提示自动与显式 Optima 使用同一未压缩摄入 GB 费率，自动键重叠系数恒为 1，而显式键可在 0 到 1 之间变化，故自动模式的优势可能在试错阶段、显式键在长期写入阶段。文章建议用同一结算周期比较仓库少花的钱、聚簇费增量与存储费增量，并区分学习期与验收期。<br><b>需要等待什么信号确认：</b> 来自非厂商的真实负载试点结论：启用后平台是否真的选键、查询历史与目标表扫描算子里分区数的下降幅度，以及聚簇与仓库计量视图能否核出净收益；同时留意高频补录与摄入量翻倍时成本是否倒挂。</div>
 </div>
 <div class="item">
-    <h3>【降级】Databricks 列级更新进入 Beta，加列不再整表重写但发布日期不可证</h3>
+    <h3>【降级】IDC 中国 Data Agent 厂商评估，报告原文与首发日期未见</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/efficient-column-updates-add-and-update-columns-10x-faster">Databricks 官方博客</a><br><b>为什么值得继续看：</b> Databricks 公布 Efficient Column Updates（Beta）：填充新列时只把新值写入与数据文件并列的 sidecar 文件，读取时由引擎拼合，避开开放表格式 copy-on-write 导致的整表重写；沿用 ALTER TABLE 与 UPDATE，走不了快路径时退回标准更新。官方测试为 50 GB、600 万行、1000 列的表，加列并填充从 15 分钟降到 88 秒，约 10 倍；仅支持 Unity Catalog 托管 Delta 表、Databricks Runtime 19 及以上，并要求建表时开启 catalog commits、行追踪、删除向量与 id 模式列映射，Iceberg 支持仍在推进。该博客页面未标注发布日期，第三方聚合时间戳指向 12 月 3 日，窗口归属无法从一手页确认，故降级收录。<br><b>需要等待什么信号确认：</b> 官方博客或发布说明补上可核验的发布日期；Runtime 19 与表属性前置条件在现有湖仓上的改造范围；sidecar 文件对读取放大、Compaction 与跨引擎兼容的实际影响；以及该能力进入 Apache Iceberg 规范的提案与落地时间。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.oceanbase.com/en/blog/oceanbase-idc-marketscape-data-agent-leader-2026">OceanBase 官方博客</a><br><b>为什么值得继续看：</b> OceanBase 博客称 IDC 发布《IDC MarketScape：中国 Data Agent 2026 年厂商评估》，其入选领导者类别；文中引 IDC FutureScape 预测，到 2028 年中国 500 强企业中将有 60% 部署企业级 Data Agent，用于动态数据处理、数据管理、数据治理与数据追踪。报告所列评估维度包含收入规模、产品技术实力、市场表现与生态建设，入选厂商需有至少 2 个企业级用户案例。博客只写近日、页面标注更新于 12 月 7 日，未见报告原文、发布日与完整象限名单。<br><b>需要等待什么信号确认：</b> IDC 官方报告页与发布日期、完整厂商象限和评估口径，以及该预测是否已在中国企业的数据平台采购中体现为实际预算项；在此之前，领导者结论与比例预测均按厂商转述看待。</div>
 </div>
   </div>
 
   <div class="footer">
     <p>Powered by Data+AI Daily Brief</p>
-    <p>信息截至北京时间 2026-12-04 08:00</p>
+    <p>信息截至北京时间 2026-12-07 08:00</p>
   </div>
 
 </div>
