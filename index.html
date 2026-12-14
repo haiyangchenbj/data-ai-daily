@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data+AI 全球日报 | 2026-12-11</title>
+<title>Data+AI 全球日报 | 2026-12-14</title>
 <style>
   :root {
     --primary: #1a73e8;
@@ -162,7 +162,7 @@
 
   <div class="header">
     <h1>📊 Data+AI 全球日报</h1>
-    <div class="date">2026-12-11 · 严格只包含过去24小时信息</div>
+    <div class="date">2026-12-14 · 严格只包含过去24小时信息</div>
   </div>
 
   <!-- 根据实际日报内容填充以下模板 -->
@@ -170,12 +170,12 @@
   <div class="summary-box">
     <h2>🔥 今日最重要的3个变化</h2>
     <ol>
-      <li>业务语义开始被打包成可交付的上下文资产</li>
-      <li>目录与血缘正从数据表扩到模型和凭证</li>
-      <li>湖仓维护与查询优化同时下沉到引擎内部</li>
+      <li>实时服务开始直接落在受治理的湖仓表上</li>
+      <li>语义视图同时收紧权限边界并支持定义复用</li>
+      <li>引擎与连接器的改动集中到并发提交和凭证</li>
     </ol>
     <div class="verdict">
-      <strong>总判断：</strong>当天的动作落在同一处：平台把哪些数据可信、由谁定义、如何追溯做成可安装、可计费、可审计的对象，而不是继续堆功能。竞争重心从查询性能转向上下文与治理的交付效率，投入更多压在目录、本体和凭证链路上。
+      <strong>总判断：</strong>本窗口的变化落在同一条链上：在线服务不再另建一套副本，语义定义开始可复用且权限可收敛，引擎与连接器的改动围着并发提交、短期凭证和灰度边界。厂商给出的多为公测或客户实证，评估重点应是区域与计费口径能否核对，以及自有负载能否复现官方数字。
     </div>
   </div>
 
@@ -186,19 +186,19 @@
       <h2>Top Signals</h2>
     </div>
     <div class="item">
-    <h3>Genie for Financial Services 把行业本体与受治理数据打包成可部署的上下文引擎</h3>
+    <h3>Databricks 客户把在线分析迁回受治理表，实时服务不再另建副本</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/genie-for-financial-services">Databricks 官方博客（12 月 10 日）</a><br><b>摘要：</b> 官方博客宣布 Genie for Industries 首个行业方案上线，首发五个 Genie Context Engines，覆盖信用风险、财务与资金、反洗钱与合规、承保与精算、投资研究。每个引擎把行业定义、指标与基准问题组成的参考本体，通过 Genie Code 安装技能映射到客户自己的表，在 Unity Catalog 生成 metric views 并形成 Genie Agent；答案可回溯源数据，本体随业务变化继续补充上下文。引擎只读，不批信贷、不下单、不提交可疑活动报告。第三方授权数据可选接入，合作方包括 Cotality、邓白氏、FactSet、LSEG、Moody's、Morningstar、MSCI、Nasdaq、S&P Global Market Intelligence 与 Socotra，经 Databricks Marketplace 提供，配置后的智能体在 Genie One 使用；制造、零售、医疗与生命科学方案排在 2027 年 1 月。<br><b>为什么对数据平台重要：</b> 行业知识第一次以可安装、可映射、可验收的对象进入平台：本体定义与指标视图落在目录里归客户所有，第三方授权数据并入同一受治理答案，而不是散在技能文件或提示词里。这把语义层从建模习惯变成可交付、可审计的产品单元，也把平台竞争推向本体质量与映射可信度；映射置信度不足的字段仍需业务专家确认，部署速度能否复制有待首个客户案例验证。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/placerai-goes-real-time-databricks">Databricks 官方博客（12 月 12 日）</a><br><b>摘要：</b> 12 月 12 日官方博客以客户案例说明实时数仓的落地：位置分析服务商把此前并行的 Spark 集群、云数仓、键值存储与 DuckDB 等在线分析链路收敛到由 Reyden 引擎驱动的 Lakehouse//RT，直接查询 Unity Catalog 治理下的表。客流受众指标 p50 从 18.3 秒降到 3.2 秒、访客画像 14.7 秒降到 2.4 秒、消费类 8.7 秒降到 1.9 秒，整体 p50 请求延迟改善约五到六倍；每周服务成本约低 8%（同期请求量约增 7%），Spark 周计算成本约低 42%。压测给出 500 并发 p50 低于 500 毫秒，最高 1,500 并发 p50 1.5 秒、p90 6 秒；从首次测试到首个生产负载 10 天，5 周内迁移约 13 个负载，Spark 仅作为约 0.7% 请求的自动回退。<br><b>为什么对数据平台重要：</b> 在线服务层第一次被证明可以直接从受治理的湖仓表读取，而不必维护预计算副本、同步管道和第二套权限模型；延迟目标与成本账一起落到同一个 SQL 仓库类型上。但这些数字来自厂商撰写的单一客户案例，压测与成本口径未给可复核的负载细节，且产品仍处 Beta、需账号团队开通与受支持区域，宜按自有并发曲线与表规模复现而不是直接套用。</div>
 </div>
 <div class="item">
-    <h3>SageMaker AI 把模型、特征组与数据集并入 Glue 目录，血缘用 OpenLineage</h3>
+    <h3>Snowflake 语义视图可按查询角色授权，不再自动放宽底层表权限</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/">AWS 机器学习官方博客（12 月 10 日）</a><br><b>摘要：</b> 官方博客宣布 SageMaker AI 与 AWS Glue Data Catalog、AWS Context 的集成。选择加入后，模型、特征组、评估器与数据集自动登记到 Glue 目录，OpenLineage 兼容的血缘把资产连回源数据；AWS Context 在目录之上提供受治理知识图谱，支持通过 MCP 服务器做按业务意图的自然语言检索。权限沿用现有 IAM 角色，不另设一套鉴权；也可接入 Databricks Unity Catalog 与 Snowflake Horizon Catalog 等第三方目录，让既有资产出现在 SageMaker AI Studio。已登记的资产与元数据、血缘可复制到 Amazon S3 Tables 的 Iceberg 表供 Athena 查询；Bayer Crop Science 引语给出减少约七成算力浪费、每部署十个模型节省逾七百小时开发时间的口径，属单一客户自述。<br><b>为什么对数据平台重要：</b> 目录的边界从数据表扩到模型与评估资产，血缘成为跨服务复用的公共语义，而不是每个工具各存一份元数据。对多目录并存的团队，统一入口降低了找资产与解释训练来源的成本；但第三方目录接入的深浅、血缘覆盖范围与跨云一致性，仍需按实际资产类型核对，客户引语也不能直接当平台收益基准。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-11-semantic-views-callers-rights-preview">Snowflake 官方发布说明（12 月 11 日）</a><br><b>摘要：</b> 12 月 11 日发布说明：调用者权限语义视图进入预览。默认语义视图以所有者权限运行，只要对视图有 SELECT 权限即可查询，无需持有底层表权限；改用调用者权限后，Snowflake 以查询角色校验底层表与函数的授权，语义视图因此不会扩大对底层数据的访问范围。创建时在 CREATE SEMANTIC VIEW 指定 EXECUTE AS CALLER，或在 YAML 规格写 execute_as: CALLER，也可在 Snowsight 创建与管理；预览对所有账户开放。<br><b>为什么对数据平台重要：</b> 语义层与权限层第一次出现可选的执行身份：共享指标定义不再必然等于把底层表访问权一并让渡，受监管团队可以把谁能看指标与谁能看明细拆开。代价是调用者权限下每个查询角色都要单独具备底层对象授权，权限矩阵与视图数量的耦合变紧；预览阶段还需核对与现有行访问策略、掩码策略的组合行为。</div>
 </div>
 <div class="item">
-    <h3>Starburst 长期支持版把上下文治理、Iceberg 自治维护与 GPU 执行收进同一发行版</h3>
+    <h3>Snowflake 语义视图支持导入组合，公共业务定义可一次编写多处复用</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.starburst.io/blog/intelligence-layer-context-layer-apache-iceberg-gpu-accelerated-sql">Starburst 官方博客（12 月 10 日）</a><br><b>摘要：</b> 官方博客宣布 Enterprise 2026.6.1 LTS 可用。Context Studio 在控制面私测，用 Git 维护 context.yaml，可从数据产品、查询历史、dbt、Atlan、Cube.dev 或 Markdown 采集定义，冲突时交数据管理员裁定后再经 MCP 交付给各类智能体；LakeOps 在 AWS EKS 公测，按表健康状况做文件年龄感知的压缩、清单重写、快照过期与孤儿文件清理；Metastore 的 Iceberg REST Catalog API 公测，支持 OAuth2 与 Keycloak、Entra ID。查询侧给出 TPC-DS 相对上一 LTS 提升 19%（不启用 Warp Speed 为 9%），Queries Exceeding RAM 转正式可用，Torin GPU SQL 为受限正式可用并扩展连接器与窗口函数，动态密钥轮换亦转正式可用。<br><b>为什么对数据平台重要：</b> 上下文定义、Iceberg 维护与查询加速过去分属语义层、运维脚本和引擎优化三条线，如今被打包进同一个长期支持版，说明开放湖仓的竞争正转向谁能把治理与自治运维做成默认能力。定义冲突由人裁定、维护按表健康触发，给同类平台提供了可对照的实现口径；但多项能力仍是私测或公测，TPC-DS 属厂商自测，成本收益要在自有表规模上复现。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-11-semantic-views-composability-preview">Snowflake 官方发布说明（12 月 11 日）</a><br><b>摘要：</b> 12 月 11 日发布说明：可组合语义视图进入预览。CREATE SEMANTIC VIEW 新增 IMPORTS 子句，可从其它语义视图导入逻辑表、关系、事实、维度与指标，YAML 用 imports 块；支持只导入选定的事实、维度与指标，选择是否继承被导入视图的 AI 指令、问题归类与已验证查询，并在组合视图里追加本地逻辑表、关系与计算。DESCRIBE SEMANTIC VIEW 新增 MODE 选项与 IMPORT 行，SHOW SEMANTIC VIEWS 新增 imports 列，另有信息架构下的 SEMANTIC_VIEW_IMPORTS 视图可查导入关系。<br><b>为什么对数据平台重要：</b> 语义定义从每个视图各写一份变成有依赖关系的资产，指标口径的复用与追溯终于可以落到对象层面，也让语义层开始像代码一样需要依赖管理与变更影响分析。官方给了查看导入关系的命令与视图，但没有给循环依赖、导入项变更传播与性能开销的说明，这些要在自有指标体系里验证；功能仍属预览。</div>
 </div>
   </div>
 
@@ -209,14 +209,19 @@
       <h2>Product & Tech</h2>
     </div>
     <div class="item">
-    <h3>Genie Code CLI 宣布正式可用，本地开发沿用工作区的权限与预算</h3>
+    <h3>阿里云 Flink 新版本把模型输出校验、多模态数据湖与连接器安全收进同一升级</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai">Databricks 官方博客（12 月 10 日）</a><br><b>摘要：</b> 官方博客宣布 Genie Code CLI 正式可用，用户无需另订模型订阅即可在本地终端编辑文件、跑命令并在工作区建资源；模型经 Unity Gateway 提供，原生接入 Genie Ontology 以选取已认证表与指标定义，答案附来源引用。计费沿用 Genie 按量付费与同一套预算控制，用户可共用每月免费额度，用量落到 system.billing.usage 系统表并带专用标记。工作区操作在用户身份与 Unity Catalog 权限下运行，本机文件与命令不在治理范围内；0.5.1 起在受支持的 Windows 11 设备上默认用执行容器隔离本地命令，区域可用性取决于指定服务的跨地理处理设置。<br><b>对数据平台的影响：</b> 本地开发入口被并入平台的权限、本体和成本边界，语义层不必在每台开发机上重新配置，预算也能和智能体产品合在一处管。治理断点仍在开发者本机：文件读写与命令执行要靠终端侧管控，区域与数据处理设置也构成准入条件；官方列出的模型切换与多智能体集成仍属路线图，不是已交付能力。</div>
+    <div class="body"><b>来源：</b> <a href="https://help.aliyun.com/zh/flink/dec-12-2026">阿里云实时计算 Flink 版 2026-12-12 版本发布说明</a><br><b>摘要：</b> 官方发布说明记录 VVR 11.10.0（对应 Apache Flink 1.20.5，12 月 12 日 GA）：AI 侧扩展 DashScope 多模型接入，用 task 参数声明文本、向量、多模态与决策任务，AI Function 支持百炼视频生成与原生语音识别，新增 AI_REASK 用 JSON Schema 校验模型输出并在不合规时重试，模型调用错误信息细化，并支持在 SQL 中调用 Flink Agents。数据侧新增 Lance 读写、Elasticsearch 结果表部分列更新，增强 Paimon、Flink CDC、Fluss 与 SQL Server CDC 链路。连接器侧完善免密访问、AccessKey 自动更新与 DLF KMS 加密，并优化 Kafka、Iceberg、MaxCompute、JDBC 体验；升级按全网分步骤灰度，未生效账号可提交工单申请。<br><b>对数据平台的影响：</b> 模型调用的输出结构校验、多模态表格式读写与凭证自动轮换被放进同一个流引擎版本，说明流处理正从搬运数据扩到在管道内约束模型输出，治理边界也从表权限延伸到推理结果。要注意 JSON Schema 重试会改变作业的吞吐与延迟分布，且能力按区域灰度、并非所有账号即时可用；官方未给各项的性能基准，需按自有作业核对。</div>
 </div>
 <div class="item">
-    <h3>PolarDB MySQL 新版本把列存索引优化集中到过滤、连接与内存占用</h3>
+    <h3>Delta Lake 4.5.0 用 S3 原生条件写取代多驱动并发提交的外部协调</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://helpcdn.aliyun.com/document_detail/424612.html">阿里云 PolarDB MySQL 版 8.0.1 版本发布日志（12 月 10 日）</a><br><b>摘要：</b> 官方发布日志记录 8.0.1.1.59 版本，列存索引（IMCI）多项改动：NOT IN 子查询在非 NULL 场景直接生成 anti semi join；Filter 算子用向量化降低多列过滤开销；列存数据文件已用 extent id 集合的堆占用由约 24B/extent 降至约 1B/extent；JOIN 内部对非连接键列做延迟物化，减少无匹配与低选择率下的无效读取；LIKE/NOT LIKE 常量模式改用连续字符串 SIMD 扫描，并修复同值 pack 后状态残留导致的漏行。另新增 X-Engine 索引列字符集与校对规则、高级版归档为 IBD 格式，以及一个范围查询索引选择参数（默认关闭）。<br><b>对数据平台的影响：</b> 这一版没有新功能形态，收益集中在执行路径与内存占用，说明成熟云数据库的迭代重心是同等资源下压低扫描与物化成本。延迟物化和谓词执行顺序依赖统计信息，实际收益随数据分布与 SQL 形态变化，宜在自有负载上复现而不是直接套用官方描述；默认关闭的新参数也意味着多数实例不会自动获得该选择策略。</div>
+    <div class="body"><b>来源：</b> <a href="https://github.com/delta-io/delta/releases/tag/v4.5.0">Delta Lake 4.5.0 GitHub 正式发布（12 月 12 日）</a><br><b>摘要：</b> 12 月 12 日 02:14 发布的 4.5.0 正式版本：新增 Apache Spark 4.3.0 支持（与 4.2.0、4.1.0 并存），移除 Spark 4.0；Delta Spark 可用 Amazon S3 conditional writes 的 put-if-absent 在多个 driver 间安全协调并发提交，不再需要 DynamoDB，但要求 Hadoop 3.4.2+ 运行时与匹配的 hadoop-aws。UniForm 的 Iceberg 集成升至 Apache Iceberg 1.12.0；Delta Sharing 客户端升至 1.5.0，并在 Delta 格式响应中支持无版本 Change Data Feed。发布说明另列目录授权维护、版本校验和与更严格的安全检查。<br><b>对数据平台的影响：</b> 并发提交从另开一套外部锁服务回到对象存储自身的原子语义，多云与自建湖仓的部署清单、运维依赖和故障域都随之缩短；版本校验和与更严格检查也让格式演进更可核对。门槛在运行时版本：Hadoop 3.4.2+ 与 hadoop-aws 匹配是硬条件，Spark 4.0 被移除，老集群需先做依赖升级；条件写在各对象存储上的一致性保证也要按实际云厂商核对。</div>
+</div>
+<div class="item">
+    <h3>ClickHouse 命令行工具让智能体自行申请最小权限，凭证短期且可收敛</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://clickhouse.com/blog/clickhousectl-1-0-agent-permission-negotiation">ClickHouse 官方博客（12 月 11 日）</a><br><b>摘要：</b> 12 月 11 日官方博客发布 clickhousectl 1.0，引入面向 ClickHouse Cloud 的权限协商。CLI 首次登录只拿到只读 OAuth 身份；智能体需要写权限时先用 cloud access roles 查看自己可分配的角色及其读写范围，再用 cloud access request 带角色标识与用途说明提出申请，浏览器打开审批页，CLI 最多阻塞等待 120 秒，批准后自动获得短期的、按角色收敛的 API 密钥，到期退回只读。底层为带 PKCE 的 OAuth 2.0 授权码流程加回环重定向。官方评测称，未加提示时 80 次运行里没有智能体主动申请，加入面向智能体的上下文说明后 80 次全部申请，随后又裁掉约七成说明文案。<br><b>对数据平台的影响：</b> 智能体访问数据的授权从预先发一把长期管理员密钥变成可审计、可拒绝、可过期的申请流，凭证生命周期与角色范围进入平台运维口径。真实价值取决于审批人能否读懂用途说明，以及密钥轮换、审批留痕与失败重试在无人值守流水线里如何落地；80 次运行是厂商自有评测，不代表第三方智能体的行为分布。</div>
 </div>
   </div>
 
@@ -227,14 +232,9 @@
       <h2>Views & Research</h2>
     </div>
     <div class="item">
-    <h3>Forrester 受委托研究给出 Snowflake Observability 的总体经济影响口径</h3>
+    <h3>IDC：厂商能力收敛正把平台服务变成智能体的组装与治理场所</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.snowflake.com/en/blog/forrester-tei-observe-snowflake-roi/">Snowflake 官方博客（12 月 10 日）</a><br><b>核心观点：</b> 官方博客发布 Forrester Consulting 于 2026 年 11 月完成的 Total Economic Impact 研究摘要，为一家复合组织给出 2240 万美元净现值、190% 投资回报与不足六个月的回收期；拆项包括 1590 万美元传统可观测性工具节省、1500 万美元有效时间节省，以及每年 17.5 万小时技术时间节省。博客明确该研究由 Snowflake 委托、基于复合组织建模，不代表任何个体客户的结果预测，且以 6 分钟阅读的产品与技术类文章形式发布。<br><b>映射到数据平台的判断：</b> 可观测性被算进平台总拥有成本的口径，正在从另买一套工具变成平台内置能力的账单项，这对采购评估方法有影响。但口径来自厂商委托研究，复合组织的成本结构与节省假设未公开到可复核粒度，适合作为厂商论证方向观察，不宜用作选型的收益基准；更值得等的是第三方或客户自有账单的对照。</div>
-</div>
-<div class="item">
-    <h3>邓白氏以银行调研数据解释行业智能体的信任缺口</h3>
-    
-    <div class="body"><b>来源：</b> <a href="https://www.prnewswire.com/news-releases/dun--bradstreet-is-a-data-partner-for-genie-for-financial-services-from-databricks-302963484.html">PR Newswire 邓白氏公告（12 月 10 日）</a><br><b>核心观点：</b> 作为同日行业方案的数据合作方，邓白氏在公告中引用即将发布的 Banking Pulse Survey 2026：仅 38% 的银行表示能有效地把可信、AI-ready 的数据送入模型。其全球数据与 AI 业务负责人称「银行和保险公司在 AI 上遇到的不是智能问题，而是信任问题」；公告说明 D&B Commercial Graph 与 D-U-N-S Number 经 MCP 与 Databricks Marketplace 接入，把实体识别与第三方商业数据带入同一分析。<br><b>映射到数据平台的判断：</b> 这给同日的行业上下文引擎提供了需求侧注脚：瓶颈被数据合作方归到可信输入而非模型能力，也解释了为何平台把本体、指标视图与外部授权数据一并纳入治理。调研为待发布状态、仅披露单一百分比，样本与题项未见全文，宜作为方向性说法而非市场渗透率结论；引语方向以公告原文为准，属合作方立场。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.idc.com/resource-center/blog/vendor-convergence-is-rewriting-how-technology-leaders-buy-ai-capabilities">IDC 官方博客（12 月 11 日）</a><br><b>核心观点：</b> 12 月 11 日 IDC 博客提出厂商收敛：原有市场分界被熟悉厂商的跨品类扩张抹平，平台即服务从应用运行时变成企业智能体的组装与治理场所。文中给出 AI 核心软件占 2025 年公有云 PaaS 收入 25.7%、2030 年预测 57%；PaaS 决策者把安全性排在集成与定价之前；约 30%–49% 的买方在规划单一套件供应商；其 AI 功能用例调研（n=1967）显示约七成业务功能依赖预置智能体、约四分之一自建；消费与结果定价当前占 13%，十年内预计 63%；75% 对智能体 AI 定价有信心，但 47% 把厂商定价设计造成的预算困难列入前三障碍。博客建议归一化计价单位并比较每次成功结果的生命周期成本。<br><b>映射到数据平台的判断：</b> 与平台侧直接相关的是采购标尺：安全与治理被排在集成和价格之前，意味着目录、权限与审计的可见性会更多进入选型清单；定价从资源单位转向结果单位，也让数据平台自身的用量归集口径成为谈判依据。但这些数字来自机构自有预测与调研，博客未给样本构成、题项与模型细节，且部分关联研究发布于 11 月，宜作为买方情绪方向而非市场渗透率结论。</div>
 </div>
   </div>
 
@@ -250,9 +250,9 @@
     <!-- <span class="funding-tag tag-ipo">IPO</span> -->
     <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
     <div class="item">
-    <h3>【投融资】Rogo 完成 4 亿美元 E 轮，年经常性收入破 1 亿美元</h3>
+    <h3>【股权融资】明略科技折价配售，六成净额投向企业级交付与主权 AI 基础设施</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.prnewswire.com/news-releases/rogo-raises-400-million-series-e-surpasses-100-million-in-arr-302963302.html">PR Newswire Rogo 公告（12 月 10 日）</a><br><b>核心数据：</b> 4 亿美元 E 轮、估值 37.5 亿美元、年经常性收入超过 1 亿美元；由 Bessemer Venture Partners 与 General Catalyst 共同领投，Sapphire Ventures、Pershing Square、Hedosophia、Geodesic Capital 及 Sequoia、Khosla Ventures、Thrive Capital、Kleiner Perkins、J.P. Morgan Equity Growth Partners 等跟投；超过 500 家金融机构使用，覆盖全球八大投行中的七家，年经常性收入较 1 月增长近六倍；合作满一年的二十大客户席位总数增长逾三倍。<br><b>摘要：</b> 这家面向金融业的 AI 平台宣布完成 E 轮融资，资金用于扩充工程、研究与产品团队以及加速应用 AI 研究。公告把增长归因于金融工作流落地：平台把模型能力与企业自有数据、机构知识结合，由前置部署的银行从业者团队围绕既有系统搭建工作流，覆盖从研究分析到模型、备忘录与尽调的端到端流程。<br><b>对数据平台的影响：</b> 垂直 AI 应用的估值开始更多由机构内部数据与第三方研究能否统一成受治理输入支撑，而非模型本身。对数据平台来说，这类客户会推高对权限继承、来源追溯与外部授权数据接入的要求；但公告未披露数据底座自研程度与算力成本结构，不宜据此推断基础设施投入规模。</div>
+    <div class="body"><b>来源：</b> <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100012_c.pdf">港交所披露易公告（12 月 11 日）</a><br><b>核心数据：</b> 12 月 11 日交易时段前签订配售协议：按每股 18.66 港元配售最多 9,621,520 股新 A 类股份，较 12 月 10 日收市价 22.22 港元折让约 16.02%，较前五个交易日均价折让约 17.30%；占现有已发行股本约 6.29%、扩大后约 5.92%。所得总额约 1.7954 亿港元，净额约 1.7727 亿港元，净发行价约 18.42 港元；净额 60% 用于前置部署工程师模式的企业级方案交付与主权 AI 基础设施配置，30% 用于 Octo 智能体协作平台迭代，10% 作营运资金。国泰君安证券（香港）为独家配售代理，预计 12 月 15 日完成，不迟于 12 月 18 日。<br><b>摘要：</b> 公告说明本集团提供覆盖营销智能与营运智能的数据智能产品及解决方案，董事会把配售定性为补充资金、巩固财务状况、扩大股东基础与提升 A 类股份流动性的机会；配售依据 6 月 12 日股东周年大会授予的一般授权，无需再经股东批准。完成须待上市批准等条件达成或豁免，公告明确提示配售未必一定进行；过去十二个月公司未进行股本集资活动。<br><b>对数据平台的影响：</b> 资金用途的六成压在前置部署工程师加主权 AI 基础设施而非扩模型或扩算力产品目录，说明企业级数据智能的交付成本与驻场工程能力仍是资本开支的主要去向，也把数据驻留与行业模型调优列为可融资的交付项。这是单家上市公司的融资安排，交割尚未完成，不能据此推断行业融资环境；采购方更该关注的是交付模式对自有数据团队边界的影响。</div>
 </div>
   </div>
 
@@ -263,20 +263,20 @@
       <h2>Watchlist</h2>
     </div>
     <div class="item">
-    <h3>【跟踪】TDSQL Boundless 调价官方公告详情页已出现，账单口径待生效后复核</h3>
+    <h3>【跟踪】实时数仓官方文档仍标公测，区域清单与定价口径待披露</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://cloud.tencent.com/announce/detail/2604">腾讯云 TDSQL Boundless 内存及存储调价公告</a><br><b>为什么值得继续看：</b> 上期因公告详情页与完整价格表未闭环而降级的调价事件，现已有一手公告可核对：内存、存储类计费子项刊例价上调 70%~160%，CPU 类下调 10%~35%，仅限中国内地地域，2027 年 1 月 1 日 00:00:00 生效；包年包月按结算周期整体归属，按量计费按用量发生时间切分，公告明确不涉计费项、计费方式与产品功能变更，调整理由写作匹配资源成本结构与持续投入性能稳定性。这意味着成本变化落在同一产品的不同资源维度上，不是整体涨价。<br><b>需要等待什么信号确认：</b> 控制台价格详情页的完整刊例价表、生效后跨周期账单的实际拆分样本，以及是否有配套的资源选型或规格迁移建议；在这些出现前，无法从区间幅度推算具体实例的成本变化。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/compute/sql-warehouse/real-time">Databricks on AWS 官方文档（12 月 11 日更新）</a><br><b>为什么值得继续看：</b> 与本期客户实证对应的一手文档页 12 月 11 日更新，页头仍标 BETA，注明功能在主动开发中、性能特征与支持特性集可能变化，需联系账号团队开通。使用条件写明必须位于受支持区域并在工作区启用预览，但未列出具体区域清单；定位为无服务器 SQL 仓库类型，对 Unity Catalog 中 Delta Lake 或 Iceberg 表做亚秒级只读 SQL 查询，只支持 Statement Execution API。容量侧按 Small 到 X-Large 的查询规模决定单查询算力与最低计费，自动扩缩上限可设至每小时 960 DBU，账单以 LAKEHOUSE_REAL_TIME 标识来源产品；Pricing 小节只指向通用定价页，未给单价。<br><b>需要等待什么信号确认：</b> 要等 Beta 转正式可用、受支持区域清单与公开价目，以及账号级开通转为默认可见的节奏；也要看公测期间已上生产负载的客户如何核对账单口径与扩缩上限。客户案例里的延迟与成本数字属单一负载，官方文档也明示特性集会变，现阶段不宜把它们写进选型承诺；本条与 A 板块主体条目来源链接互不相交、角度不同。</div>
 </div>
 <div class="item">
-    <h3>【跟踪】Delta 表写入嵌套字段匹配变更自 12 月 10 日起生效，报错样本待观察</h3>
+    <h3>【跟踪】Snowflake 中国区补齐混合表，能力清单差异仍待核对</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://learn.microsoft.com/en-au/Azure/databricks/release-notes/whats-coming">Azure Databricks 官方 What's coming 页面</a><br><b>为什么值得继续看：</b> 官方页面写明自 2026 年 12 月 10 日或之后，Databricks Runtime 19 及以上与无服务器计算上的 Delta 写入行为变更生效：INSERT ... BY NAME 按名称匹配嵌套结构字段，MERGE 与 UPDATE 在映射和嵌套数组内按名称匹配；MERGE 架构演进新增字段须由同名源字段直接赋值；saveAsTable 追加若省略嵌套字段将报 DELTA_MISSING_STRUCT_FIELDS_IN_WRITE。依赖旧匹配方式的写入可能在过渡期被拒绝，官方给出重建源结构体、按目标字段顺序保留值等准备步骤。<br><b>需要等待什么信号确认：</b> 实际生效范围与 rollout 比例、社区或客户复现的报错样本，以及按官方准备步骤改造后的兼容性回归结果；这些决定它是常规行为收敛还是需要全量排查的迁移事项。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-11-hybrid-tables-china-ga">Snowflake 官方发布说明（12 月 11 日）</a><br><b>为什么值得继续看：</b> 12 月 11 日发布说明只有两句：混合表在中国区正式可用，并说明此前已在 AWS、Azure、GCP 商业区域正式可用，另指向区域限制页。这条把事务型表能力补进中国区，但公告本身没有列中国区与商业区域的功能差异、规格上限或计费口径，也未涉及跨区域共享；对按中国区做架构选型的团队，需要的是清单级对照而不是逐项公告。<br><b>需要等待什么信号确认：</b> 等官方限制页给出中国区的完整能力矩阵与地域范围、混合表在中国区的规格与配额，以及后续发布说明是否继续补齐其它功能；也要看跨组织共享类能力是否仍不在中国区清单内。发布说明篇幅极短，不能据正式可用推断与商业区域等价；本条只记录可核对的一手公告与仍需确认的清单。</div>
 </div>
   </div>
 
   <div class="footer">
     <p>Powered by Data+AI Daily Brief</p>
-    <p>信息截至北京时间 2026-12-11 08:00</p>
+    <p>信息截至北京时间 2026-12-14 08:00</p>
   </div>
 
 </div>
