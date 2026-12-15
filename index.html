@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data+AI 全球日报 | 2026-12-14</title>
+<title>Data+AI 全球日报 | 2026-12-15</title>
 <style>
   :root {
     --primary: #1a73e8;
@@ -162,7 +162,7 @@
 
   <div class="header">
     <h1>📊 Data+AI 全球日报</h1>
-    <div class="date">2026-12-14 · 严格只包含过去24小时信息</div>
+    <div class="date">2026-12-15 · 严格只包含过去24小时信息</div>
   </div>
 
   <!-- 根据实际日报内容填充以下模板 -->
@@ -170,12 +170,12 @@
   <div class="summary-box">
     <h2>🔥 今日最重要的3个变化</h2>
     <ol>
-      <li>实时服务开始直接落在受治理的湖仓表上</li>
-      <li>语义视图同时收紧权限边界并支持定义复用</li>
-      <li>引擎与连接器的改动集中到并发提交和凭证</li>
+      <li>组织级治理开始管到权限对象的创建环节</li>
+      <li>质量监控开始收拢外部工具的检查结果</li>
+      <li>跨云训练把数据与模型产物并入同一目录</li>
     </ol>
     <div class="verdict">
-      <strong>总判断：</strong>本窗口的变化落在同一条链上：在线服务不再另建一套副本，语义定义开始可复用且权限可收敛，引擎与连接器的改动围着并发提交、短期凭证和灰度边界。厂商给出的多为公测或客户实证，评估重点应是区域与计费口径能否核对，以及自有负载能否复现官方数字。
+      <strong>总判断：</strong>本窗口的改动集中在治理的落点：规则从表和数据扩到策略对象与模型产物，质量与管道事件开始有可归集的账本。资本侧把智能体查询成本写成了估值依据，但多数能力仍在公测或分阶段生效，选型宜按自有负载核对可用区域、计费口径与审计链路。
     </div>
   </div>
 
@@ -186,19 +186,19 @@
       <h2>Top Signals</h2>
     </div>
     <div class="item">
-    <h3>Databricks 客户把在线分析迁回受治理表，实时服务不再另建副本</h3>
+    <h3>Databricks 客户在跨云算力上训练开源模型，训练数据与产物同受目录治理</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/placerai-goes-real-time-databricks">Databricks 官方博客（12 月 12 日）</a><br><b>摘要：</b> 12 月 12 日官方博客以客户案例说明实时数仓的落地：位置分析服务商把此前并行的 Spark 集群、云数仓、键值存储与 DuckDB 等在线分析链路收敛到由 Reyden 引擎驱动的 Lakehouse//RT，直接查询 Unity Catalog 治理下的表。客流受众指标 p50 从 18.3 秒降到 3.2 秒、访客画像 14.7 秒降到 2.4 秒、消费类 8.7 秒降到 1.9 秒，整体 p50 请求延迟改善约五到六倍；每周服务成本约低 8%（同期请求量约增 7%），Spark 周计算成本约低 42%。压测给出 500 并发 p50 低于 500 毫秒，最高 1,500 并发 p50 1.5 秒、p90 6 秒；从首次测试到首个生产负载 10 天，5 周内迁移约 13 个负载，Spark 仅作为约 0.7% 请求的自动回退。<br><b>为什么对数据平台重要：</b> 在线服务层第一次被证明可以直接从受治理的湖仓表读取，而不必维护预计算副本、同步管道和第二套权限模型；延迟目标与成本账一起落到同一个 SQL 仓库类型上。但这些数字来自厂商撰写的单一客户案例，压测与成本口径未给可复核的负载细节，且产品仍处 Beta、需账号团队开通与受支持区域，宜按自有并发曲线与表规模复现而不是直接套用。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/blog/breaking-telco-ai-glass-ceilings-how-att-built-open-telco-25-databricks">Databricks 官方博客（12 月 14 日）</a><br><b>摘要：</b> 12 月 14 日官方博客披露 AT&T 构建 OTel 2.5 的工程路径：用开放与前沿模型处理超过三万亿词元、训练约一万亿，数据生成与预处理在 Azure Databricks，三百亿参数模型的微调与强化学习在 AWS 的无服务器 GPU 上完成，两阶段无需重建平台。Unity Gateway 给出每模型每分钟两千万输入、两百万输出词元的额度，以及按模型的用量、时延与花费视图；Unity Catalog 登记生成的训练数据集、容器镜像与检查点，MLflow 跟踪每次运行。<br><b>为什么对数据平台重要：</b> 训练数据、容器与模型产物被写进同一个目录的治理与血缘口径，跨云 GPU 变成按需取用的算力池，架构上不再要求把数据搬到训练所在的云，成本与用量也回到同一控制面。但这些是厂商撰写的单一客户案例，未给跨云传输成本、GPU 排队时延与失败重试口径；模型开源本身也不等于数据平台能力发布，宜按自有训练规模核对额度与目录权限模型。</div>
 </div>
 <div class="item">
-    <h3>Snowflake 语义视图可按查询角色授权，不再自动放宽底层表权限</h3>
+    <h3>Snowflake 数据质量仪表盘向企业版全用户开放，外部检查结果可汇入</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-11-semantic-views-callers-rights-preview">Snowflake 官方发布说明（12 月 11 日）</a><br><b>摘要：</b> 12 月 11 日发布说明：调用者权限语义视图进入预览。默认语义视图以所有者权限运行，只要对视图有 SELECT 权限即可查询，无需持有底层表权限；改用调用者权限后，Snowflake 以查询角色校验底层表与函数的授权，语义视图因此不会扩大对底层数据的访问范围。创建时在 CREATE SEMANTIC VIEW 指定 EXECUTE AS CALLER，或在 YAML 规格写 execute_as: CALLER，也可在 Snowsight 创建与管理；预览对所有账户开放。<br><b>为什么对数据平台重要：</b> 语义层与权限层第一次出现可选的执行身份：共享指标定义不再必然等于把底层表访问权一并让渡，受监管团队可以把谁能看指标与谁能看明细拆开。代价是调用者权限下每个查询角色都要单独具备底层对象授权，权限矩阵与视图数量的耦合变紧；预览阶段还需核对与现有行访问策略、掩码策略的组合行为。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-14-data-quality-dashboard-rbac">Snowflake 官方发布说明（12 月 14 日）</a><br><b>摘要：</b> 12 月 14 日发布说明：Snowsight 的数据质量监控仪表盘向企业版及以上账户的所有用户开放，仍属公开预览。新增外部数据质量摄取，可查看 dbt 测试结果与其它工具经 OpenLineage 送入的检查；Quick setup 按 schema 加新鲜度与体量异常检测，Advanced setup 给表或列加系统或自定义指标并覆盖有血缘连接的表。默认授权下任何账户角色可给自有对象加系统 DMF，角色权限决定可见的监控与结果；账单更新到账户后，无列 FRESHNESS 定时检查的 credit 倍率从 2.0 降到 0.9，与 ROW_COUNT 对齐，schema 级关联继承的检查同样适用。<br><b>为什么对数据平台重要：</b> 质量监控从平台内指标扩成可汇聚外部工具结果的一处账本，且新鲜度检查的计费倍率降到行数检查同一档，高频监控的成本门槛随之下降，治理可见性由角色权限而不是仪表盘入口决定。要核对的是倍率按账户分批生效、摄取速率与保留期未给，DMF 定价明细仍需从账单复现；功能仍为公开预览。</div>
 </div>
 <div class="item">
-    <h3>Snowflake 语义视图支持导入组合，公共业务定义可一次编写多处复用</h3>
+    <h3>BigQuery 自定义组织约束转正，行访问与数据策略的创建进组织级规则</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-11-semantic-views-composability-preview">Snowflake 官方发布说明（12 月 11 日）</a><br><b>摘要：</b> 12 月 11 日发布说明：可组合语义视图进入预览。CREATE SEMANTIC VIEW 新增 IMPORTS 子句，可从其它语义视图导入逻辑表、关系、事实、维度与指标，YAML 用 imports 块；支持只导入选定的事实、维度与指标，选择是否继承被导入视图的 AI 指令、问题归类与已验证查询，并在组合视图里追加本地逻辑表、关系与计算。DESCRIBE SEMANTIC VIEW 新增 MODE 选项与 IMPORT 行，SHOW SEMANTIC VIEWS 新增 imports 列，另有信息架构下的 SEMANTIC_VIEW_IMPORTS 视图可查导入关系。<br><b>为什么对数据平台重要：</b> 语义定义从每个视图各写一份变成有依赖关系的资产，指标口径的复用与追溯终于可以落到对象层面，也让语义层开始像代码一样需要依赖管理与变更影响分析。官方给了查看导入关系的命令与视图，但没有给循环依赖、导入项变更传播与性能开销的说明，这些要在自有指标体系里验证；功能仍属预览。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.cloud.google.com/bigquery/docs/release-notes">Google Cloud BigQuery 发布说明（12 月 14 日）</a><br><b>摘要：</b> 12 月 14 日发布说明：针对 routines、models、row access policies 与 data policies 的自定义组织约束正式可用，其中 data policy 的自定义约束仅支持 v1 API。同日的三条更新还包括 Pipelines & Connections 统一页面正式可用，永久替代导航里的 Data transfers、Scheduling 与 Scheduled queries 页，以及可在 pipeline 中创建属性图的预览能力。<br><b>为什么对数据平台重要：</b> 组织策略从此能约束行访问策略、数据策略与模型、例程这类治理对象的创建与更新，规则前移到项目、文件夹或组织层级，而不是靠各数据集各自配置；数据集成资产的入口也收拢到一处。边界要写清：官方指南仍把表与若干预留类资源的约束列为预览，约束检查的是资源标识字段而非 SQL 文本或返回行，data policy 只在 v1 API 生效。</div>
 </div>
   </div>
 
@@ -209,19 +209,19 @@
       <h2>Product & Tech</h2>
     </div>
     <div class="item">
-    <h3>阿里云 Flink 新版本把模型输出校验、多模态数据湖与连接器安全收进同一升级</h3>
+    <h3>Databricks 管道事件系统表转正，可观测性抬到区域级</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://help.aliyun.com/zh/flink/dec-12-2026">阿里云实时计算 Flink 版 2026-12-12 版本发布说明</a><br><b>摘要：</b> 官方发布说明记录 VVR 11.10.0（对应 Apache Flink 1.20.5，12 月 12 日 GA）：AI 侧扩展 DashScope 多模型接入，用 task 参数声明文本、向量、多模态与决策任务，AI Function 支持百炼视频生成与原生语音识别，新增 AI_REASK 用 JSON Schema 校验模型输出并在不合规时重试，模型调用错误信息细化，并支持在 SQL 中调用 Flink Agents。数据侧新增 Lance 读写、Elasticsearch 结果表部分列更新，增强 Paimon、Flink CDC、Fluss 与 SQL Server CDC 链路。连接器侧完善免密访问、AccessKey 自动更新与 DLF KMS 加密，并优化 Kafka、Iceberg、MaxCompute、JDBC 体验；升级按全网分步骤灰度，未生效账号可提交工单申请。<br><b>对数据平台的影响：</b> 模型调用的输出结构校验、多模态表格式读写与凭证自动轮换被放进同一个流引擎版本，说明流处理正从搬运数据扩到在管道内约束模型输出，治理边界也从表权限延伸到推理结果。要注意 JSON Schema 重试会改变作业的吞吐与延迟分布，且能力按区域灰度、并非所有账号即时可用；官方未给各项的性能基准，需按自有作业核对。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december">Databricks 官方发布说明（12 月 14 日）</a><br><b>摘要：</b> 12 月 14 日发布说明：pipeline_events 系统表正式可用，路径为 system.lakeflow.pipeline_events，记录区域内所有工作区、所有 pipeline 与每次更新的事件日志，包括生命周期转换、flow 进度、数据质量结果与错误，且在 pipeline 删除后仍保留。旧的 system.lakeflow_pipeline_events_preview.pipeline_events 路径返回同样数据，官方要求把查询迁到新路径。<br><b>对数据平台的影响：</b> 管道可观测性从单个工作区的日志变成区域级系统表，跨工作区的失败归因、质量结果与成本归集可以落在同一张表上，也不必再为审计保留各自的日志导出。落地代价是已有查询与看板要改路径，且官方注明发布分阶段推出，账户可能比初始发布日期晚一周或更久才更新，跨区域数据仍需分别查询。</div>
 </div>
 <div class="item">
-    <h3>Delta Lake 4.5.0 用 S3 原生条件写取代多驱动并发提交的外部协调</h3>
+    <h3>Snowflake 嵌入式应用可走私有端点，容器出站仍需单独收口</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://github.com/delta-io/delta/releases/tag/v4.5.0">Delta Lake 4.5.0 GitHub 正式发布（12 月 12 日）</a><br><b>摘要：</b> 12 月 12 日 02:14 发布的 4.5.0 正式版本：新增 Apache Spark 4.3.0 支持（与 4.2.0、4.1.0 并存），移除 Spark 4.0；Delta Spark 可用 Amazon S3 conditional writes 的 put-if-absent 在多个 driver 间安全协调并发提交，不再需要 DynamoDB，但要求 Hadoop 3.4.2+ 运行时与匹配的 hadoop-aws。UniForm 的 Iceberg 集成升至 Apache Iceberg 1.12.0；Delta Sharing 客户端升至 1.5.0，并在 Delta 格式响应中支持无版本 Change Data Feed。发布说明另列目录授权维护、版本校验和与更严格的安全检查。<br><b>对数据平台的影响：</b> 并发提交从另开一套外部锁服务回到对象存储自身的原子语义，多云与自建湖仓的部署清单、运维依赖和故障域都随之缩短；版本校验和与更严格检查也让格式演进更可核对。门槛在运行时版本：Hadoop 3.4.2+ 与 hadoop-aws 匹配是硬条件，Spark 4.0 被移除，老集群需先做依赖升级；条件写在各对象存储上的一致性保证也要按实际云厂商核对。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/release-notes/2026/other/2026-12-14-sis-embedding-private-connectivity-ga">Snowflake 官方发布说明（12 月 14 日）</a><br><b>摘要：</b> 12 月 14 日发布说明：Streamlit in Snowflake 应用嵌入外部页面时的私有连接支持正式可用。若账户为 Streamlit 启用私有连接，把 embed URL 的 mint 请求改发到账户私有 URL 而非公共 URL，请求头与请求体不变，返回的 embed URL 使用应用私有主机名，观看者因此经私有端点加载应用。发布说明同时指出，私有连接不改变应用代码从容器发起的连接，要让这部分流量不走公网，应通过 SNOWFLAKE_HOST 环境变量连接而非账户 URL。<br><b>对数据平台的影响：</b> 嵌入页的入口流量与容器内出站流量被明确划成两条网络边界，安全评审不能只看私有端点是否开通，还要审应用代码用了哪个主机变量；对把数据应用嵌进内部门户的团队，这项正式可用把网络路径从变通方案变成产品能力。限制是仅覆盖启用私有连接的账户与嵌入场景，容器出站仍需应用侧改造。</div>
 </div>
 <div class="item">
-    <h3>ClickHouse 命令行工具让智能体自行申请最小权限，凭证短期且可收敛</h3>
+    <h3>BigQuery 把属性图定义放进管道，图任务仍为预览</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://clickhouse.com/blog/clickhousectl-1-0-agent-permission-negotiation">ClickHouse 官方博客（12 月 11 日）</a><br><b>摘要：</b> 12 月 11 日官方博客发布 clickhousectl 1.0，引入面向 ClickHouse Cloud 的权限协商。CLI 首次登录只拿到只读 OAuth 身份；智能体需要写权限时先用 cloud access roles 查看自己可分配的角色及其读写范围，再用 cloud access request 带角色标识与用途说明提出申请，浏览器打开审批页，CLI 最多阻塞等待 120 秒，批准后自动获得短期的、按角色收敛的 API 密钥，到期退回只读。底层为带 PKCE 的 OAuth 2.0 授权码流程加回环重定向。官方评测称，未加提示时 80 次运行里没有智能体主动申请，加入面向智能体的上下文说明后 80 次全部申请，随后又裁掉约七成说明文案。<br><b>对数据平台的影响：</b> 智能体访问数据的授权从预先发一把长期管理员密钥变成可审计、可拒绝、可过期的申请流，凭证生命周期与角色范围进入平台运维口径。真实价值取决于审批人能否读懂用途说明，以及密钥轮换、审批留痕与失败重试在无人值守流水线里如何落地；80 次运行是厂商自有评测，不代表第三方智能体的行为分布。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.cloud.google.com/bigquery/docs/pipeline-property-graphs">BigQuery 管道属性图官方文档</a><br><b>摘要：</b> 12 月 14 日发布说明新增可在 pipeline 中创建属性图的预览：一个 pipeline 用 definitions/graph.yaml 定义图任务，把关系型表与视图映射成图节点与边，运行时编译为 CREATE OR REPLACE PROPERTY GRAPH 并在上游节点表、边表建好后按依赖顺序执行，要求 Dataform Core 3.1.4 及以上。官方指南给出顶层 depend_on_dependency_assertions 开关，默认 false，另有单条 source.ref 的 include_dependent_assertions 选项，用于把上游断言加进依赖；服务账号需具备项目上的 BigQuery Job User 与目标数据集上的 BigQuery Data Editor。<br><b>对数据平台的影响：</b> 图建模被并入同一条数据管道，拓扑定义随管道版本走，避免另开一套图构建调度；断言能否成为图替换的前置条件也变成可配置的工程判断。要注意默认开关只保证上游表先建好，不保证其质量断言通过；功能仍为预览，单个 pipeline 只能有一个 graph.yaml，边关系限于多对一，多对多要拆中间实体。</div>
 </div>
   </div>
 
@@ -232,9 +232,9 @@
       <h2>Views & Research</h2>
     </div>
     <div class="item">
-    <h3>IDC：厂商能力收敛正把平台服务变成智能体的组装与治理场所</h3>
+    <h3>Ari Morcos：数据整编外包的窗口会收窄，实验室更倾向自建</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.idc.com/resource-center/blog/vendor-convergence-is-rewriting-how-technology-leaders-buy-ai-capabilities">IDC 官方博客（12 月 11 日）</a><br><b>核心观点：</b> 12 月 11 日 IDC 博客提出厂商收敛：原有市场分界被熟悉厂商的跨品类扩张抹平，平台即服务从应用运行时变成企业智能体的组装与治理场所。文中给出 AI 核心软件占 2025 年公有云 PaaS 收入 25.7%、2030 年预测 57%；PaaS 决策者把安全性排在集成与定价之前；约 30%–49% 的买方在规划单一套件供应商；其 AI 功能用例调研（n=1967）显示约七成业务功能依赖预置智能体、约四分之一自建；消费与结果定价当前占 13%，十年内预计 63%；75% 对智能体 AI 定价有信心，但 47% 把厂商定价设计造成的预算困难列入前三障碍。博客建议归一化计价单位并比较每次成功结果的生命周期成本。<br><b>映射到数据平台的判断：</b> 与平台侧直接相关的是采购标尺：安全与治理被排在集成和价格之前，意味着目录、权限与审计的可见性会更多进入选型清单；定价从资源单位转向结果单位，也让数据平台自身的用量归集口径成为谈判依据。但这些数字来自机构自有预测与调研，博客未给样本构成、题项与模型细节，且部分关联研究发布于 11 月，宜作为买方情绪方向而非市场渗透率结论。</div>
+    <div class="body"><b>来源：</b> <a href="https://realalpha.app/s/data-vendors-may-lose-work-as-labs-bring-curation-in-house">Unsupervised Learning 访谈实录（12 月 14 日）</a><br><b>核心观点：</b> 12 月 14 日发布的访谈中，DatologyAI 联合创始人兼 CEO Ari Morcos 谈数据供应商的处境：实验室需求每半年就变一次，早期靠监督微调数据起家的公司不得不转向强化学习环境与评测，供应商每年都得重新发明自己。他判断这趟旋转木马总会在某个时点停下来，理由是实验室会越来越在意信息经数据供应商外流，把部分工作收回内部的理由会越来越强；合成环境一旦可自建并进入自我改进循环，外包的理由就越来越弱。他同时把时间留了余地，说可能是三个月也可能是两年。<br><b>映射到数据平台的判断：</b> 对采购方，这指向数据整编的外包边界：把语料清洗、环境构造交给第三方的长期可得性不确定，平台侧更该把数据版本、血缘与合成数据生成能力留在自己手里，采购条款也要能承接供应商转型。这是一位供应商创始人对同业竞争的判断，带有自身立场，未给客户流失率或合同周期数据；方向应读作质疑外包稳定性的观点，不是市场收缩的实测结论。</div>
 </div>
   </div>
 
@@ -250,9 +250,9 @@
     <!-- <span class="funding-tag tag-ipo">IPO</span> -->
     <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
     <div class="item">
-    <h3>【股权融资】明略科技折价配售，六成净额投向企业级交付与主权 AI 基础设施</h3>
+    <h3>【投融资】ClickHouse 完成五亿美元 E 轮，估值较年初抬升约七成</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100012_c.pdf">港交所披露易公告（12 月 11 日）</a><br><b>核心数据：</b> 12 月 11 日交易时段前签订配售协议：按每股 18.66 港元配售最多 9,621,520 股新 A 类股份，较 12 月 10 日收市价 22.22 港元折让约 16.02%，较前五个交易日均价折让约 17.30%；占现有已发行股本约 6.29%、扩大后约 5.92%。所得总额约 1.7954 亿港元，净额约 1.7727 亿港元，净发行价约 18.42 港元；净额 60% 用于前置部署工程师模式的企业级方案交付与主权 AI 基础设施配置，30% 用于 Octo 智能体协作平台迭代，10% 作营运资金。国泰君安证券（香港）为独家配售代理，预计 12 月 15 日完成，不迟于 12 月 18 日。<br><b>摘要：</b> 公告说明本集团提供覆盖营销智能与营运智能的数据智能产品及解决方案，董事会把配售定性为补充资金、巩固财务状况、扩大股东基础与提升 A 类股份流动性的机会；配售依据 6 月 12 日股东周年大会授予的一般授权，无需再经股东批准。完成须待上市批准等条件达成或豁免，公告明确提示配售未必一定进行；过去十二个月公司未进行股本集资活动。<br><b>对数据平台的影响：</b> 资金用途的六成压在前置部署工程师加主权 AI 基础设施而非扩模型或扩算力产品目录，说明企业级数据智能的交付成本与驻场工程能力仍是资本开支的主要去向，也把数据驻留与行业模型调优列为可融资的交付项。这是单家上市公司的融资安排，交割尚未完成，不能据此推断行业融资环境；采购方更该关注的是交付模式对自有数据团队边界的影响。</div>
+    <div class="body"><b>来源：</b> <a href="https://am.gs.com/en-us/institutions/news/press-release/2026/clickhouse-raises-500-million-series-e-goldman-sachs-alternatives">高盛资产管理官方新闻稿（12 月 14 日）</a><br><b>核心数据：</b> 12 月 14 日官宣的五亿美元 E 轮由高盛另类投资成长股权领投，估值二百五十亿美元，较 2026 年 1 月 D 轮的一百五十亿美元抬升约七成；新投资方为 Qube Research & Technologies 与 Archerman Capital，Palo Alto Networks 董事长兼 CEO Nikesh Arora 进入董事会。公司称客户数超过五千家，列举 Tesla、Meta、Visa、Cisco、Ramp、Lovable、Sierra；CEO Aaron Katz 称单个任务会触发数百次查询、乘以数百万智能体成本很快失控，并举例 Cisco 把某安全负载基础设施成本降了 75%、Visa 把多日报表缩短到近即时。<br><b>摘要：</b> 新闻稿说资金用于加大平台研发投入与面向大企业的商业化，重点扩到 Managed Postgres、Observability、Langfuse 与 Security 四条线，同时继续做实时分析与数仓主业；宣称各产品跑在同一实时引擎上并支持 Apache Iceberg 等开放格式。此前 12 月上旬媒体曾报道约五亿美元、二百五十亿美元估值的融资洽谈，本次为条款正式落地。<br><b>对数据平台的影响：</b> 资本给智能体带来的高频查询成本这一命题定了价，也把分析、事务、可观测与安全收进同一引擎的整合路线推成采购选项；估值抬升与五千家客户数是公司自述口径，不能据此推断行业整体融资环境。对买方更实用的是核对各产品线的可用状态与自有负载下的账单，而不是把估值当作能力证明。</div>
 </div>
   </div>
 
@@ -263,20 +263,20 @@
       <h2>Watchlist</h2>
     </div>
     <div class="item">
-    <h3>【跟踪】实时数仓官方文档仍标公测，区域清单与定价口径待披露</h3>
+    <h3>【跟踪】组织约束转正后，接口版本与审计口径仍待部署链路核对</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/compute/sql-warehouse/real-time">Databricks on AWS 官方文档（12 月 11 日更新）</a><br><b>为什么值得继续看：</b> 与本期客户实证对应的一手文档页 12 月 11 日更新，页头仍标 BETA，注明功能在主动开发中、性能特征与支持特性集可能变化，需联系账号团队开通。使用条件写明必须位于受支持区域并在工作区启用预览，但未列出具体区域清单；定位为无服务器 SQL 仓库类型，对 Unity Catalog 中 Delta Lake 或 Iceberg 表做亚秒级只读 SQL 查询，只支持 Statement Execution API。容量侧按 Small 到 X-Large 的查询规模决定单查询算力与最低计费，自动扩缩上限可设至每小时 960 DBU，账单以 LAKEHOUSE_REAL_TIME 标识来源产品；Pricing 小节只指向通用定价页，未给单价。<br><b>需要等待什么信号确认：</b> 要等 Beta 转正式可用、受支持区域清单与公开价目，以及账号级开通转为默认可见的节奏；也要看公测期间已上生产负载的客户如何核对账单口径与扩缩上限。客户案例里的延迟与成本数字属单一负载，官方文档也明示特性集会变，现阶段不宜把它们写进选型承诺；本条与 A 板块主体条目来源链接互不相交、角度不同。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.cloud.google.com/bigquery/docs/custom-constraints">BigQuery 自定义约束官方指南</a><br><b>为什么值得继续看：</b> 与本期主体条目对应的官方指南给出落地细节：自定义约束用 CEL 写条件，可下在项目、文件夹或组织层级；例程、模型、行访问策略的约束字段是项目、数据集与对象标识，数据策略可引用策略类型与预定义掩码表达式，均只检查资源的创建或更新，不检查智能体生成的 SQL 文本或返回行。指南仍把表、预留、分配、容量承诺与 BI 预留的约束标为预览，并写明数据策略约束只支持 v1 API、组织政策生效最多十五分钟、dry-run 只记录不阻断；非数据集资源被拒时审计日志不发布 PolicyViolationInfo，只能靠报错里的 constraintId 定位。<br><b>需要等待什么信号确认：</b> 要等部署链路实际使用的接口版本核清、dry-run 到正式启用的违规样本可复现，以及非数据集资源的拒绝事件能否进自有审计台账；也要看表与预留类约束何时转正式可用。本条与 A 板块主体条目来源链接互不相交、角度不同，只记录可核对的官方限制与仍需确认的运维口径。</div>
 </div>
 <div class="item">
-    <h3>【跟踪】Snowflake 中国区补齐混合表，能力清单差异仍待核对</h3>
+    <h3>【降级】新资金投向的四条产品线成熟度不一，发布日期仍未更新</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://docs.snowflake.com/en/release-notes/2026/other/2026-12-11-hybrid-tables-china-ga">Snowflake 官方发布说明（12 月 11 日）</a><br><b>为什么值得继续看：</b> 12 月 11 日发布说明只有两句：混合表在中国区正式可用，并说明此前已在 AWS、Azure、GCP 商业区域正式可用，另指向区域限制页。这条把事务型表能力补进中国区，但公告本身没有列中国区与商业区域的功能差异、规格上限或计费口径，也未涉及跨区域共享；对按中国区做架构选型的团队，需要的是清单级对照而不是逐项公告。<br><b>需要等待什么信号确认：</b> 等官方限制页给出中国区的完整能力矩阵与地域范围、混合表在中国区的规格与配额，以及后续发布说明是否继续补齐其它功能；也要看跨组织共享类能力是否仍不在中国区清单内。发布说明篇幅极短，不能据正式可用推断与商业区域等价；本条只记录可核对的一手公告与仍需确认的清单。</div>
+    <div class="body"><b>来源：</b> <a href="https://clickhouse.com/blog/clickhouse-unifies-enterprise-ai-data-stack">ClickHouse 平台扩展官方公告（11 月 9 日）</a><br><b>为什么值得继续看：</b> 与本期融资对应的官方平台公告发布于 11 月 9 日，列明资金投向的产品线当时状态：Managed Postgres 在云上正式可用，Observability 与开源的 Langfuse AI Gateway 为公开测试，Security 为需申请的私测；收购 Xata 带来的即时分支、克隆、缩容到零与面向智能体的专用层仍属后续计划。公告另称 Mercado Libre 在其上每分钟处理四亿条 span，查询快七十五倍、压缩率约 89%。12 月 14 日融资公告只说加大研发与商业化，未给四条线的分项金额或新发布日期；这份成熟度清单超出本期时效窗口，按降级收录。<br><b>需要等待什么信号确认：</b> 等四条线各自转正式可用的时间、区域与计费口径，以及分支克隆等计划项是否随新资金落地；也要看单一引擎上的事务、可观测与安全负载能否在自有环境复现厂商给出的性能数字。融资不是能力发布，公告里的客户数字对应特定负载；本条与 D 板块主体条目来源链接互不相交、角度不同。</div>
 </div>
   </div>
 
   <div class="footer">
     <p>Powered by Data+AI Daily Brief</p>
-    <p>信息截至北京时间 2026-12-14 08:00</p>
+    <p>信息截至北京时间 2026-12-15 08:00</p>
   </div>
 
 </div>
