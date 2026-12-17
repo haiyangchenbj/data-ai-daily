@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data+AI 全球日报 | 2026-12-16</title>
+<title>Data+AI 全球日报 | 2026-12-17</title>
 <style>
   :root {
     --primary: #1a73e8;
@@ -162,7 +162,7 @@
 
   <div class="header">
     <h1>📊 Data+AI 全球日报</h1>
-    <div class="date">2026-12-16 · 严格只包含过去24小时信息</div>
+    <div class="date">2026-12-17 · 严格只包含过去24小时信息</div>
   </div>
 
   <!-- 根据实际日报内容填充以下模板 -->
@@ -170,12 +170,12 @@
   <div class="summary-box">
     <h2>🔥 今日最重要的3个变化</h2>
     <ol>
-      <li>智能体接入的身份凭据开始交回企业身份系统</li>
-      <li>函数与模型的消耗被写进平台账本，成本可归人</li>
-      <li>运维可观测性开始跨过托管数据库的边界</li>
+      <li>业务上下文的所有权被推到开源与治理的交界</li>
+      <li>实时服务层正被并回主仓的查询入口</li>
+      <li>智能体的权限与查询成本都要有平台侧落点</li>
     </ol>
     <div class="verdict">
-      <strong>总判断：</strong>治理的重心下沉到接入层：身份、用量与权限都要求先有可审计的落点，再谈能力开放。可观测与数据产品同步把托管环境纳入同一套证据链，买方接下来要比的是审计链路是否完整，而不是功能清单长短。资本与基准类消息仍缺一手口径，暂不宜作为选型依据。
+      <strong>总判断：</strong>资本第一次给业务上下文层标了价，把低延迟查询并回主仓的动作也同步推进：一边争知识归谁，一边争服务层还要不要单独存在。买方接下来要判断的，是这些能力能否用同一套目录权限与账单解释清楚，而不必为每个智能体另铺一层。
     </div>
   </div>
 
@@ -186,19 +186,19 @@
       <h2>Top Signals</h2>
     </div>
     <div class="item">
-    <h3>Oracle 自治数据库 MCP Server 接上企业身份，工具权限仍由模式授权划定</h3>
+    <h3>Databricks 以 2360 亿美元估值融资 40 亿美元，Unity Ontology 交由开源目录承载</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://blogs.oracle.com/machinelearning/selectai/bring-enterprise-identity-to-the-autonomous-ai-database-mcp-server">Oracle 官方博客（12 月 15 日）</a><br><b>摘要：</b> 12 月 15 日官方博客说明自治数据库的 MCP Server 外部身份登录：可配置 OCI IAM、Microsoft Entra ID、Google Cloud Platform、AWS Cognito 与 Okta，一个数据库一次只配一家。登录用 OAuth 的动态或静态客户端注册，令牌鉴权不支持外部身份；身份由管理员映射到全局数据库用户，会话沿用该用户的模式与权限，MCP 客户端这条路径不必持有数据库密码，原有数据库凭据登录仍然保留。官方同时给出回调地址注册要求，并说明此场景无需启用 ORDS。<br><b>为什么对数据平台重要：</b> 凭据的落点从 AI 客户端收回企业身份体系，登录者是谁与能碰到哪些数据被拆成两个可分别评审的维度：前者交给单点登录与账号生命周期，后者仍是数据库授权。MCP 访问上下文暴露 EXTERNAL_USER_IDENTITY，可直接写进审计轨迹与 VPD 行级策略，提示注入或工具参数失误也不会越过模式授权面。边界要写清：官方注明身份侧角色变更可能仍需同步改数据库授权，映射粒度由管理员决定，粒度过粗会放大共享权限；该能力在 12 月 10 日的发布说明中已列为新上线，本次博客是对接入细节的原始说明。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year">Databricks 官方新闻稿（12 月 16 日）</a><br><b>摘要：</b> 12 月 16 日官方新闻稿宣布 40 亿美元战略融资，估值 2360 亿美元，由 TPG 领投，Clearlake、摩根大通资产管理、T. Rowe Price 联合领投，贝莱德、GIC、淡马锡等参投；公司称第三季度年化营收突破 80 亿美元、同比增长超过 70%，资金投向自主智能体 Genie 与 Unity Ontology。后者由 Genie Ontology 演进而来，作为 Unity Catalog OSS 的一部分开源，经统一受治理的 MCP 向任意平台的智能体提供业务上下文，沿用 Unity Catalog 的治理、访问控制、血缘与审计，OntoRank 优先呈现受治理定义。<br><b>为什么对数据平台重要：</b> 上下文层第一次被单独标价：它决定换模型或换智能体时要不要重建业务知识，也决定业务定义的产权归谁。与数据同目录治理，使权限、血缘与审计不必为智能体再复制一套，采购谈判的锁定点从算力和表格式移到语义层。边界要写清：营收、增速与估值为公司口径，开源部分未给版本号、许可证、路线图与定价，OntoRank 的排序依据未公开，官方也未说明托管版与开源实现的能力边界。</div>
 </div>
 <div class="item">
-    <h3>Databricks 把 AI Functions 调用逐条写进系统表，用量与故障并到一处账本</h3>
+    <h3>Databricks Lakehouse Real-Time 进入公测，实时读查询不再另设服务层</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/unity-gateway/">Databricks Unity Gateway 发布说明（12 月 15 日）</a><br><b>摘要：</b> 12 月 15 日 Unity Gateway 发布说明：system.ai_gateway.usage 系统表开始记录 AI Functions 的用量，包括每次函数由谁运行、请求时延与失败情况；对 ai_parse_document 还记录成功与失败的页数。同页另一条同日更新为 DeepSeek V4.1 Flash 1214 在 us-west-2 区域接入网关，属模型新增。发布说明页首注明发布分阶段推出，账户可能比初始发布日期晚一周或更久才更新。<br><b>为什么对数据平台重要：</b> 此前按模型计的调用、时延与花费已有归集口径，SQL 里直接调用的内置函数现在也进同一张表，成本归因能落到人和函数，而不只是落到服务；文档解析按页记录成败，给失败重试与批处理成本核算提供了可查的输入。实际落地要核对系统表的区域覆盖、保留期与权限模型，以及分阶段推送期间账单视图与系统表是否对齐；官方未给采样率、计费单位与补数机制，不宜直接把这张表当作结算凭据。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december#lakehouse-real-time-public-preview">Databricks 官方发布说明（12 月 16 日）</a><br><b>摘要：</b> 12 月 16 日发布说明把 Lakehouse Real-Time 标为 Public Preview：一种 serverless SQL 仓库类型，对 Unity Catalog 中 Delta Lake 或 Apache Iceberg 表提供亚秒级 SELECT，原地查询而不必复制到独立服务数据库，面向应用后端、智能体工具与数百到数千并发的看板；管理员在 Previews 页开启。官方指南写明仅支持 ANSI 读查询、只接 Statement Execution API（走 Thrift 的驱动报 KP001）、查询结果可能落后最新提交数秒，自动扩容上限每小时 960 DBU，账单标识 LAKEHOUSE_REAL_TIME。<br><b>为什么对数据平台重要：</b> 实时分析的服务层被并回主仓，先前为低延迟单独建的引擎与同步链路有机会撤掉，元数据权限和数据新鲜度也不必在两套系统里对齐。代价是接入面必须改造：驱动版本与 API 要换，已有仓库不能原地升级或降级，写入、DDL、外部表、Genie 与合规安全配置均在不支持之列，单查询两分钟的资源护栏会把复杂 SQL 直接挡回。官方未给单价，宜按自有查询比对延迟分布与每小时计费上限，再决定是否迁移。</div>
 </div>
 <div class="item">
-    <h3>SolarWinds DPA 2026.4 扩到 OCI 自治库与 MongoDB，软件即服务侧仍排期</h3>
+    <h3>华为 openGauss 把智能体的分支、检索与记忆写进数据库底座</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.solarwinds.com/blog/updates-bring-to-solarwinds-database-observability">SolarWinds 官方博客（12 月 15 日）</a><br><b>摘要：</b> 12 月 15 日官方博客发布自托管数据库可观测 2026.4 版：DPA 新增对 OCI 上 Oracle Autonomous AI Database 的监控，覆盖 Autonomous Lakehouse 与 ATP，可继续做查询画像、等待事件分析与历史趋势对比；MongoDB 7.0 与 8.0 的本地与 Atlas 部署进入技术预览；SAP HANA 扩到本地 2.0 SPS 05 与 EC2 自管实例，并加入集中管理、批量注册与计划爆炸保护。AI Query Assist 扩到 Azure SQL Database、Azure SQL Managed Instance 与 SAP HANA，另有嵌入式自然语言问询、通用 webhook 告警路由与 Docker 镜像；SQL Sentry 可显示持有锁的空闲会话，实时图表不再整图重绘。<br><b>为什么对数据平台重要：</b> 数据库迁到托管云后，云厂商接走例行运维，但应用与查询行为的长期证据仍要留在自家监控面，这版把自治库、文档库与更多内存库并进同一套等待时间与历史对比口径，迁移前后的归因不再换工具。工程上要留意三类边界：软件即服务侧同类工作负载支持排在 2027 年第一季度；Docker 镜像所依赖的 Platform Connect 容器仍在开发，依赖 AI Query Assist 与告警通知的部署要留在虚机；技术预览项与部分能力受数据库版本和部署形态限制，需按官方支持清单核对。</div>
+    <div class="body"><b>来源：</b> <a href="https://m.10jqka.com.cn/20261216/c682963925.shtml">华为计算官方公众号演讲全文（12 月 16 日，同花顺转载）</a><br><b>摘要：</b> 12 月 16 日 openGauss Summit 2026 在北京举行，华为鲲鹏计算产品线总裁李义的致辞全文给出面向 Agent 的三项数据库升级：ServerlessDB 支持亚秒级数据分支创建、合并与回滚；向量双重量化压缩使内存占用减少 30%、检索性能提升 40%；oGMemory 支持记忆分类提取与按需检索，称 Agent 任务成功率提升 20%、Token 消耗减少 50%。演讲还列出国家能源集团「擎源」AI 助手稳定运行 160 天、7.8 万人使用，金山云记忆系统任务准确率提升 18%，以及社区 930 多家共建企业、9000 余名开发者与 720 万次下载。<br><b>为什么对数据平台重要：</b> 国内开源数据库把智能体的运行环境、检索与记忆列为数据库内的一等问题，和湖仓侧把业务定义收进语义层是两条不同路径：前者改存储与执行，后者改上下文与治理。对选型更实际的含义是分支、向量检索和记忆管理可能被打包进同一个底座，减少外围组件。但这些都是演讲口径：未给可复现基准、版本号、许可证或正式可用时间，致辞本身用的是「技术规划」措辞，客户案例也属单一场景，不宜当成已交付能力。</div>
 </div>
   </div>
 
@@ -209,24 +209,14 @@
       <h2>Product & Tech</h2>
     </div>
     <div class="item">
-    <h3>Databricks Lakeflow Connect 让 SQL Server CDC 目标表可单独修复</h3>
+    <h3>Supabase 官方插件进入 Antigravity 市场，行级安全检查随迁移一起做</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december#repair-change-data-capture-cdc-target-tables-without-a-full-refresh-beta">Databricks 官方发布说明（12 月 15 日）</a><br><b>摘要：</b> 12 月 15 日发布说明：Lakeflow Connect 的 SQL Server 管道现在可对单张目标表执行 repair，无需全量刷新。修复动作会推进该表的 CDC 游标，并可合并一份源表的新快照，同时保留表中已有数据，官方指向修复操作文档说明用法。该能力标为 Beta。<br><b>对数据平台的影响：</b> 源端结构变更、快照错位或单表数据不一致时，恢复动作从重建整条管道降为表级操作，历史数据与下游依赖不必跟着回退，运维窗口与重摄取成本随之收窄。仍需核清的边界是游标推进与快照合并之间的冲突处理、修复期间上游写入是否排队、执行所需权限与失败重试语义，以及 Beta 阶段支持哪些源表类型；官方发布说明未给这些口径，也不保证分阶段推送账户已可用。</div>
+    <div class="body"><b>来源：</b> <a href="https://supabase.com/blog/supabase-plugin-antigravity-marketplace">Supabase 官方博客（12 月 16 日）</a><br><b>摘要：</b> 12 月 16 日官方博客宣布 Supabase 插件上架 Google Antigravity 插件市场，属首批合作伙伴插件：内含一个远端 MCP server 与两份技能说明，分别覆盖 Database、Auth、Edge Functions、Storage、Realtime，以及 Postgres 的 schema 设计、查询性能与行级安全。装好后智能体可建项目、查库、跑迁移、读日志、部署 Edge Functions；发布前会跑 database advisors 找出未开行级安全策略的表，并在同一会话里修复。插件与 Claude Code、Cursor、Codex 共用同一套，远端 server 新增工具无需重装。<br><b>对数据平台的影响：</b> 数据库日常操作从控制台挪进编码智能体的编辑器，权限检查随迁移一并触发，「先建表后补行级安全」的窗口被压缩；技能说明由插件拉取当前信息，也减少模型按训练记忆猜 schema。风险同时前移到凭据与执行面：远端 MCP 加迁移、部署权限意味着要重新定义生产环境保护、审计留痕与失败回滚；官方未给权限粒度、可用区域、计费与回滚口径，插件市场安装命令本身也需要企业侧的准入控制。</div>
 </div>
 <div class="item">
-    <h3>Databricks Lakewatch 支持纯文本日志正则解析</h3>
+    <h3>Databricks Lakeflow Connect 同日新增 Twilio 与 Appfigures 托管连接器</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/lakewatch">Databricks Lakewatch 发布说明（12 月 15 日）</a><br><b>摘要：</b> 12 月 15 日 Lakewatch 发布说明：云存储数据源新增 Text 文件格式读取纯文本日志，自定义解析器可用带命名捕获组的正则表达式，从每一行提取字段与事件时间，官方指向解析器的字段抽取说明。同页 12 月 11 日条目另有探索式查询、内容库规则参数与 Slack 告警，均属本窗口之前。<br><b>对数据平台的影响：</b> 没有结构化输出的日志不再需要先经一道转换或额外采集器才能入湖，字段与事件时间可在摄取侧一次定义，检测规则与查询共用同一套表结构，工程链路随之变短。代价落到解析器本身：正则的回溯开销、多行异常与事件时间缺失时的处理、多来源日志的模式版本管理都要自己承担；官方说明未给吞吐上限、失败行隔离与回溯补数的口径，应在自有日志量级下压测后再替换现有链路。</div>
-</div>
-<div class="item">
-    <h3>BigQuery 预留与容量承诺支持原地升级版本，仍为预览</h3>
-    
-    <div class="body"><b>来源：</b> <a href="https://docs.cloud.google.com/bigquery/docs/reservations-tasks#upgrade_the_edition">BigQuery 预留升级官方指南</a><br><b>摘要：</b> 12 月 15 日 BigQuery 发布说明新增条目：commitments 与 reservations 的 edition 可原地升级，无需先删除再重建，功能处于 Preview；同日另一条是把 BigQuery Studio 左侧窗格恢复为 Classic Explorer，并把 Add data 按钮移回 Explorer，属界面回退。官方指南给出升级操作的具体步骤。<br><b>对数据平台的影响：</b> 计算档位与预留绑定着槽位、作业与预算口径，删建一次往往要连带改分配、权限与调度；原地升级把版本调整收敛成一次配置动作，档位试错的成本下降。要注意这仍是预览能力，官方未在发布说明给出升级期间是否重排作业、支持的版本对、回滚方式与配额变化，正式可用前宜在非生产账户按指南演练并核对分配视图。</div>
-</div>
-<div class="item">
-    <h3>MariaDB 企业版两个长期支持分支同日发稳定版，收紧系统账户与 CDC 口径</h3>
-    
-    <div class="body"><b>来源：</b> <a href="https://mariadb.com/docs/release-notes/enterprise-server/11.4/11.4.14-11">MariaDB 企业版发布说明（12 月 15 日）</a><br><b>摘要：</b> 12 月 15 日发布的 11.4.14-11 为稳定维护版，修复一批 CVE（评分最高 7.5），集成 ColumnStore 25.10.8、Galera 26.4.29，并注明这是 11.4 分支在 Debian 11 上的最后一版。新增 --system-users 启动选项，列出仅系统账户可创建、修改、重命名、删除或授权的账号；配套 --system-schemas 列出仅系统账户可写入或变更对象的模式，其他会话读仍允许。同日 10.6.28-25 也带上这两个选项，并回移四个 JSON 函数。<br><b>对数据平台的影响：</b> 账号与模式的保护从权限脚本前移到服务器启动参数，普通高权限会话也不能改写被列入的系统对象，托管环境与共享集群的越权面随之收窄；但选项要求重启且需配套配置，存量自动化脚本要先核对是否依赖这些写入。另一处修复与数据链路直接相关：binlog_row_image 为 FULL 时，UPDATE 与 DELETE 的行镜像曾漏掉虚拟列与生成列，导致 Debezium 等第三方 CDC 工具看到与 INSERT 不一致的模式，现在三类行镜像保持一致，使用生成列的表需重验下游解析。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december#twilio-connector-is-available-in-beta">Databricks 官方发布说明（12 月 16 日）</a><br><b>摘要：</b> 12 月 16 日发布说明：Lakeflow Connect 的托管 Twilio 连接器进入 Beta，可摄取 calls、messages、phone numbers、usage records 及 Conversations、Studio、Elastic SIP Trunking、Verify 数据，认证使用 Twilio Account SID 与 Auth Token。同日另有 Appfigures 连接器 Beta，覆盖应用销售、收入、订阅、广告、评分、付费与用量报表以及产品、用户、参考数据，用 OAuth，多数报表数据增量同步。两项都要求工作区管理员在 Previews 页开启对应开关。<br><b>对数据平台的影响：</b> 客服通话与应用经营这类 SaaS 数据的摄取，从自建抽取管道收敛为平台托管的连接器，增量同步、凭据与表结构由平台接管，管道维护面收窄。但 Beta 阶段要核清字段映射、增量水位、接口限流、失败重试与分阶段推送的账户覆盖，以及这类连接器是否单独计费；Twilio 仍以静态 Auth Token 为主，凭据轮换与最小权限要在自有环境补齐，发布说明未给出上述口径。</div>
 </div>
   </div>
 
@@ -237,9 +227,14 @@
       <h2>Views & Research</h2>
     </div>
     <div class="item">
-    <h3></h3>
+    <h3>IDC：智能体的规则要放在智能体之外执行</h3>
     
-    <div class="body">今日无合格信息。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.idc.com/resource-center/blog/platform-teams-can-govern-ai-agents-by-enforcing-rules-outside-the-agent/">IDC 研究博客（12 月 16 日）</a><br><b>核心观点：</b> 研究经理 Matthew Flug 12 月 16 日撰文：过去 12 个月 56% 的组织发生过由 AI 或智能体生成代码引发或恶化的生产事故，其中 16% 影响重大（IDC 2026 年 9 月平台工程与 DevOps 调研）；仅 19.9% 认为现有应用平台满足在软件开发生命周期使用智能体的需求，21.6% 满足构建智能体应用的需求，44.9% 有组织级正式智能体政策。系统提示、技能说明或模型评估中的护栏处在智能体可及范围，可被推理绕过；应把规则的定义与执行放到工具、模型、数据源的边界。文中以 AWS Greenlight 为例：用自动推理与大模型从业务文档、流程、标准和历史轨迹发现规则，人工批准后部署到智能体之外的执行引擎，逐次检查工具调用。<br><b>映射到数据平台的判断：</b> 目录权限、行过滤与查询网关恰是那个边界，把智能体治理挂在工具调用与查询入口，比在提示层堆约束更容易留痕和复核；但 IDC 也点明前提：规则完整度取决于提供的业务上下文，且只覆盖穿过平台边界的动作，需要规则责任人、版本评审、用历史轨迹测试、集中执行点，以及逐智能体身份与清单。文中调研数字为 IDC 口径，Greenlight 的能力叙述来自厂商且仍处预览，不构成平台选型的成熟基准。</div>
+</div>
+<div class="item">
+    <h3>Hex CEO Barry McCardel：智能体查询量把成本压向缓存层</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://thenewstack.io/hex-duckdb-agentic-analytics/">The New Stack 原始采访（12 月 16 日）</a><br><b>核心观点：</b> Hex 联合创始人兼 CEO Barry McCardel 在 AWS re:Invent 期间接受 The New Stack 主编采访：人一个下午能敲的查询有限，这原本是数仓成本的天然节制，智能体没有这个限制，查询量会直接推高数仓账单。应对是重写架构的 Hex 4.0（公测），项目全部改为代码定义、由 Git 管版本，智能体可签出外部仓库修改 dbt 语义模型并提交 PR；DuckDB 作为内存计算与缓存层每天执行数百万次操作，数仓大查询的结果缓存在 Amazon S3，后续针对该结果集的查询交给 DuckDB，且目前不额外收费。他把查询与词元并列为智能的成本，同时强调受治理的数据访问、可评审的分析产物与透明血缘。<br><b>映射到数据平台的判断：</b> 缓存层与代码化产物会把计费口径从数仓查询次数拆成数仓与本地计算两层，成本归因要落到智能体与产物，而不是只看账户总量；语义模型能被智能体直接改 PR，也意味着语义层要按代码资产做评审、版本与血缘治理。边界要写清：每天数百万次操作、缓存查询不收费与成本判断均为公司自述，没有第三方基准，Hex 4.0 仍处公测，阶段性商业口径不宜外推为行业成本曲线。</div>
 </div>
   </div>
 
@@ -255,9 +250,9 @@
     <!-- <span class="funding-tag tag-ipo">IPO</span> -->
     <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
     <div class="item">
-    <h3></h3>
+    <h3>【投融资】Cyera 以 200 亿美元估值融资 10 亿美元，把智能体数据权限做成控制面</h3>
     
-    <div class="body">今日无合格信息。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise">Cyera 官方新闻稿（12 月 16 日）</a><br><b>核心数据：</b> 融资 10 亿美元，估值由 120 亿美元升至 200 亿美元；Cyberstarts 领投，Accel、Blackstone、Coatue、高盛另类投资旗下成长股权、MSIM、Sequoia、Temasek 及全部现有投资者参投；公司称财富 50 强中 40% 已合作，两个季度内部署三个及以上产品的客户数增长近 40%；资金用于研发、国际扩张与战略收购。<br><b>摘要：</b> 12 月 16 日官方稿宣布本轮融资并任命 Tom Schmit 为总裁。平台 Cyera Omni 把数据、身份与业务上下文放在一处，实时判断某个智能体能否对某份数据执行操作，再调用企业已有或 Cyera 自有的控制去执行；近半年新增 Agent Guardian（覆盖工具调用到数据库查询的运行时可见与控制）、Cyera Identity（基于 10 亿美元收购 Oasis Security）、Cy Agents 与 Cyera Endpoint。稿中援引 Gartner 预测，财富 500 强企业平均智能体数将从 2025 年不足 15 个增至 2028 年超过 15 万个。<br><b>对数据平台的影响：</b> 数据治理的预算开始把「这个智能体能否动这份数据」单列成实时决策，与目录、行级权限和 DLP 形成互补或重叠；买方选型要核对 Omni 与既有目录、身份系统的分工、重复计费和审计出口。边界：金额、估值、客户占比与四个产品均为公司口径，Gartner 数字属引用，稿件未给 ARR、产品定价、可用区域与 Oasis 收购交割细节，不宜据此推算赛道规模或替换现有治理投入。</div>
 </div>
   </div>
 
@@ -268,25 +263,20 @@
       <h2>Watchlist</h2>
     </div>
     <div class="item">
-    <h3>【降级】Denodo Platform 9.6 把业务定义与技能交给智能体，官方稿早于窗口</h3>
+    <h3>【降级】Snowflake 为托管 Iceberg 表迁出报销计算费，退出成本被明码标价</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.denodo.com/en/press-release/2026-12-14/denodo-platform-96-expands-business-understanding-enterprise-ai">Denodo 官方新闻稿（12 月 14 日）</a><br><b>为什么值得继续看：</b> 12 月 14 日官方稿发布 9.6 版，中文通稿的发布地日期为 12 月 15 日，超窗按降级收录。新版把增强的指标视图、扩展的知识图谱、可扩展元数据与 Data Marketplace 的智能体技能经 MCP 连成一体，技能由团队集中注册、记录与治理，兼容的外部智能体可取用；自定义属性如归属与质量评级进入会话式发现与检索。另有 Assisted Modeling、公开保存查询与对话历史、按组件与用户活动的词元用量报告及 OpenTelemetry 输出，以及由本地发起出站连接、无需开放入站防火墙端口的 Hybrid Cloud Gateway。<br><b>需要等待什么信号确认：</b> 要等官方给出可用版本、区域与定价，知识图谱与技能的权限边界、版本管理和审计字段说明，以及兼容的外部智能体清单与 OpenTelemetry 输出字段；也要看指标视图跨业务活动的计算口径能否在自有语义层复现。厂商委托与官方新闻稿里的能力清单不等于生产可用状态，本条不进入正式板块。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.snowflake.com/en/blog/iceberg-tables-snowflake-storage/">Snowflake 官方博客（12 月 15 日）</a><br><b>为什么值得继续看：</b> 官方博客标注 12 月 15 日，早于本期窗口起点，按降级收录。博客给出 Snowflake Storage for Apache Iceberg 的完整开放口径：客户把托管 Iceberg 表迁回自有云存储时，Snowflake 报销符合条件的一次性迁移计算费，条件为同云同区域、数据已存放至少 30 天、总量至少 1 TB，迁出只需一条 CREATE TABLE AS SELECT；表经基于 Apache Polaris 的 Horizon Catalog 以 IRC 规范开放，Spark、Trino、Flink、Dremio、DuckDB、PyIceberg、StarRocks 可读写，AWS 上 Athena、EMR 与 Redshift 经 Glue 联邦查询且每次查询执行 Lake Formation 权限检查，Google Cloud 上 BigQuery 与 Spark 经 Lakehouse 读取仍属私有预览。外部引擎经 Horizon 拿临时限定范围凭据，按请求收费并记入 STORAGE_REQUEST_HISTORY；官方测算热数据每 TB 每月 23.30 美元，自有 S3 桶同表约 31.10 美元。<br><b>需要等待什么信号确认：</b> 要等官方文档里的报销资格审核、上限与申请流程，其他云和区域覆盖，私有预览转公开的时间，以及外部引擎每请求费、访问历史与事件表在不同版本上的适用条件。成本测算基于 AWS US East 挂牌价、内部请求量估计与每月扫描 10% 数据做压缩的假设，不含冷数据，官方明确标注为假设情景、不保证结果，不能当作自有负载结论；报销门槛本身也说明「开放」仍有条件，本条不进入正式板块。</div>
 </div>
 <div class="item">
-    <h3>【降级】OceanBase 首轮融资阵容与经营指标由鼎晖投资披露</h3>
+    <h3>【跟踪】Kyber 把确定性 SELECT 变成 Postgres 实时查询，首发口径待核实</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://m.10jqka.com.cn/20261215/c682881807.shtml">同花顺财经转述鼎晖投资发布（12 月 15 日）</a><br><b>为什么值得继续看：</b> 12 月 15 日投资方发布消息并获多家媒体转述：分布式数据库与 AI 数据平台公司 OceanBase 披露首轮融资进展，规模预计超过 40 亿元人民币，鼎晖 PE、君联资本、深创投共同领投，恒生电子、北京信息产业发展投资基金、北京市人工智能产业投资基金参投，蚂蚁集团作为原股东继续参投。同期披露的经营指标包括服务全球超 4000 家企业客户、近五年营收复合增长率超 60%、2026 年 AI 业务营收首次突破 1 亿元、海外营收占比突破 15%；公司 11 月推出湖库一体 AI 数据平台。<br><b>需要等待什么信号确认：</b> 融资事件本身在 12 月初已公开，公开融资数据库把该轮记为 12 月 1 日、40 亿元人民币，本轮属领投阵容与经营数据的补充披露而非新交易；金额为「预计」，未给估值、交割状态与资金投向明细，也未取得可访问的一手公告链接，故按降级收录。要等一手公告或监管与工商文件、最终金额与估值、AI 业务营收的计算口径，以及新资金对湖库一体产品线的分项投入。</div>
-</div>
-<div class="item">
-    <h3>【跟踪】QwenPaw-Data 2.0 给出多项基准快照，生产表现仍待复现</h3>
-    
-    <div class="body"><b>来源：</b> <a href="https://news.qq.com/rain/a/20261215A0ANCM00">腾讯新闻转载技术稿（12 月 15 日）</a><br><b>为什么值得继续看：</b> 12 月 15 日的长篇技术稿介绍开源企业级数据分析智能体 QwenPaw-Data 2.0，用语义底座、方法库、执行基座、自我核验与受控自改进把需求澄清、数据理解、任务规划、执行与结果校验串成闭环，并称已支撑 MaxCompute Max Agent 与 Hologres Agent。稿件列出一组公开评测的提交快照：DataAgentBench 通用赛道 90.33% 居首；BIRD-INTERACT 主动交互榜 Lite 第一、Full 国产基座第一；MIT KramaBench 68.32 分、启用经验复用后 76.82 分；DAComp 的 DA 子集 62.38%。<br><b>需要等待什么信号确认：</b> 不同榜单、基座与资源预算下的成绩不能横向归因，稿件自己也说明经验复用结果不意味着系统在所有业务分析中超过人类；开源仓库、论文首发日期与许可证未在窗口内核实闭环，故按跟踪收录。要等官方仓库与许可、第三方在自有负载上的复现、两款数据产品内该能力的可用状态与计费，以及经验复用在生产环境的权限治理、运行成本与响应时延数据。</div>
+    <div class="body"><b>来源：</b> <a href="https://kybersql.com/whitepaper">Kyber 白皮书（2026 年 12 月）</a><br><b>为什么值得继续看：</b> MIT 许可的 Postgres C 扩展 Kyber 白皮书称，可把任意确定性 SELECT（含 join、聚合、CTE 与窗口函数）变成实时查询：用 ExecutorStart_hook 记录查询读过的索引范围与行键，后台 worker 在库内解码 WAL 跳过无关提交，只重算受影响的查询，再按订阅者角色与行级安全策略推送行差异；交付的是状态而非提交日志，每个状态来自 REPEATABLE READ 快照。单个订阅默认上限 10 万行、8 MB JSON 输出，支持 Postgres 14–19（14–18 需设 wal_level=logical 并重启，19 只需 CREATE EXTENSION）。作者也写明不做什么：离线优先的浏览器存储、无界 CDC 日志、多表分析型流式 join 引擎，后一类仍归 Materialize、RisingWave。<br><b>需要等待什么信号确认：</b> 白皮书只标 2026 年 12 月，首发日期与仓库提交历史在本窗口内未闭环，故按跟踪收录。要等官方仓库与许可文件、可复现的吞吐与尾时延数据、长事务和逻辑复制槽对 VACUUM 的影响，以及角色或行级安全策略变更后已推送状态如何失效；作者自述的架构细节不等于生产可用，也不宜据此替换现有同步或流处理链路。</div>
 </div>
   </div>
 
   <div class="footer">
     <p>Powered by Data+AI Daily Brief</p>
-    <p>信息截至北京时间 2026-12-16 08:00</p>
+    <p>信息截至北京时间 2026-12-17 08:00</p>
   </div>
 
 </div>
