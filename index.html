@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data+AI 全球日报 | 2026-12-18</title>
+<title>Data+AI 全球日报 | 2026-12-21</title>
 <style>
   :root {
     --primary: #1a73e8;
@@ -162,7 +162,7 @@
 
   <div class="header">
     <h1>📊 Data+AI 全球日报</h1>
-    <div class="date">2026-12-18 · 严格只包含过去24小时信息</div>
+    <div class="date">2026-12-21 · 严格只包含过去24小时信息</div>
   </div>
 
   <!-- 根据实际日报内容填充以下模板 -->
@@ -170,12 +170,12 @@
   <div class="summary-box">
     <h2>🔥 今日最重要的3个变化</h2>
     <ol>
-      <li>上下文层开始从单一厂商能力变成可接入的公共接口</li>
-      <li>入湖链路正在把目录与摄取拆成可替换的两层</li>
-      <li>智能体的成本与权限都要落到可审计的任务单位</li>
+      <li>强一致读写跨地域铺开，见证节点不再是必需</li>
+      <li>行业数据中枢把标准接口与可信核验一起承担</li>
+      <li>凭据和智能体服务的应急处置下沉为默认动作</li>
     </ol>
     <div class="verdict">
-      <strong>总判断：</strong>开放目录比封闭上下文更难守住：业务定义要按调用者权限交给别家智能体，语义层的入口才成立。入湖链路同步把摄取、目录与存储拆开，单层替换变便宜了。代价是权限和账单会碎在各层接口上，买方得先想清楚由谁汇总。
+      <strong>总判断：</strong>跨地域强一致、行业数据中枢和默认凭据处置看似互不相干，落在同一处：数据平台的可信边界正前移到接入层，接口由谁定义、凭据由谁发放、核验由谁承担，会比算力单价更早进入选型清单。买方的成本口径也要跟着挪到任务与接口层。
     </div>
   </div>
 
@@ -186,19 +186,19 @@
       <h2>Top Signals</h2>
     </div>
     <div class="item">
-    <h3>Oracle 把托管 Iceberg 目录做成 GoldenGate 部署类型，入湖链路不再单独跑 Spark</h3>
+    <h3>AWS 让 Aurora DSQL 三个区域都提供强一致读写端点，见证区域退出默认拓扑</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://blogs.oracle.com/dataintegration/oci-goldengate-announces-ai-data-catalog-for-iceberg-lakehouses">Oracle 官方博客（12 月 17 日）</a><br><b>摘要：</b> 12 月 17 日 Oracle 宣布 Oracle AI Data Catalog（AICAT）作为 OCI GoldenGate 的一种部署类型正式可用，并让 Big Data 部署的 Iceberg Replicat 原生对接。AICAT 是 Oracle 托管的 Iceberg REST catalog，只管表元数据与目录事务，数据文件留在客户配置的 OCI Object Storage、Azure Storage 或 Oracle ZFS；可按 Metalake、目录、命名空间、表四级做角色权限，提供 REST 访问日志、元数据变更审计与策略决策日志。Spark、Flink、Trino/Presto、DuckDB、Data Transforms 可接同一 REST 端点。Replicat 用 Iceberg SDK 直接写文件并提交变更，摄取链路不再需要 Spark 这类独立处理引擎。<br><b>为什么对数据平台重要：</b> 业务库变更持续入湖的组件被砍掉一层：目录、摄取、存储、查询各自独立，选型可以逐层替换，不必再为每个引擎各接一套目录和多跑一条同步管道。边界也清楚：含更新或删除的表必须让查询引擎支持 Iceberg merge-on-read，只连上 catalog 读不出正确结果；官方博客未给定价、区域清单、吞吐量与跨云延迟，跨 Azure Storage 的实际成本与提交冲突处理仍要在自有变更负载上验证。</div>
+    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/">AWS 官方公告（12 月 18 日）</a><br><b>摘要：</b> 12 月 18 日 AWS 宣布 Aurora DSQL 支持三活多区域集群对等：三个对等区域各有独立端点、各持完整数据副本，三地应用对同一个强一致数据库直接读写。此前多区域集群是两个对等读写区域加一个见证区域，后者只存加密事务日志、没有端点也不提供数据访问。拓扑在创建多区域集群时选定，所有支持多区域集群的 AWS 区域可用。<br><b>为什么对数据平台重要：</b> 第三地理区域从只放日志变成能承载本地读写，跨区域部署少一条把流量转回其他区域的链路，架构与容灾设计的取舍随之改变：多一份完整副本也意味着写入提交要跨三个区域达成一致。官方公告未给三活拓扑的延迟、提交冲突处理、跨区域计费与配额变化，也没有从双活加见证在线升级到三活的说明；迁移前需要按自有写入分布评估成本与时延，不能只按区域数量推断可用性收益。</div>
 </div>
 <div class="item">
-    <h3>Databricks 让 Unity Ontology 经 MCP 向外部智能体开放，权限按调用者结算</h3>
+    <h3>中国数联发布国家级物流大数据平台「物流有数」，把数据联接中枢和标准接口落到同一平台</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://learn.microsoft.com/en-za/azure/databricks/release-notes/product/2026/december">Azure Databricks 官方发布说明（12 月 17 日）</a><br><b>摘要：</b> 12 月 17 日一批发布说明把语义层的入口具体化：Genie Ontology 更名 Unity Ontology、Genie Search 更名 Unity Search；ChatGPT、Claude 或自建智能体可经 MCP 工具读取业务上下文，并把新知识写成草稿 Pages，推理仍由外部智能体自己的模型与工具完成，每次调用按调用者权限执行。同批还有通过 Okta 管理 MCP 连接器访问（企业托管授权）、Genie One 代码执行 GA（隔离沙箱跑 Python、沿用 Unity Catalog 权限）、Lakehouse//RT 读查询表级血缘 Public Preview，以及 system.ai_gateway.cost 请求级成本追踪 Beta。官方注明发布分阶段推送，账号可能晚一周以上才更新。<br><b>为什么对数据平台重要：</b> 语义层从厂商自有智能体专用，变成可被外部模型调用的受治理接口，业务定义不必为每个助手复制一份，权限、血缘与审计沿用同一目录；草稿 Pages 把智能体写的知识挡在人工审核之前。成本追踪与 Okta 授权同批落地，说明调用者身份与请求级账单正在成为上下文层的组成部分。边界：这些条目是发布说明而非完整规格，MCP 工具清单、草稿审核流与分阶段 rollout 比例未给，请求级成本表仍属 Beta。</div>
+    <div class="body"><b>来源：</b> <a href="https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=6969252180508109571&channelId=1119">央视网（12 月 19 日）</a><br><b>摘要：</b> 12 月 19 日中国数联第二届科技创新暨生态伙伴大会上，国家级物流大数据平台「物流有数」正式发布，定位物流供应链行业国家数据公共基础设施，承担国家物流网的数据联接中枢与标准规范接口职能，向各类主体提供统一接入与按场景调用。首发基础公益、市场普惠、商业增值三类 30 余款产品和服务，覆盖港口航运、公路物流、航空物流、铁路物流、口岸贸易、多式联运、物流枢纽、特种物流八大领域。会上同步启动与 95306 国家多式联运平台的协同建设，以铁水联运「一单制」切入，先期开通营口、天津、武汉、上海、青岛、厦门、广州、钦州等 8 条示范线路，推动单证互认、运单状态贯通；公路货运数据服务平台以「五流合一」交叉核验做跨区域运单真实性核验。同日还发布物流行业 Token 工厂、物流信息开放交互体系首批 16 个分册技术规范与首批 5 个运价子指数。<br><b>为什么对数据平台重要：</b> 行业级数据公共基础设施把「联接中枢」和「标准接口」写进同一职责，跨主体数据互联不再只依赖各家自建对接；对数据平台从业者，值得看的是统一接入、按场景调用与核验留痕如何落到接口层，而不是又多一个数据集。边界要清楚：发布口径未给平台的接口规格、调用配额、计费方式与数据授权细则，「物流行业 Token 工厂」、白皮书趋势研判与「可信第三方」定位均为发布方口径，8 条示范线路属首批试点，不能据此推断跨行业可复制性或既有系统的迁移成本。</div>
 </div>
 <div class="item">
-    <h3>火山引擎 veKnow 知识引擎上线官网，知识编译直接接到数据中台与数仓</h3>
+    <h3>Azure Databricks 把泄露凭据保护设为默认，并给智能体服务加上暂停与账号级管控</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://m.10jqka.com.cn/20261217/c682989257.shtml">火山引擎 Data+AI 论坛发布稿（12 月 17 日，同花顺转载）</a><br><b>摘要：</b> 12 月 17 日 FORCE 原动力大会 Data+AI 论坛上，火山引擎面向国内企业用户正式上线知识引擎 veKnow，可直接嫁接企业数据中台，也可与业务系统、数仓、官网对接，为智能体与小程序提供知识接入、管理、编译与服务。两项核心能力是知识编译与企业上下文：前者把多来源信息清洗建模成 Agent 可检索复用的结构化知识，按任务输出 LLM Wiki、知识图谱、本体模型、数据语义四类产物；后者在授权条件下贯通个人、团队、企业三层知识，结合会议纪要、群聊、邮件做判断。开放 OpenAPI、MCP、Skill、CLI 等 10 种接入，并把观测、归因、治理、再编译、复测串成优化链路，偏差可经 Trace 定位知识缺失或过期。<br><b>为什么对数据平台重要：</b> 指标口径、术语与业务规则被单独做成一层可编译、可复测的知识底座，语义治理从文档切碎入库转向有版本、有验收的知识资产；与数据中台、数仓直连也意味着语义层不必另建一套数据副本。官网文档显示 VeKnow 名称与知识编译能力在私有化版本 V2.5.0（10 月 15 日）已出现，本次是面向国内企业用户的官网上线；发布口径未给计费、SLA 与权限模型细节，中油共享 10 万余条知识、回答准确率 90% 以上等案例数字均为厂商侧实践，不能当作自有负载承诺。</div>
+    <div class="body"><b>来源：</b> <a href="https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/december">Azure Databricks 官方发布说明（12 月 18–19 日）</a><br><b>摘要：</b> 12 月 19 日发布说明称，Azure Databricks 会检测泄露的个人访问令牌与 OAuth 密钥，通知用户后可撤销凭据或移除高风险 scopes，保护默认开启。12 月 18 日一批条目把智能体服务的处置通道补齐：可暂停 MCP、模型或模型提供方服务以在事故期间挡住新请求，暂停不改权限与配置，之后可恢复，需 metastore admin、所有权或服务上的 MANAGE；以账号级身份认证的 service 可经账号级 REST API 列出、读取并暂停或恢复 metastore 中的 MCP，无需工作区。同批还有 Lakewatch 连续多次调度失败后自动暂停检测规则以免继续消耗 SQL warehouse 算力、Genie One 仪表板与实时数据 Beta（打开 artifact 时按查看者权限运行 local metric views），以及新 Databricks apps 默认零停机部署且不再预装 Python 库。<br><b>为什么对数据平台重要：</b> 凭据治理从「事后轮换」变成平台主动撤销，定时作业与集成应用的可用性假设要跟着改：被撤销凭据的应用与调度任务必须换用新凭据才能通过验证。暂停/恢复与账号级 MCP 接口给智能体事故提供了不改权限的最小处置动作，规则自动暂停则把失控检测成本挡在账单之前，artifact 按查看者权限运行也把实时数据接进原有权限模型。代价是默认行为变化与分阶段推送叠加：官方注明账号可能晚一周以上才更新，未给撤销判定阈值、通知渠道、恢复流程与审计字段，Beta 功能与零停机部署的依赖声明要求也需单独验收。</div>
 </div>
   </div>
 
@@ -209,24 +209,24 @@
       <h2>Product & Tech</h2>
     </div>
     <div class="item">
-    <h3>Apache Pinot 1.6.1 补齐行级权限在逻辑表与物化视图上的执行漏洞</h3>
+    <h3>AWS 为 Aurora DSQL 免费加上 PostgreSQL 触发器，兼容性补齐到审计类逻辑</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://github.com/apache/pinot/releases/tag/release-1.6.1">Apache Pinot GitHub Release（12 月 17 日）</a><br><b>摘要：</b> 12 月 17 日发布的 1.6.1 是 1.6.0 的安全与维护版本：表级和行级访问策略现可在逻辑表、时序查询与托管物化视图上一致执行，另在更多 controller 与审计日志里脱敏凭据，并校验 segment 上传与已配置扩展；查询侧修复时间戳索引聚合改写的正确性问题，以及游标结果对 lookup 表依赖的保留。依赖升级包括 Netty 4.2.22.Final、gRPC 1.85.0、Pulsar 5.0.1、Parquet 1.18.2。<br><b>对数据平台的影响：</b> 治理策略的覆盖面从单表扩到逻辑表、时序与物化视图，恰好补上多租户实时分析里最容易绕过行级权限的几条路径；但升级不是无痛：用外部或嵌套暂存目录上传 segment 的作业要核 controller.segment.upload.allowedSources 与归档上限，新建的 ZooKeeper Basic Auth 必须显式设初始密码，托管物化视图需要独立的发布者身份与 Minion 凭据，滚动升级期间仍是 1.6.0 的组件沿用旧权限行为，全量升级后必须再验一遍授权设置。服务侧要求 JDK 25 以上。</div>
+    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-triggers/">AWS 官方公告（12 月 18 日）</a><br><b>摘要：</b> 12 月 18 日 AWS 宣布 Aurora DSQL 支持 PostgreSQL 触发器：INSERT、UPDATE、DELETE 改变表或视图时自动运行函数，可在操作前或后、按行或按语句触发，视图支持 INSTEAD OF，另支持 WHEN 条件、UPDATE OF 列清单、转换表与可延迟到事务末尾的约束触发器；函数用 PL/pgSQL 编写，典型场景是订单状态变更时写审计表。所有提供 Aurora DSQL 的区域可用，不额外收费。<br><b>对数据平台的影响：</b> 存量 PostgreSQL 应用迁到分布式 SQL 时，写审计表、状态变更留痕这类库内逻辑不必搬到应用层或另起一条变更流，迁移改造成本降一档，也让库内约束与业务规则留在同一事务边界里。边界同样具体：官方只说明可用区域全覆盖、不额外收费，未给触发器执行对事务时延与并发提交的影响、递归或级联触发的限制，以及与既有隔离级别交互的说明；按自有写入峰值验证触发函数开销之后，再决定是否把关键审计逻辑放进来。</div>
 </div>
 <div class="item">
-    <h3>火山引擎 LAS Embo 把具身数据加工串成算子管线，开放 API 批量处理</h3>
+    <h3>ProxySQL 4.0.14 引入原生 TCP 代理与集群选主，默认配置有三处要改</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://d.youth.cn/newtech/202612/t20261217_17020284.htm">火山引擎发布稿（12 月 17 日，中国青年网转载）</a><br><b>摘要：</b> 12 月 17 日 Data+AI 论坛发布 LAS 具身智能数据平台（LAS Embo），属火山引擎 AI 数据湖服务 LAS 旗下子产品，覆盖训练数据采集接入、加工处理、评测与回流。它把视频预检、语义与空间标注、手部姿态估计、深度估计、标注复检做成可组合的数据处理算子：预检拦掉画质不合格素材，语义标注借豆包 Seed 等模型把操作视频转成「什么物品、什么动作、何时发生」的结构化结果，质检算子返回问题片段与证据供人工复核；通过 API 提供批量处理并按任务量弹性调配算力。官网文档把它定位为具身智能公司的数据基础设施。<br><b>对数据平台的影响：</b> 多模态数据加工从逐段人工观看加零散脚本，收敛为可复用、可治理的算子管线，与结构化数据的 ETL 走向同一套工程范式，标注口径与质检证据也更容易留痕。发布稿给出的案例数字是单一客户口径：标注准确率由 60% 升至 90% 以上、2 万小时存量数据从至少一个月缩到 15 天、产能与速度整体提升 50%，还实现 10 帧/秒动作时序标注；未给算子单价、并发上限、失败重试与数据回流接口规格，不宜据此推算自有采集规模下的成本。</div>
+    <div class="body"><b>来源：</b> <a href="https://github.com/sysown/proxysql/releases/tag/v4.0.14">ProxySQL GitHub Release（12 月 19 日）</a><br><b>摘要：</b> 12 月 19 日（UTC）发布的 4.0.14 增加 tcp_proxy 插件，在 Linux 上做字节透明 TCP 转发，每个 TCP hostgroup 映射到已有 MySQL 或 PostgreSQL hostgroup，复用原生 hostgroup manager 的后端选择、权重、健康、状态与共享连接上限，支持 IPv4/IPv6、TLS 透传、按源地址路由、监听器级超时与 Prometheus 指标；可选 admin-cluster_leader_election 从可达成员中选出配置写入者，followers 自动只读，选举态可在 stats_proxysql_servers_status 与 Prometheus 查看。leader 还能通过 Admin 通道收集各节点 TSDB 时序样本，REST API 支持 cluster_node 参数。插件底盘升至 ABI 19，Linux DEB/RPM/tarball 随包提供 MySQLX、GenAI 与 TCP 代理插件。<br><b>对数据平台的影响：</b> 数据库接入层把 TCP 透传和集群配置写入权收进同一进程，多活代理集群不再需要外部判定谁可改配置，运维面收敛；升级不是无痛：TSDB 原始指标与后端探测保留期默认 2 天、小时级汇总 365 天，PostgreSQL 前端启用校验时验证失败的客户端证书会被拒绝，插件须与 ABI 19 及匹配的 release/debug 构建同源，AlmaLinux 8 包被排除，DuckDB 与 MySQL Router 兼容仍需源码构建。选主默认关闭且网络分区下各可达组可能各自选出 leader，要求跨分区单写入者的部署还得配外部 fencing policy。</div>
 </div>
 <div class="item">
-    <h3>Supabase MCP 在 ChatGPT 支持托管授权，管理员批准一次全队按原权限连库</h3>
+    <h3>阿里云 PolarDB MySQL 8.0.2.2.40.1 修复列存与冷归档的一批正确性缺陷</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://supabase.com/blog/supabase-mcp-now-supports-managed-authorization-in-chatgpt">Supabase 官方博客（12 月 17 日）</a><br><b>摘要：</b> 12 月 17 日官方博客宣布 Supabase MCP server 支持 ChatGPT 托管授权（beta）：管理员批准一次并选定角色后，团队成员登录 ChatGPT 即自动连上 Supabase，可在对话里查项目、看日志、跑迁移，作用域限于本人已有的项目与角色，变更类动作仍可能要求二次确认，离职后 ChatGPT 侧访问随之消失。实现遵循 MCP Enterprise-Managed Authorization 扩展，由可信签发方为每个成员签短期身份断言、Supabase 校验后发令牌；签发方可为 Okta（可限定组、在 Okta 侧下线即失效）或 OpenAI（由 ChatGPT 确认成员归属）。限制为 ChatGPT Business/Enterprise 加已配 SSO 的 Supabase Team/Enterprise 套餐。<br><b>对数据平台的影响：</b> 数据库访问从每人各自配一次 MCP，变成由身份系统统一发放的短期凭据，最小权限与离职回收有了平台级落点，也降低了把静态密钥分发给编码智能体的需要。边界要写清：Supabase 每个 SSO provider 只信一个签发方，改用 OpenAI 签发会替换原有 IdP 签发方；官方未给审计留痕、令牌有效期与地域覆盖，beta 阶段也未提供失败回滚与权限变更同步的口径。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.alibabacloud.com/help/zh/doc-detail/172561.html">阿里云官方发布日志（12 月 19 日）</a><br><b>摘要：</b> 12 月 19 日更新的 8.0.2 发布日志给出 8.0.2.2.40.1：优化 dbms_oss.list_table() 支持列出 PFS 上归档的 InnoDB 表、分区与子分区，集群重启后可查询归档大小，只读节点按本地可见数据返回清单。九项缺陷修复集中在列存索引与冷归档路径：修复排序压缩分批提交期间并发查询漏读已提交数据、物化视图全量重建缺行；修复 OSS 导出最终选择列不可下推时的缺列与错值，并保证 UNION、去重、窗口、全局排序限量及重复执行的结果正确；修复共享数据字典缓存未命中导致只读节点首次加载失败与回放停滞、X-Engine 独立备库回放冷列存文件漏打 OSS 标记，以及单表 WITHOUT VALIDATION 快速转分区时锁升级失败的清理，并拒绝与原表不同的存储引擎。<br><b>对数据平台的影响：</b> 这一版不是加功能，而是把「查询结果是否正确」的边界补齐：漏读已提交数据、物化视图缺行与导出错值都直接命中报表与对账口径，用列存索引、OSS 冷归档或增量物化视图的集群应优先排期。升级动作也有行为变化：单表快速转分区不再支持同时变更存储引擎，存量脚本先核一遍；官方未给各修复项的触发条件与回归用例，也不含性能基准，不宜据此推算自有负载收益。</div>
 </div>
 <div class="item">
-    <h3>AWS Quick 支持在对话里改完整多表分析，参数与筛选器的作用域仍由作者把关</h3>
+    <h3>BigQuery 把 Knowledge Catalog 管道血缘上报改为默认关闭，需显式开启</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/">AWS 官方博客（12 月 17 日）</a><br><b>摘要：</b> 12 月 17 日 AWS 机器学习博客宣布，作者可在 AWS Quick 中通过对话创建并持续修改完整的多表分析，再发布为仪表板：图表、筛选器、参数、计算字段与新增工作表都能在 AWS Quick chat 或编辑器旁侧的对话里改。这是对 2026 年 5 月自然语言生成多表分析的延伸，由默认开启的 Analysis builder 与 Analysis editor 两项内置 skill 执行；提示未指定数据集时会给出选择卡（一个主题或最多三个数据集），并先展示含筛选控件、工作表与图表的构建计划。官方示例显示，选中 KPI 时要求改柱状图会先反问指哪张图；加到某张明细表的筛选控件不会自动出现在概览表；参数在被控件、计算、筛选或标题引用前不生效。<br><b>对数据平台的影响：</b> BI 的迭代成本从业务方提需求、作者改编辑器，前移到一次对话里，语义定义与计算字段的修改也更接近代码评审那样的可追溯过程；但作者仍是责任主体，需要逐项复核图表作用域、筛选器覆盖范围与参数是否被引用。准入门槛不低：需 AWS Quick Enterprise Edition 且至少一名 Author Pro 用户，仅十个区域可用（含俄勒冈、孟买、新加坡、悉尼、东京、法兰克福、爱尔兰、伦敦、巴黎、圣保罗）；博客未给对话修改的审计日志、配额与计费口径。</div>
+    <div class="body"><b>来源：</b> <a href="https://cloud.google.com/bigquery/docs/release-notes">BigQuery 官方发布说明（12 月 18 日）</a><br><b>摘要：</b> 12 月 18 日发布说明中的一条公告写明：Knowledge Catalog 中对 BigQuery 管道的数据血缘上报现默认关闭，需在 workflow_settings.yaml 里把 lineage.enabled 设为 true 才会启用；该能力最早在 11 月 12 日宣布且当时标为 GA。同日的另一条特性是 BigQuery 生成式 AI 函数新增 gemini-helium 模型支持并已 GA。<br><b>对数据平台的影响：</b> 治理侧的默认行为变了：依赖血缘图做影响分析、合规审计或故障溯源的项目，沿用默认配置会出现血缘缺口，且这类缺失通常不会报错，往往到追溯时才发现。配置入口明确，但公告未给存量管道是否需要重新部署、历史血缘是否保留与区域适用范围；把 lineage.enabled 纳入 Dataform 工程模板与版本控制，是当下最直接的应对。</div>
 </div>
   </div>
 
@@ -237,9 +237,14 @@
       <h2>Views & Research</h2>
     </div>
     <div class="item">
-    <h3>IDC 武连峰：AI 该按办成一件事花了多少钱来算，而不是只数 Token</h3>
+    <h3>国家数据局：国家数据基础设施建设行动计划征求意见，把智能体用数写进六项能力</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://m.10jqka.com.cn/20261217/c682981270.shtml">IDC 官方报告解读（12 月 17 日，同花顺转载）</a><br><b>核心观点：</b> IDC 中国副总裁兼首席分析师武连峰在《IDC FutureScape：AI 经济学与 CFO 驱动的价值创造 2027 年预测——中国启示》（#CHC55036426）中提出，中国企业 AI 转型重点正从技术可行性转向经济可行性，CFO 角色从财务管理者扩为「AI 经济架构师」，关键是把业务价值、单位成果成本与可信治理纳入同一管理体系。十项预测里与成本直接相关的包括：到 2027 年中国 2000 强 CFO 与 CIO 将调整 40% 新增 AI 支出，转向上线前就明确成本基线与预期成果的项目；到 2029 年 35% 的 FinOps 预算从传统云成本管理转向按完成任务计价的智能体行动成本核算；到 2030 年 40% 的 CFO 把模型遗忘列为经常性运营费。给厂商的建议是提供任务级成本追踪、跨平台分摊与质量验收，探索按合格任务或业务成果付费；治理侧要内嵌智能体身份、最小权限、审计日志、紧急停用与人工接管。<br><b>映射到数据平台的判断：</b> 按 Token 计费会让成本归因停在模型调用层，而模型调用、工具执行、失败重试、人工复核与查询消耗本就散在数仓、目录和网关里；把口径改为合格任务，等于要求数据平台把一次智能体动作的执行轨迹、权限边界与账单明细拼成同一条可审计记录。这也把采购谈判从单价推向成本基线与验收标准。边界：报告出版只标 2026 年 12 月，12 月 17 日为官方公众号与媒体首次公开解读；十项预测均为未来判断而非已实现统计，样本、模型与置信度未公开，不宜当作选型基准。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.nda.gov.cn/sjj/hdjl/yjzq/yjzqform/list/index_pc.html?code=ff808081-a22a1167-01a2-91ce04d0-5e1f">国家数据局综合司公告（12 月 20 日）</a><br><b>核心观点：</b> 12 月 20 日国家数据局综合司就《国家数据基础设施建设行动计划（公开征求意见稿）》公开征求意见，截止 12 月 26 日。文件提出「十五五」分两步：三年夯基，到 2028 年开展试点试验、完善技术标准体系、率先覆盖重点行业；两年提质，到 2030 年实现更广覆盖与按需互联，初步形成国家数据基础设施体系。架构上完善「3+6+N」：共享互联、运行监测、监督协调三大基础，可信流通、高效供给、加工治理、赋能人工智能、跨境流动、共性支撑六大能力。与数据平台直接相关的是「加快构建适配人工智能的数据服务能力」：推进技术标准、业务流程与服务接口的适应性改造，规范数据筛选、校验与评级，构建基于数据基础设施的智能体运行框架，提供规则编排、动态授权、过程核验与反馈修正，并建衔接数据资源与模型训推环境的数据管线。另提出统一目录标识、统一身份登记、统一接口要求，探索数算模一体化与可信公共云、词元工厂，合理把控投资规模、鼓励社会资本参与。<br><b>映射到数据平台的判断：</b> 政策口径把智能体的权限与核验放进数据基础设施，而不是留给上层应用各自实现：统一身份、统一接口与动态授权一旦成为接入要求，目录、权限模型与审计留痕会成为平台选型的硬指标，任务级数据管线也可能从厂商能力变成公共接口。文件同时把「合理把控投资规模」与「鼓励社会资本参与」并列，采购节奏更可能按试点与场景清单推进。必须标明状态：这是公开征求意见稿，不是正式发布的行动计划，2028/2030 为阶段目标，技术标准、投资规模与落地清单均待后续文件确认，不宜当作已生效的合规要求。</div>
+</div>
+<div class="item">
+    <h3>Gartner Rita Sallam：数据、业务上下文与治理才是最容易被漏算的成本</h3>
+    
+    <div class="body"><b>来源：</b> <a href="https://www.cfodive.com/news/scaling-ai-requires-new-cost-playbook-gartner-says/886363/">CFO Dive（12 月 18 日，媒体报道）</a><br><b>核心观点：</b> Gartner 新报告提出，企业把 AI 从单点应用扩到自主智能体工作流后，月度账单与事后报告不再够用，需要在运行时实时追踪支出、设定消耗上限并把支出与业务价值对齐。高级分析师 Rita Sallam 在邮件回复中说「Most organizations still struggle to connect AI spending to business value, making it difficult to make precise investment decisions」；她指出简单问答只需少量步骤、复杂智能体工作流可能需要数千次，单个 token 价格下降并不等于单任务成本下降，并明确「The biggest overlooked costs are in foundations such as data, business context and governance」。Gartner 2025 年调研中超过一半组织表示缺乏管理 AI 成本的工具或实践；建议组建财务、采购、工程、运营与 AI 团队的跨职能 AI FinOps，把成本归因到用户、工作流与业务单元，并设置支出限额、限制单任务算力与关键动作审批。报道还引述沃顿商学院与埃森哲上月一项研究：规模相近的两家公司，35 个智能体的组合五年成本可差三倍以上，差异来自任务复杂度、数据需求与智能体承担的工作占比。<br><b>映射到数据平台的判断：</b> 把成本单位从 token 换成任务，等于要求把模型调用、检索、查询消耗、治理与人工复核拼成一条可审计的执行轨迹，这正是数仓、目录与网关账单需要对齐的地方；此前的请求级成本追踪多停留在网关或某一层系统表，跨层归因尚无统一口径，任务级计价也会把采购谈判从单价推向验收标准。也要划清信源边界：本条依据 12 月 18 日媒体报道与记者获得的邮件评论，未见 Gartner 报告原文，报告出版日期、样本构成与预测模型未公开；沃顿与埃森哲研究为建模组合，不是客户实际账单，不宜当作选型基准。</div>
 </div>
   </div>
 
@@ -255,9 +260,9 @@
     <!-- <span class="funding-tag tag-ipo">IPO</span> -->
     <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
     <div class="item">
-    <h3>【投融资】水巷科技完成数千万元种子轮，做物理 AI 多模态数据治理与评测</h3>
+    <h3></h3>
     
-    <div class="body"><b>来源：</b> <a href="https://finance.sina.cn/2026-12-17/detail-inkemqfn6525244.d.html">投资界消息（12 月 17 日，新浪财经转载）</a><br><b>核心数据：</b> 数千万元人民币种子轮；投资方包括国家 AI 中试基地持股平台管理人相关基金、他山科技、斯年智驾、墨奇智能、松延动力、墨现科技；公司 2026 年 10 月成立，已有 1000+ 活跃采集点、覆盖仓储、商超、工厂、医院等 100+ 场景、累计 10 万+ 小时多模态作业数据，并在分批交付百万小时级订单。<br><b>摘要：</b> 12 月 17 日投资界消息，上海水巷科技完成数千万元种子轮融资，定位物理 AI 多模态数据的生产、治理与评测基础设施，服务世界模型、具身模型与多模态模型公司。资金用于自研采集设备研发与量产、数据治理与标注平台建设、真实场景网络拓展。公司以自研设备采集视觉、音频、惯性、触觉与全身动作五类信号，用甄矩数据模型与云端平台把作业拆成步骤、标注动作类型与起止时间，机器质检加人工复核保证每批可追溯，并从数据供给延伸到模型评测与真机部署试点。<br><b>对数据平台的影响：</b> 资本开始为可训练、可追溯、可评测的数据加工链单独定价，和本期把具身数据加工做成算子管线是同一方向：数据治理的对象从表与字段扩到多模态片段与动作语义。但要划清适用边界：这批数据服务的是模型训练与具身评测，不直接对应企业数仓的查询、成本或权限模型，其准确率与产能口径不能外推到企业数据平台；融资金额只写数千万元，未给估值、交割状态、客户名单与营收，客户覆盖描述也为公司口径。</div>
+    <div class="body">今日无合格信息。</div>
 </div>
   </div>
 
@@ -268,20 +273,20 @@
       <h2>Watchlist</h2>
     </div>
     <div class="item">
-    <h3>【跟踪】ClickHouse 实验性 KDB 引擎可直接读写 kdb+ 原生表，正式版本未定</h3>
+    <h3>【跟踪】Confluent Lightning Tables 补齐规格清单，聚合与关联查询仍未开放</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://news.lavx.hu/zh-Hans/article/clickhouse-xin-zeng-shi-yan-xing-kdb-yin-qing-yong-yu-du-qu-he-xie-ru-yuan-sheng-kdb-biao">news.lavx.hu（12 月 17 日，二手报道）</a><br><b>为什么值得继续看：</b> 12 月 17 日多家二手报道称，Alexey Milovidov 提交的 KDB 表引擎与 kdb 表函数已合入 ClickHouse，可不依赖 kdb+ 或其库、直接读写磁盘上的 kdb+ 与 KDB-X 表，覆盖展开式、分区式、分段式表和多种压缩格式，能利用列的排序与分组属性跳过数据并支持 PREWHERE，使用前需 SET enable_kdb = 1。金融行情库以往与外界交换数据通常要先导出成 Parquet；若成立，历史数据可留在原处先由 ClickHouse 查起来，跨引擎接入的门槛下降。报道同时给出代价：PR 自带 ClickBench 热运行几何平均耗时约为读 Parquet 的 1.75 倍（当时 PREWHERE 尚未实现），写入只支持追加、乱序数据会被拒绝。<br><b>需要等待什么信号确认：</b> 该条为二手报道且被标注为二手报道，未见进入正式版本的说明，按跟踪收录。要等官方 PR 与合并记录、进入哪个 release 的说明、SET 开关何时取消或转默认、PREWHERE 补齐后的第三方复现，以及写入限制、压缩格式覆盖与生产故障处理口径；在拿到这些之前，不宜把能读 kdb+ 原生表当作已交付的产品能力或据此规划迁移。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.confluent.io/blog/introducing-lightning-tables/">Confluent 官方博客（12 月 18 日）</a><br><b>为什么值得继续看：</b> 12 月 18 日官方博客详述 Lightning Tables：托管服务层把 Kafka topic 变成只读表，新记录在提交后 100 ms（p50）内可查，单 topic 最高 10 MB/s，数据存内存与对象存储，沿用 Schema Registry 的 topic schema 跟随变更、沿用既有 RBAC，且保留期与 topic 独立；GA 可从 Cloud Console SQL 编辑器、Lightning Tables API（同步/异步）、CLI、JDBC 驱动以及 Real-Time Context Engine（MCP server）查询，限于单表只读 SQL，支持键查找、过滤、排序与 AND/OR 谓词，不支持 join 与聚合。可用 11 个 AWS 区域、Basic/Standard/Enterprise/Dedicated 集群，网络覆盖公网、VPC peering、Transit Gateway 与 PrivateLink。博客明确 GA 是 11 月 4 日 Current 旧金山大会上宣布的，本次是规格与限制的说明，不是新发布。<br><b>需要等待什么信号确认：</b> 按发布时间回溯，GA 事件落在窗口外，本条按跟踪收录，不作为当日新功能。要等聚合与关联查询开放、AWS 之外云与区域覆盖、读写负载下的尾时延与计费口径，以及 Real-Time Context Engine 的智能体调用权限与审计样本；在拿到这些之前，100 ms（p50）与 10 MB/s 是厂商口径说明，不宜直接当作自有事件流的容量承诺。</div>
 </div>
 <div class="item">
-    <h3>【降级】中国信通院《数据智能体产业图谱（2026）》给出三层架构与四类形态</h3>
+    <h3>【降级】腾讯云 TDSQL Nexa Lakebase 年度产品材料披露四引擎架构与百余客户</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.stdaily.com/web/gdxw/2026-12/17/content_631893.html">科技日报（12 月 17 日）</a><br><b>为什么值得继续看：</b> 科技日报 12 月 17 日报道，中国信通院工业互联网与物联网研究所组织编制的《数据智能体产业图谱（2026）》正式发布，经产业链调研、公开征集与多轮专家评估形成，覆盖近 200 家单位。图谱采用自下而上三层：数据与基础设施层（算力、数据集与数据基础设施、智能体基础设施）、智能中枢与支撑层（基础模型、开发平台及配套工具）、数据智能体层；最上层按数据要素全生命周期分为供给类、流通类、应用类、安全合规类四大形态。它给采购方提供了一张看上下游分工的参考视图，也把智能体基础设施与数据集、数据基础设施并列到同一层。<br><b>需要等待什么信号确认：</b> 报道只写日前召开的 2026「人工智能+」产业生态大会发布，未给大会与图谱的准确首发日期，按降级收录。要等图谱全文、收录标准与单位清单、分类口径与更新时间表，以及是否配套能力评估或测试规范；在拿到这些之前，三层架构适合做讨论框架，不宜当作厂商能力排名或选型依据，也不宜与厂商自报的产品图谱混用。</div>
+    <div class="body"><b>来源：</b> <a href="https://m.10jqka.com.cn/20261219/c683065158.shtml">金猿产品展材料（12 月 19 日，同花顺转载）</a><br><b>为什么值得继续看：</b> 12 月 19 日公开的产品展材料把 TDSQL Nexa Lakebase 的架构讲得较完整：宽表、分析、搜索与 AI 计算四类引擎由核心引擎编排，NTS 引擎负责异构索引构建与数据同步；兼容 MySQL、Elasticsearch、OpenSearch 生态接口，提供 SQL、HTTP 与 MCP 接入，上层有 Nexa Ontology 与 Nexa Pipeline，底层基于 COS 存 Lance、Iceberg 开放表格式并经 GooseFS/CFS 加速。AI 计算引擎覆盖文档解析、视频抽帧、去重、脱敏、推理打标与 Embedding，算子结果可直接写入搜索与宽表引擎；材料称已服务超过 100 家客户，并给出智能驾驶训练数据链路的场景说明。<br><b>需要等待什么信号确认：</b> 这是年度奖项产品展材料而非新版本公告，按降级收录：所述能力为 2026 年全年建设成果，发布日期与产品可用状态、区域、计费和服务规格未给，超过 100 家客户与场景收益均为厂商口径。要等官方发布说明、公测或商用状态、引擎间一致性与权限模型文档、开放表格式的外部引擎兼容清单，以及 MCP 接入的授权与审计口径；在此之前不宜把它当作当期产品变化或选型依据。</div>
 </div>
   </div>
 
   <div class="footer">
     <p>Powered by Data+AI Daily Brief</p>
-    <p>信息截至北京时间 2026-12-18 08:00</p>
+    <p>信息截至北京时间 2026-12-21 08:00</p>
   </div>
 
 </div>
