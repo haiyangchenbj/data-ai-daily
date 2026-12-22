@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Data+AI 全球日报 | 2026-12-21</title>
+<title>Data+AI 全球日报 | 2026-12-22</title>
 <style>
   :root {
     --primary: #1a73e8;
@@ -162,7 +162,7 @@
 
   <div class="header">
     <h1>📊 Data+AI 全球日报</h1>
-    <div class="date">2026-12-21 · 严格只包含过去24小时信息</div>
+    <div class="date">2026-12-22 · 严格只包含过去24小时信息</div>
   </div>
 
   <!-- 根据实际日报内容填充以下模板 -->
@@ -170,12 +170,12 @@
   <div class="summary-box">
     <h2>🔥 今日最重要的3个变化</h2>
     <ol>
-      <li>强一致读写跨地域铺开，见证节点不再是必需</li>
-      <li>行业数据中枢把标准接口与可信核验一起承担</li>
-      <li>凭据和智能体服务的应急处置下沉为默认动作</li>
+      <li>工具接入权与数据权限开始共用一套授权口径</li>
+      <li>语义对齐被前移到数据入湖与治理环节</li>
+      <li>可复现的执行链比灵活的智能判断更先进入生产</li>
     </ol>
     <div class="verdict">
-      <strong>总判断：</strong>跨地域强一致、行业数据中枢和默认凭据处置看似互不相干，落在同一处：数据平台的可信边界正前移到接入层，接口由谁定义、凭据由谁发放、核验由谁承担，会比算力单价更早进入选型清单。买方的成本口径也要跟着挪到任务与接口层。
+      <strong>总判断：</strong>工具接入权正在并进数据权限，科研侧把语义对齐提前到入库之前，两条线都指向：上下文能否被审计，比能否被调用更决定选型。年末这批发布不再堆能力清单，而是比谁能让智能体在既有权限边界内稳定干活；买方要问的是审计字段落在哪个系统。
     </div>
   </div>
 
@@ -186,19 +186,14 @@
       <h2>Top Signals</h2>
     </div>
     <div class="item">
-    <h3>AWS 让 Aurora DSQL 三个区域都提供强一致读写端点，见证区域退出默认拓扑</h3>
+    <h3>Snowflake 让 Cortex AI Gateway 的 Tools 正式可用，MCP 工具接入权并入既有角色体系</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/">AWS 官方公告（12 月 18 日）</a><br><b>摘要：</b> 12 月 18 日 AWS 宣布 Aurora DSQL 支持三活多区域集群对等：三个对等区域各有独立端点、各持完整数据副本，三地应用对同一个强一致数据库直接读写。此前多区域集群是两个对等读写区域加一个见证区域，后者只存加密事务日志、没有端点也不提供数据访问。拓扑在创建多区域集群时选定，所有支持多区域集群的 AWS 区域可用。<br><b>为什么对数据平台重要：</b> 第三地理区域从只放日志变成能承载本地读写，跨区域部署少一条把流量转回其他区域的链路，架构与容灾设计的取舍随之改变：多一份完整副本也意味着写入提交要跨三个区域达成一致。官方公告未给三活拓扑的延迟、提交冲突处理、跨区域计费与配额变化，也没有从双活加见证在线升级到三活的说明；迁移前需要按自有写入分布评估成本与时延，不能只按区域数量推断可用性收益。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.snowflake.com/en/blog/mcp-gateway-governed-tools-snowflake-ai/">Snowflake 官方博客（12 月 21 日）</a><br><b>摘要：</b> 12 月 21 日 Snowflake 宣布 Tools in Cortex AI Gateway 正式 GA：管理员从超过 100 个 MCP server 的目录添加或自注册 server，按 Snowflake 角色授予后，工具自动出现在 CoCo Agent Mode（Snowsight）、Snowflake CoWork、Cortex Agents 与 Cortex Automations，不再逐端分发配置文件，用户沿用既有会话认证；网关同样治理 ChatGPT、Claude、Cursor 等第三方智能体。权限走既有 RBAC，未获授权的工具对智能体不可见，凭据留在网关、不进入模型上下文；每次调用记为 OpenTelemetry span 写入 AGENT_TRACE_TABLE，标注用户、智能体、界面、server 与具体工具，遥测留在自家账户。官方称内部全公司推广不到两周，11—12 月超 60% 员工每周活跃、每周超 250 万次工具调用。FAQ 口径明确混合状态：CoCo Desktop、CLI 与 Cortex Automations 为 GA，Snowsight 内 CoCo、CoWork 与 Cortex Agents 为公开预览；覆盖 AWS、Azure、GCP 商业区域，排除亚太（新西兰）、亚太（马来西亚）与欧洲（西班牙）。<br><b>为什么对数据平台重要：</b> 治理对象从「谁能读哪张表」扩到「谁能通过哪台 server 调用哪个工具」，且复用同一套角色，避免每个智能体界面各长出一份权限配置；调用级 span 让排查路径从提示词一直铺到动作，审计不再依赖客户端日志。边界同样具体：官方给的是 GA 与公开预览混合口径，未给工具调用计费、配额、遥测保留期与自注册 server 的责任边界，超 60% 活跃与 250 万次调用是厂商自报的内部采用数据；把第三方智能体纳入统一策略点之后，跨域身份映射与策略冲突如何处理，公告没有说明。</div>
 </div>
 <div class="item">
-    <h3>中国数联发布国家级物流大数据平台「物流有数」，把数据联接中枢和标准接口落到同一平台</h3>
+    <h3>崖州湾国家实验室与华为发布「繁|未来农业智能枢纽」，本体驱动的科研 AI 数据湖落地</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://ysxw.cctv.cn/article.html?toc_style_id=feeds_default&item_id=6969252180508109571&channelId=1119">央视网（12 月 19 日）</a><br><b>摘要：</b> 12 月 19 日中国数联第二届科技创新暨生态伙伴大会上，国家级物流大数据平台「物流有数」正式发布，定位物流供应链行业国家数据公共基础设施，承担国家物流网的数据联接中枢与标准规范接口职能，向各类主体提供统一接入与按场景调用。首发基础公益、市场普惠、商业增值三类 30 余款产品和服务，覆盖港口航运、公路物流、航空物流、铁路物流、口岸贸易、多式联运、物流枢纽、特种物流八大领域。会上同步启动与 95306 国家多式联运平台的协同建设，以铁水联运「一单制」切入，先期开通营口、天津、武汉、上海、青岛、厦门、广州、钦州等 8 条示范线路，推动单证互认、运单状态贯通；公路货运数据服务平台以「五流合一」交叉核验做跨区域运单真实性核验。同日还发布物流行业 Token 工厂、物流信息开放交互体系首批 16 个分册技术规范与首批 5 个运价子指数。<br><b>为什么对数据平台重要：</b> 行业级数据公共基础设施把「联接中枢」和「标准接口」写进同一职责，跨主体数据互联不再只依赖各家自建对接；对数据平台从业者，值得看的是统一接入、按场景调用与核验留痕如何落到接口层，而不是又多一个数据集。边界要清楚：发布口径未给平台的接口规格、调用配额、计费方式与数据授权细则，「物流行业 Token 工厂」、白皮书趋势研判与「可信第三方」定位均为发布方口径，8 条示范线路属首批试点，不能据此推断跨行业可复制性或既有系统的迁移成本。</div>
-</div>
-<div class="item">
-    <h3>Azure Databricks 把泄露凭据保护设为默认，并给智能体服务加上暂停与账号级管控</h3>
-    
-    <div class="body"><b>来源：</b> <a href="https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/december">Azure Databricks 官方发布说明（12 月 18–19 日）</a><br><b>摘要：</b> 12 月 19 日发布说明称，Azure Databricks 会检测泄露的个人访问令牌与 OAuth 密钥，通知用户后可撤销凭据或移除高风险 scopes，保护默认开启。12 月 18 日一批条目把智能体服务的处置通道补齐：可暂停 MCP、模型或模型提供方服务以在事故期间挡住新请求，暂停不改权限与配置，之后可恢复，需 metastore admin、所有权或服务上的 MANAGE；以账号级身份认证的 service 可经账号级 REST API 列出、读取并暂停或恢复 metastore 中的 MCP，无需工作区。同批还有 Lakewatch 连续多次调度失败后自动暂停检测规则以免继续消耗 SQL warehouse 算力、Genie One 仪表板与实时数据 Beta（打开 artifact 时按查看者权限运行 local metric views），以及新 Databricks apps 默认零停机部署且不再预装 Python 库。<br><b>为什么对数据平台重要：</b> 凭据治理从「事后轮换」变成平台主动撤销，定时作业与集成应用的可用性假设要跟着改：被撤销凭据的应用与调度任务必须换用新凭据才能通过验证。暂停/恢复与账号级 MCP 接口给智能体事故提供了不改权限的最小处置动作，规则自动暂停则把失控检测成本挡在账单之前，artifact 按查看者权限运行也把实时数据接进原有权限模型。代价是默认行为变化与分阶段推送叠加：官方注明账号可能晚一周以上才更新，未给撤销判定阈值、通知渠道、恢复流程与审计字段，Beta 功能与零停机部署的依赖声明要求也需单独验收。</div>
+    <div class="body"><b>来源：</b> <a href="https://cn.chinadaily.com.cn/a/202612/21/WS6b28e7f5e4b0e14252fd29ce.html">中国日报网（12 月 21 日）</a><br><b>摘要：</b> 12 月 21 日，在 2026 南繁硅谷人工智能创新论坛暨科研 AI 数据湖技术研讨会上，崖州湾国家实验室与华为共同发布「繁|未来农业智能枢纽」，以科研 AI 数据湖为底座、本体技术为核心，集成分布式数据基础设施、数据智能加工平台、科研语义与知识底座、科学模型与工具库、多智能体开发与运行平台。发布方称其首次以本体对多源异构数据做语义刻画与可信治理，建成全国一体化农业数据基座，实现跨域数据可视、可管与安全流动，目前已实现数据自动清洗、可信治理与高质量数据集构建，并在特定场景完成知识发现到结果验证的闭环测试。今年 10 月《细胞》发表的水稻三维时空细胞图谱（10 类器官或组织、61 个发育阶段、超 85 万个高质量细胞核）已接入该枢纽，经标准化治理与语义加工转为 AI 可调用的数据与知识；联合团队测算整体育种数据解析效率提升 10 倍以上，水稻基因挖掘流程由三至四周缩短至 12 小时。华为称其科研 AI 数据湖增强跨域多模态存储、面向 AI4S 的本体服务引擎与数据工程服务、科研多智能体协同三项能力。<br><b>为什么对数据平台重要：</b> 语义层被放进数据入湖与治理环节，而不是等查询时再补一层术语映射，跨机构数据能否被智能体正确消费取决于入库那一刻的语义对齐与授权，这对做湖仓与治理的团队是可迁移的架构信号。边界要写清楚：10 倍解析效率与 12 小时均为联合团队测算，「首个」「全国一体化」属发布方定位，未给集群规模、接口规格、权限矩阵、计费与第三方评测，闭环测试只在特定场景完成；单领域成果不宜直接外推为跨行业数据基础设施的可复制性或迁移成本结论。</div>
 </div>
   </div>
 
@@ -209,24 +204,24 @@
       <h2>Product & Tech</h2>
     </div>
     <div class="item">
-    <h3>AWS 为 Aurora DSQL 免费加上 PostgreSQL 触发器，兼容性补齐到审计类逻辑</h3>
+    <h3>Databricks 把 Lakehouse//RT 正则求值从 RE2 换成 Java 语义，既有模式结果会变</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-triggers/">AWS 官方公告（12 月 18 日）</a><br><b>摘要：</b> 12 月 18 日 AWS 宣布 Aurora DSQL 支持 PostgreSQL 触发器：INSERT、UPDATE、DELETE 改变表或视图时自动运行函数，可在操作前或后、按行或按语句触发，视图支持 INSTEAD OF，另支持 WHEN 条件、UPDATE OF 列清单、转换表与可延迟到事务末尾的约束触发器；函数用 PL/pgSQL 编写，典型场景是订单状态变更时写审计表。所有提供 Aurora DSQL 的区域可用，不额外收费。<br><b>对数据平台的影响：</b> 存量 PostgreSQL 应用迁到分布式 SQL 时，写审计表、状态变更留痕这类库内逻辑不必搬到应用层或另起一条变更流，迁移改造成本降一档，也让库内约束与业务规则留在同一事务边界里。边界同样具体：官方只说明可用区域全覆盖、不额外收费，未给触发器执行对事务时延与并发提交的影响、递归或级联触发的限制，以及与既有隔离级别交互的说明；按自有写入峰值验证触发函数开销之后，再决定是否把关键审计逻辑放进来。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december">Databricks 官方发布说明（12 月 21 日）</a><br><b>摘要：</b> 12 月 21 日发布说明写明，Lakehouse//RT 的正则表达式求值改用 Java 语义而非 RE2，以与 Databricks SQL、Databricks Runtime 对齐；前后查找与反向引用现在可用，部分既有模式与匹配结果会发生变化，改动正在渐进推送。发布说明首页同时提示发布分阶段进行，账户可能晚一周以上才更新。<br><b>对数据平台的影响：</b> 实时服务层的 SQL 语义向主引擎收敛，跨引擎迁移清洗规则少一处方言差异；但这是一次会改变结果的行为变更，用正则做字段校验、脱敏或分流过滤的查询必须回归比对，尤其是依赖 RE2 线性时间保证的长表达式。官方只给了语义变更与渐进推送说明，未给 rollout 比例、性能对比、受影响函数清单与回滚开关，切换窗口内同一查询在不同账户可能得到不同结果。</div>
 </div>
 <div class="item">
-    <h3>ProxySQL 4.0.14 引入原生 TCP 代理与集群选主，默认配置有三处要改</h3>
+    <h3>Databricks 给 Lakewatch 数据源运行历史补上单次运行的读写统计面板</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://github.com/sysown/proxysql/releases/tag/v4.0.14">ProxySQL GitHub Release（12 月 19 日）</a><br><b>摘要：</b> 12 月 19 日（UTC）发布的 4.0.14 增加 tcp_proxy 插件，在 Linux 上做字节透明 TCP 转发，每个 TCP hostgroup 映射到已有 MySQL 或 PostgreSQL hostgroup，复用原生 hostgroup manager 的后端选择、权重、健康、状态与共享连接上限，支持 IPv4/IPv6、TLS 透传、按源地址路由、监听器级超时与 Prometheus 指标；可选 admin-cluster_leader_election 从可达成员中选出配置写入者，followers 自动只读，选举态可在 stats_proxysql_servers_status 与 Prometheus 查看。leader 还能通过 Admin 通道收集各节点 TSDB 时序样本，REST API 支持 cluster_node 参数。插件底盘升至 ABI 19，Linux DEB/RPM/tarball 随包提供 MySQLX、GenAI 与 TCP 代理插件。<br><b>对数据平台的影响：</b> 数据库接入层把 TCP 透传和集群配置写入权收进同一进程，多活代理集群不再需要外部判定谁可改配置，运维面收敛；升级不是无痛：TSDB 原始指标与后端探测保留期默认 2 天、小时级汇总 365 天，PostgreSQL 前端启用校验时验证失败的客户端证书会被拒绝，插件须与 ABI 19 及匹配的 release/debug 构建同源，AlmaLinux 8 包被排除，DuckDB 与 MySQL Router 兼容仍需源码构建。选主默认关闭且网络分区下各可达组可能各自选出 leader，要求跨分区单写入者的部署还得配外部 fencing policy。</div>
+    <div class="body"><b>来源：</b> <a href="https://docs.databricks.com/aws/en/lakewatch/ingest-data/datasources/#view-run-stats">Databricks Lakewatch 官方文档（12 月 21 日更新）</a><br><b>摘要：</b> 12 月 21 日发布说明另一条目：Lakewatch 的云存储或已有表数据源，其 Run history 页新增 Stats 列，打开 Run Stats 面板可看单次运行读写的行与字节总量、本次写入的趋势，以及每个 parser 各自解析的行数，用于判断一次摄入实际做了什么。<br><b>对数据平台的影响：</b> 摄入排障从看整体成功率下沉到单次运行的读写量与解析器分布，定位「数据到了但没解析出来」这类问题少一层猜测，也为摄入算力成本核算提供了可观测口径。边界是官方只描述了面板字段，未给统计保留期、采样方式、与计费数据的一致性说明，也没有异常阈值或告警联动；面板数据能否直接用于账单对账需另行验证。</div>
 </div>
 <div class="item">
-    <h3>阿里云 PolarDB MySQL 8.0.2.2.40.1 修复列存与冷归档的一批正确性缺陷</h3>
+    <h3>AWS 把 AI 发现的文档关联规则编码成 Redshift 版本化 SQL，链接过程不再逐笔调模型</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.alibabacloud.com/help/zh/doc-detail/172561.html">阿里云官方发布日志（12 月 19 日）</a><br><b>摘要：</b> 12 月 19 日更新的 8.0.2 发布日志给出 8.0.2.2.40.1：优化 dbms_oss.list_table() 支持列出 PFS 上归档的 InnoDB 表、分区与子分区，集群重启后可查询归档大小，只读节点按本地可见数据返回清单。九项缺陷修复集中在列存索引与冷归档路径：修复排序压缩分批提交期间并发查询漏读已提交数据、物化视图全量重建缺行；修复 OSS 导出最终选择列不可下推时的缺列与错值，并保证 UNION、去重、窗口、全局排序限量及重复执行的结果正确；修复共享数据字典缓存未命中导致只读节点首次加载失败与回放停滞、X-Engine 独立备库回放冷列存文件漏打 OSS 标记，以及单表 WITHOUT VALIDATION 快速转分区时锁升级失败的清理，并拒绝与原表不同的存储引擎。<br><b>对数据平台的影响：</b> 这一版不是加功能，而是把「查询结果是否正确」的边界补齐：漏读已提交数据、物化视图缺行与导出错值都直接命中报表与对账口径，用列存索引、OSS 冷归档或增量物化视图的集群应优先排期。升级动作也有行为变化：单表快速转分区不再支持同时变更存储引擎，存量脚本先核一遍；官方未给各修复项的触发条件与回归用例，也不含性能基准，不宜据此推算自有负载收益。</div>
+    <div class="body"><b>来源：</b> <a href="https://aws.amazon.com/blogs/machine-learning/encoding-ai-discovered-document-linkage-rules-with-amazon-bedrock-and-amazon-redshift/">AWS Machine Learning Blog（12 月 21 日）</a><br><b>摘要：</b> 12 月 21 日 AWS 技术博客给出一套文档关联方案：先用 Bedrock 上的 Claude Opus 5 分类、Textract 做 OCR、Claude Sonnet 5.5 按文档类型抽取结构化字段；再由模型在样本 Audit Packet 上提出跨文档的关联规则（直接标识符、规范化标识符、佐证值三类），经审计就绪专家批准后机械转成版本化 SQL 存入 Amazon Redshift，由 MWAA 定时执行；Redshift 加载之后全链路确定、零模型调用，下游 Step Functions 组装 Audit Packet、QuickSight 看覆盖率与异常。定向评估的 110 份文档上，混合管线在数字 PDF 与扫描件的字段准确率为 99.4% 与 98.3%，VLM 基线为 95.8% 与 97.0%；单 worker 约 11000 文档/天，3 个并行 worker 约 1600 文档/小时，超 12000 份、8 类文档的年度链接约 6 分钟。原文注明 110 份为定向选取、测的是抽取准确率而非容量，分类与抽取仍需人工检查，吞吐受 Textract 与 Bedrock 服务配额限制。<br><b>对数据平台的影响：</b> 把重复的关联判断从模型推理迁回数仓里的版本化 SQL，同时拿到可复现、可审计与单笔成本下降；每条链接能追到规则版本、规范化表达式与校验结果，异常交易才走人工复核。代价是规则要随版式漂移重新发现与批准，且这套数字来自厂商自建的定向评估集与自有工作负载，未给第三方复现、跨企业单据集的迁移验证与 Redshift 规格配置，不宜据此推算自有链路的准确率或成本。</div>
 </div>
 <div class="item">
-    <h3>BigQuery 把 Knowledge Catalog 管道血缘上报改为默认关闭，需显式开启</h3>
+    <h3>MongoDB 发布 bson 8.0.0，多处静默容错改为直接抛错</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://cloud.google.com/bigquery/docs/release-notes">BigQuery 官方发布说明（12 月 18 日）</a><br><b>摘要：</b> 12 月 18 日发布说明中的一条公告写明：Knowledge Catalog 中对 BigQuery 管道的数据血缘上报现默认关闭，需在 workflow_settings.yaml 里把 lineage.enabled 设为 true 才会启用；该能力最早在 11 月 12 日宣布且当时标为 GA。同日的另一条特性是 BigQuery 生成式 AI 函数新增 gemini-helium 模型支持并已 GA。<br><b>对数据平台的影响：</b> 治理侧的默认行为变了：依赖血缘图做影响分析、合规审计或故障溯源的项目，沿用默认配置会出现血缘缺口，且这类缺失通常不会报错，往往到追溯时才发现。配置入口明确，但公告未给存量管道是否需要重新部署、历史血缘是否保留与区域适用范围；把 lineage.enabled 纳入 Dataform 工程模板与版本控制，是当下最直接的应对。</div>
+    <div class="body"><b>来源：</b> <a href="https://github.com/mongodb/js-bson/releases/tag/v8.0.0">MongoDB 官方 GitHub Release（12 月 21 日）</a><br><b>摘要：</b> 12 月 21 日 MongoDB Node.js 团队发布 bson 8.0.0，并要求 bson@8.x 搭配 mongodb@8.x。破坏性变更包括：最低支持 Node.js v22.24.0；只序列化 bson 8 自己创建的 BSON 类型对象，混入 bson 7 的对象会抛 BSONVersionError；Timestamp 不再继承 Long，64 位整数方法移除；Int32、Double、Long 的数值构造与 Long.fromString 对畸形字符串改为抛错而非强转；Symbol 值不再被静默丢弃而是抛错；DBRef 保留集合名中的点；Binary.toExtendedJSON 只编码已写入字节；EJSON.stringify 遇字段名含空字节抛错；ByteUtils 的 UTF-8 to/from 方向对调，且方法名不变。<br><b>对数据平台的影响：</b> 用 Node.js 做数据同步、CDC 消费或 ETL 的链路，升级后原本被吞掉的脏值与类型混用会变成显式异常，短期是改造成本，长期减少静默丢字段与错值入库；EJSON 输出字节变化还会影响以序列化结果做幂等键或比对的作业。官方未给迁移工具、兼容层、受影响版本组合清单与性能基准，「方法名不变但方向对调」这类改动不会在编译期报错，需按自有依赖树统一主版本后逐条回归。</div>
 </div>
   </div>
 
@@ -237,14 +232,9 @@
       <h2>Views & Research</h2>
     </div>
     <div class="item">
-    <h3>国家数据局：国家数据基础设施建设行动计划征求意见，把智能体用数写进六项能力</h3>
+    <h3>Snowflake CEO Sridhar Ramaswamy：词元是投入不是产出，成本与治理口径要一起改</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.nda.gov.cn/sjj/hdjl/yjzq/yjzqform/list/index_pc.html?code=ff808081-a22a1167-01a2-91ce04d0-5e1f">国家数据局综合司公告（12 月 20 日）</a><br><b>核心观点：</b> 12 月 20 日国家数据局综合司就《国家数据基础设施建设行动计划（公开征求意见稿）》公开征求意见，截止 12 月 26 日。文件提出「十五五」分两步：三年夯基，到 2028 年开展试点试验、完善技术标准体系、率先覆盖重点行业；两年提质，到 2030 年实现更广覆盖与按需互联，初步形成国家数据基础设施体系。架构上完善「3+6+N」：共享互联、运行监测、监督协调三大基础，可信流通、高效供给、加工治理、赋能人工智能、跨境流动、共性支撑六大能力。与数据平台直接相关的是「加快构建适配人工智能的数据服务能力」：推进技术标准、业务流程与服务接口的适应性改造，规范数据筛选、校验与评级，构建基于数据基础设施的智能体运行框架，提供规则编排、动态授权、过程核验与反馈修正，并建衔接数据资源与模型训推环境的数据管线。另提出统一目录标识、统一身份登记、统一接口要求，探索数算模一体化与可信公共云、词元工厂，合理把控投资规模、鼓励社会资本参与。<br><b>映射到数据平台的判断：</b> 政策口径把智能体的权限与核验放进数据基础设施，而不是留给上层应用各自实现：统一身份、统一接口与动态授权一旦成为接入要求，目录、权限模型与审计留痕会成为平台选型的硬指标，任务级数据管线也可能从厂商能力变成公共接口。文件同时把「合理把控投资规模」与「鼓励社会资本参与」并列，采购节奏更可能按试点与场景清单推进。必须标明状态：这是公开征求意见稿，不是正式发布的行动计划，2028/2030 为阶段目标，技术标准、投资规模与落地清单均待后续文件确认，不宜当作已生效的合规要求。</div>
-</div>
-<div class="item">
-    <h3>Gartner Rita Sallam：数据、业务上下文与治理才是最容易被漏算的成本</h3>
-    
-    <div class="body"><b>来源：</b> <a href="https://www.cfodive.com/news/scaling-ai-requires-new-cost-playbook-gartner-says/886363/">CFO Dive（12 月 18 日，媒体报道）</a><br><b>核心观点：</b> Gartner 新报告提出，企业把 AI 从单点应用扩到自主智能体工作流后，月度账单与事后报告不再够用，需要在运行时实时追踪支出、设定消耗上限并把支出与业务价值对齐。高级分析师 Rita Sallam 在邮件回复中说「Most organizations still struggle to connect AI spending to business value, making it difficult to make precise investment decisions」；她指出简单问答只需少量步骤、复杂智能体工作流可能需要数千次，单个 token 价格下降并不等于单任务成本下降，并明确「The biggest overlooked costs are in foundations such as data, business context and governance」。Gartner 2025 年调研中超过一半组织表示缺乏管理 AI 成本的工具或实践；建议组建财务、采购、工程、运营与 AI 团队的跨职能 AI FinOps，把成本归因到用户、工作流与业务单元，并设置支出限额、限制单任务算力与关键动作审批。报道还引述沃顿商学院与埃森哲上月一项研究：规模相近的两家公司，35 个智能体的组合五年成本可差三倍以上，差异来自任务复杂度、数据需求与智能体承担的工作占比。<br><b>映射到数据平台的判断：</b> 把成本单位从 token 换成任务，等于要求把模型调用、检索、查询消耗、治理与人工复核拼成一条可审计的执行轨迹，这正是数仓、目录与网关账单需要对齐的地方；此前的请求级成本追踪多停留在网关或某一层系统表，跨层归因尚无统一口径，任务级计价也会把采购谈判从单价推向验收标准。也要划清信源边界：本条依据 12 月 18 日媒体报道与记者获得的邮件评论，未见 Gartner 报告原文，报告出版日期、样本构成与预测模型未公开；沃顿与埃森哲研究为建模组合，不是客户实际账单，不宜当作选型基准。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.snowflake.com/en/blog/ai-trends/">Snowflake 官方博客（12 月 21 日）</a><br><b>核心观点：</b> 12 月 21 日 Snowflake 发布《AI + Data Predictions 2027》配套的六项趋势解读。CEO Sridhar Ramaswamy 的原话是「Tokens are an input, not an outcome」「More AI usage does not automatically mean more productivity」，主张用 intelligence efficiency 衡量算力、模型、数据与上下文转成业务结果的能力；首席数据与 AI 官 Anahita Tafvizi 称「当每个竞争者都能拿到等价的基础智能，组织唯一可持续的差异是自有上下文」；数据工程产品副总裁 Chris Child 称「搬数据是痛苦的、昂贵且缓慢的」，其团队已有相当部分数据工程修改由 AI 撰写、由人审批 PR。文中数字：仅 20% 非结构化数据 AI-ready，AI 生成 48% 的代码，82% 组织称智能体改善了代码测试与缺陷检测，92% 受访者报告 AI 投资有回报、平均 49% ROI，60% 称存储与算力成本使项目超预算，57% 承认使用未经批准的 AI 工具；并判断 2027 年治理进入运行时、智能体需要自身身份与最小权限，欧盟 AI 法案附件三高风险义务自 2027 年 12 月 2 日适用。<br><b>映射到数据平台的判断：</b> 值得带走的不是预测年份，而是成本口径的挪动：用量指标从词元转向每个任务的花费与产出，语义层与运行时治理就从「可选增强」变成账单与合规的共同前置，数据团队要先能按智能体、按团队拆出存储与计算成本。边界必须标注：多数数字来自厂商自有调研（文中多处标注 2026 年 3 月），样本构成与题项未给，报告需留资获取，且厂商同时是相关产品的卖方；预测性判断宜按中等置信度使用，不宜直接当行业基准。</div>
 </div>
   </div>
 
@@ -260,9 +250,9 @@
     <!-- <span class="funding-tag tag-ipo">IPO</span> -->
     <!-- <span class="funding-tag tag-ma">收购兼并</span> -->
     <div class="item">
-    <h3></h3>
+    <h3>【投融资】UBIX 泛联完成 8000 万元 A 轮，资金投向存算协同与存储产品迭代</h3>
     
-    <div class="body">今日无合格信息。</div>
+    <div class="body"><b>来源：</b> <a href="https://news.pedaily.cn/202612/573496.shtml">投资界（12 月 21 日）</a><br><b>核心数据：</b> A 轮融资总额 8000 万元人民币，由成都华智机器人产业投资基金（成都科创投管理）、徐州市主城区新兴产业发展基金（善达投资管理）联合投资，老股东肇庆市西江创新创业基金（信芳资本管理）持续跟投。<br><b>摘要：</b> 12 月 21 日投资界消息，四川泛联宇智科技（UBIX 泛联）完成 A 轮融资。公司专注创新存储产品与解决方案，在介质应用、系统架构与平台软件上自研，形成分布式全闪存存储、分布式海量存储与智算一体机三条产品线，服务高性能计算、高性能数据分析、人工智能及大数据场景，产品已在多地智算、大数据项目落地。本轮资金将投入存储产品迭代、存算协同技术研发，并推进大模型与智能推理业务落地，面向制造业等垂直行业做存算一体化产品与 Token 服务体系；三家投资方口径均把存算协同视为释放算力价值的关键。<br><b>对数据平台的影响：</b> AI 推理从训练侧向在线服务迁移时，数据读取带宽与长上下文缓存会进入成本关键路径，资本开始给「以存强算」的存储侧方案定价，这是采购时值得纳入的供给面信号。但这是存储基础设施层的融资：公告未披露估值、营收、客户名单、部署规模与产品单价，也未给存算协同的量化收益或第三方基准；不宜由此推断对湖仓格式、查询引擎选型或既有存储采购的替代关系；融资消息由投资界首发披露，未见公司正式公告或工商交割文件。</div>
 </div>
   </div>
 
@@ -273,20 +263,20 @@
       <h2>Watchlist</h2>
     </div>
     <div class="item">
-    <h3>【跟踪】Confluent Lightning Tables 补齐规格清单，聚合与关联查询仍未开放</h3>
+    <h3>【降级】IDC 提出数据治理智能体从合规辅助转向流程执行中枢，报告首发日期待核</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://www.confluent.io/blog/introducing-lightning-tables/">Confluent 官方博客（12 月 18 日）</a><br><b>为什么值得继续看：</b> 12 月 18 日官方博客详述 Lightning Tables：托管服务层把 Kafka topic 变成只读表，新记录在提交后 100 ms（p50）内可查，单 topic 最高 10 MB/s，数据存内存与对象存储，沿用 Schema Registry 的 topic schema 跟随变更、沿用既有 RBAC，且保留期与 topic 独立；GA 可从 Cloud Console SQL 编辑器、Lightning Tables API（同步/异步）、CLI、JDBC 驱动以及 Real-Time Context Engine（MCP server）查询，限于单表只读 SQL，支持键查找、过滤、排序与 AND/OR 谓词，不支持 join 与聚合。可用 11 个 AWS 区域、Basic/Standard/Enterprise/Dedicated 集群，网络覆盖公网、VPC peering、Transit Gateway 与 PrivateLink。博客明确 GA 是 11 月 4 日 Current 旧金山大会上宣布的，本次是规格与限制的说明，不是新发布。<br><b>需要等待什么信号确认：</b> 按发布时间回溯，GA 事件落在窗口外，本条按跟踪收录，不作为当日新功能。要等聚合与关联查询开放、AWS 之外云与区域覆盖、读写负载下的尾时延与计费口径，以及 Real-Time Context Engine 的智能体调用权限与审计样本；在拿到这些之前，100 ms（p50）与 10 MB/s 是厂商口径说明，不宜直接当作自有事件流的容量承诺。</div>
+    <div class="body"><b>来源：</b> <a href="https://www.percent.cn/news/idc-data-governance-agents">百分点科技官网（12 月 21 日）</a><br><b>为什么值得继续看：</b> 12 月 21 日百分点科技披露 IDC《中国数据治理智能体市场趋势洞察》（IDC #CHC55037626）要点：治理衡量标准从「是否合规」转向「是否可用、是否可被 AI 消费」，智能体开始承担元数据维护、质量监控、权限校验等原依赖人工的工作；报告把市场分成垂类大模型驱动的 AI 原生、云厂商全栈一体化、工程化提效渐进式三条路线，并指出标准化产品、可复用商业模式与智能体执行的责任边界仍待明确。映射到治理与工程效率两维，且给出了「过程可审计、权限可管理、结果可追溯」的验收方向。<br><b>需要等待什么信号确认：</b> 需要 IDC 官方报告页确认 publication date、样本与厂商入选标准，以及报告全文；目前只有厂商侧 12 月 21 日披露，且带明显的入选代表厂商宣传语境，无法证明报告首发落在本期窗口，故按【降级】收录。后续看三条技术路线是否出现可对照的客户案例与责任划分条款。</div>
 </div>
 <div class="item">
-    <h3>【降级】腾讯云 TDSQL Nexa Lakebase 年度产品材料披露四引擎架构与百余客户</h3>
+    <h3>【跟踪】NowVertical 与 Google Cloud 共建 Atalaya 多模态反欺诈方案，预计 2027 年初上线</h3>
     
-    <div class="body"><b>来源：</b> <a href="https://m.10jqka.com.cn/20261219/c683065158.shtml">金猿产品展材料（12 月 19 日，同花顺转载）</a><br><b>为什么值得继续看：</b> 12 月 19 日公开的产品展材料把 TDSQL Nexa Lakebase 的架构讲得较完整：宽表、分析、搜索与 AI 计算四类引擎由核心引擎编排，NTS 引擎负责异构索引构建与数据同步；兼容 MySQL、Elasticsearch、OpenSearch 生态接口，提供 SQL、HTTP 与 MCP 接入，上层有 Nexa Ontology 与 Nexa Pipeline，底层基于 COS 存 Lance、Iceberg 开放表格式并经 GooseFS/CFS 加速。AI 计算引擎覆盖文档解析、视频抽帧、去重、脱敏、推理打标与 Embedding，算子结果可直接写入搜索与宽表引擎；材料称已服务超过 100 家客户，并给出智能驾驶训练数据链路的场景说明。<br><b>需要等待什么信号确认：</b> 这是年度奖项产品展材料而非新版本公告，按降级收录：所述能力为 2026 年全年建设成果，发布日期与产品可用状态、区域、计费和服务规格未给，超过 100 家客户与场景收益均为厂商口径。要等官方发布说明、公测或商用状态、引擎间一致性与权限模型文档、开放表格式的外部引擎兼容清单，以及 MCP 接入的授权与审计口径；在此之前不宜把它当作当期产品变化或选型依据。</div>
+    <div class="body"><b>来源：</b> <a href="https://finance.yahoo.com/technology/ai/articles/nowvertical-partners-google-cloud-launch-123000047.html">GlobeNewswire 新闻稿（12 月 21 日）</a><br><b>为什么值得继续看：</b> 12 月 21 日 NowVertical 宣布与 Google Cloud 合作，在 Google 的 Agentic Data Cloud 全球上市计划下共建 Atalaya，并完全运行在 Google Cloud 上。方案把通话、聊天、身份文件、发票与照片等传统规则引擎不读的非结构化证据纳入分析，连接交易背后的人、账户与设备，输出带证据的可解释风险评分，最终决策仍由人做；先面向拉美银行、金融科技与支付机构，保险理赔包预计 2027 年第一季度跟进。公告引用 LexisNexis 2026 年拉美研究称 48.3% 的已报告欺诈涉及合成身份、每 1 美元欺诈损失带来约 3.9 倍总成本，用于说明需求侧压力。<br><b>需要等待什么信号确认：</b> 需要实际 GA 与首批客户、可用区域、定价与部署清单，以及 Google Cloud 侧的官方口径；当前只有合作公告与预计上线窗口，交易条款与产品成熟度均未披露，属预告性信号而非已发生的平台能力变化，暂不进入正式板块。</div>
 </div>
   </div>
 
   <div class="footer">
     <p>Powered by Data+AI Daily Brief</p>
-    <p>信息截至北京时间 2026-12-21 08:00</p>
+    <p>信息截至北京时间 2026-12-22 08:00</p>
   </div>
 
 </div>
