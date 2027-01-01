@@ -43,6 +43,7 @@
 <!-- DAILY_START -->
 | 日期 | 链接 |
 |------|------|
+| 2027-01-01 | [查看](https://haiyangchenbj.github.io/data-ai-daily/archive/2027-01-01.html) |
 | 2026-12-31 | [查看](https://haiyangchenbj.github.io/data-ai-daily/archive/2026-12-31.html) |
 | 2026-12-30 | [查看](https://haiyangchenbj.github.io/data-ai-daily/archive/2026-12-30.html) |
 | 2026-12-29 | [查看](https://haiyangchenbj.github.io/data-ai-daily/archive/2026-12-29.html) |
